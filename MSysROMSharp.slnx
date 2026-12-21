@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MSysROMSharp/MSysROMSharp.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/MSysROMSharp.Verify/MSysROMSharp.Verify.csproj" />
+  </Folder>
+</Solution>

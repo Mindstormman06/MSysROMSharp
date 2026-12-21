@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <RootNamespace>MSysROMSharp</RootNamespace>
+    <AssemblyName>MSysROMSharp</AssemblyName>
+    <Version>0.1.0</Version>
+    <Description>Module System (TotK engine) accurate romfs file loading and parsing: ares resource types, RSTB, zstd dictionaries, SARC, BYML, general-format (bgyml) parents.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ZstdSharp.Port" Version="0.9.1" />
+  </ItemGroup>
+
+</Project>
