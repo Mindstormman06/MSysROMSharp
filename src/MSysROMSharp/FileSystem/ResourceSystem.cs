@@ -50,18 +50,6 @@ public sealed class LoadOptions
     /// <summary>Decompression buffer limit. 0 = unlimited.</summary>
     public uint MaxDecompressedSize { get; init; }
 
-    /// <summary>
-    /// NOT engine behaviour. Romfs only: if "path + codec extension" is missing, read the bare path
-    /// instead. Useful for unpacked mod folders. Default false.
-    /// </summary>
-    public bool AllowUncompressedFallback { get; init; }
-
-    /// <summary>
-    /// NOT engine behaviour. Decode zstd data the type table does not register as Zstd (e.g.
-    /// TerrainArc "*.ta.zs", which ares reads raw and the terrain code decodes itself). Default false.
-    /// </summary>
-    public bool DecodeUnregisteredZstd { get; init; }
-
     public static readonly LoadOptions Default = new();
 }
 
@@ -238,11 +226,7 @@ public sealed class ResourceSystem
         {
             deviceName = Device.Name;
             if (!Device.TryRead(filePath, out stored))
-            {
-                if (options.AllowUncompressedFallback && codec != CompressionCodec.None && Device.TryRead(resourcePath, out stored))
-                { filePath = resourcePath; codec = CompressionCodec.None; }
-                else throw new ResourceNotFoundException(resourcePath, deviceName);
-            }
+                throw new ResourceNotFoundException(resourcePath, deviceName);
             sizeDevice = Device;
         }
 
@@ -265,7 +249,7 @@ public sealed class ResourceSystem
             }
             case CompressionCodec.Szs:
                 decompressedSizeHint = (Yaz0.GetDecompressedSize(stored.Span) + 0x1F) & ~0x1F;
-                data = Yaz0.Decompress(stored.Span);
+                data = Yaz0.Decompress(stored.Span, out _, options.MaxDecompressedSize, options.Alignment);
                 decoded = true;
                 break;
             case CompressionCodec.MeshCodec:
@@ -278,14 +262,6 @@ public sealed class ResourceSystem
                 decoded = true;
                 break;
             }
-            default:
-                if (options.DecodeUnregisteredZstd && ZstdResource.IsZstd(stored.Span))
-                {
-                    data = ZstdResource.Decompress(stored.Span, Dictionaries, out var hdr2, out _, options.MaxDecompressedSize, options.Alignment);
-                    dictId = hdr2.DictionaryId;
-                    decoded = true;
-                }
-                break;
         }
 
         // ---- ares::System::prepareSize (0x710087f938)
@@ -405,11 +381,7 @@ public sealed class ResourceSystem
 
         var res = Load(resourcePath, new LoadOptions { Archive = archive });
         var doc = new ByamlDocument(res.Data);
-        string? parentValue = GeneralFormatDocument.ReadParentValue(doc);
-        ParentReference? parent = parentValue != null ? GeneralFormatPath.ResolveParent(parentValue, resourcePath) : null;
-        GeneralFormatDocument? parentDoc = parent is { } pr ? LoadGeneralFormatCore(pr.ResourcePath, archive, depth - 1, visiting, loaded) : null;
-        var gf = new GeneralFormatDocument(resourcePath, doc, parentDoc, parentValue, parent,
-                                           p => LoadGeneralFormatCore(p, archive, depth - 1, visiting, loaded));
+        var gf = new GeneralFormatDocument(resourcePath, doc, p => LoadGeneralFormatCore(p, archive, depth - 1, visiting, loaded));
         visiting.Remove(resourcePath);
         loaded.Add(gf);
         return gf;

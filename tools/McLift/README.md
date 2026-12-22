@@ -1,7 +1,7 @@
-# McLift: the .mc and .zs decoders from the exe
+# McLift: the .mc, .zs and .szs decoders from the exe
 
 `src/MSysROMSharp/Compression/MeshCodec/McLifted.g.cs` is generated, not written by hand. It is a
-mechanical AArch64 → C# translation of the TotK 1.2.1 `main` code that decodes `.bfres.mc` and `.zs` files, and
+mechanical AArch64 → C# translation of the TotK 1.2.1 `main` code that decodes `.bfres.mc`, `.zs` and `.szs` files, and
 everything it calls. The entry points for `.bfres.mc`:
 
 - 0x7100da31c4 and 0x7100da33a4, two stretches of `ares::ParallelMcDecompressor::tryDecompFromDevice`
@@ -20,17 +20,25 @@ For `.zs`:
   `ParallelZstdDecompressor::addZsDic`;
 - 0x7100880e70, the size `ares::System::readDecompressedSize` (0x71008803a0) reads from a file's first 0x20 bytes.
 
+For `.szs` (Yaz0; TotK has the decoder but no such file):
+
+- 0x710225bb44, `sead::ParallelSZSDecompressor::tryDecompFromDevice` (0x710225ba54) from the point where the file is open. It
+  stops where the exe allocates the output and is run again with a buffer. Files smaller than one read (0x80000 bytes) take the
+  assembly routine `decodeSZSNxAsm64_` (0x710225b7cc), larger ones the thread body 0x710225bf34 with its state machine 0x710225b47c;
+- 0x7100880584, `sead::GetSzsDecompressedSize`.
+
 This folder holds the generator, the reference oracle and the differential fuzzers.
 
 | file | what it does |
 |---|---|
 | `nso2bin.py` | unpacks `exefs/main` (NSO, lz4) and applies its relocations at base 0x7100000000 → `<prefix>.bin`, `<prefix>.imports.json` |
-| `lift.py` | discovers every function reachable from those entry points, resolves jump tables and `blr` tables from the exe, and writes one C# method per function (256 functions) |
+| `lift.py` | discovers every function reachable from those entry points, resolves jump tables and `blr` tables from the exe, and writes one C# method per function (269 functions) |
 | `mcref.py` | runs the exe's own decoding of every `.bfres.mc` under Unicorn, file in and buffer out, and writes `path sha256` lines. Files larger than one read chunk (0x6fff8 bytes) also go through the exe's second path, the worker thread 0x71010caa2c, and both must agree |
 | `mcframes.py` | the same for the outside of the file: builds packages with every kind of zstd frame, broken frames and broken headers |
 | `mcfuzz.py` | builds FMSH blocks for the paths no romfs file uses, runs them through the exe under Unicorn, and writes cases with the exe's result code and output hash |
 | `zsref.py` | runs the exe's own `.zs` decoding, dictionary setup included, on every `.zs` file of the romfs and writes a hash per file (about 10 minutes) |
 | `zsfuzz.py` | `.zs` files with and without dictionaries, several frames, size limits, chunked files, broken files and dictionaries; also the dictionary tree and the size hint |
+| `szfuzz.py` | made-up `.szs` files of both kinds, valid, cut off, overlong and broken, with size limits and alignments, run through the exe |
 
 ```
 python nso2bin.py "<dump>/exefs/main" main121
@@ -41,6 +49,8 @@ python mcfuzz.py main121 "<dump>/romfs" ../MSysROMSharp.Verify/MeshCodecCases-1.
 python mcframes.py main121 "<dump>/romfs" ../MSysROMSharp.Verify/PackageCases-1.2.1.txt 40 1 --all=every.txt
 python zsref.py main121 "<dump>/romfs" ../MSysROMSharp.Verify/ZsReference-1.2.1.bin
 python zsfuzz.py main121 "<dump>/romfs" ../MSysROMSharp.Verify/ZsCases-1.2.1.txt 40 6 7 --all=every.txt
+python szfuzz.py main121 ../MSysROMSharp.Verify/SzsCases-1.2.1.txt.gz 400 1 12
+dotnet run --project ../MSysROMSharp.Verify -c Release -- --szs-cases
 dotnet run --project ../MSysROMSharp.Verify -c Release -- --zs "<dump>/romfs"
 dotnet run --project ../MSysROMSharp.Verify -c Release -- --zs-cases "<dump>/romfs"
 dotnet run --project ../MSysROMSharp.Verify -c Release -- --package-cases
@@ -76,6 +86,8 @@ What is checked (1.2.1):
 - `--zs-cases`: 221 files, 78 dictionaries (27 of which the exe refuses), 200 dictionary trees and 600 size hints end as in
   the exe. A larger run with 5,665 files matched too. The work buffer and the stack start out full of garbage. The run executes 8,953
   of the 10,013 instructions of this code; the rest is translated by the same generator but has no case of its own.
+- `--szs-cases`: 400 files end as in the exe: same bytes, refused, or lost (the exe reads or writes outside its buffers, or aborts;
+  the library throws). Another 2,500 matched too. They execute all but 20 instructions of this code.
 - `--package-cases`: 467 packages (valid, corrupt, cut short, bad header) end as in the exe: same output, same zstd
   error, or refused. A larger run of 6,866 matched too. The work slot starts out full of garbage. They execute 5,503 of the
   6,301 instructions of the frame code and the zstd decoder. Most of the rest is for zstd dictionaries, which the

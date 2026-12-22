@@ -56,9 +56,10 @@ public sealed class ByamlNode
             case 0xD1: return new ByamlNode(ByamlNodeType.Int, unchecked((int)d.Value));
             case 0xD2: return new ByamlNode(ByamlNodeType.Float, BitConverter.UInt32BitsToSingle(d.Value));
             case 0xD3: return new ByamlNode(ByamlNodeType.UInt, d.Value);
-            case 0xD4: it.TryGetS64(d, out var l); return new ByamlNode(ByamlNodeType.Int64, l);
-            case 0xD5: it.TryGetU64(d, out var ul); return new ByamlNode(ByamlNodeType.UInt64, ul);
-            case 0xD6: it.TryGetDouble(d, out var db); return new ByamlNode(ByamlNodeType.Double, db);
+            // The game only reads 64-bit numbers as unsigned. The tree keeps what the file says.
+            case 0xD4: return new ByamlNode(ByamlNodeType.Int64, unchecked((long)it.Document!.U64((int)d.Value)));
+            case 0xD5: return new ByamlNode(ByamlNodeType.UInt64, it.Document!.U64((int)d.Value));
+            case 0xD6: return new ByamlNode(ByamlNodeType.Double, BitConverter.UInt64BitsToDouble(it.Document!.U64((int)d.Value)));
             case 0xFF: return Null();
             default: return new ByamlNode((ByamlNodeType)t, d.Value);
         }

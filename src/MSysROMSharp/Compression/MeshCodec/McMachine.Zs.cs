@@ -37,6 +37,7 @@ internal sealed unsafe partial class McMachine
         Buffer.MemoryCopy(_file, buffer, size, n);
         _file += n;
         _left -= n;
+        _readEnd = buffer + n;
         *read = n;
         return 1;
     }

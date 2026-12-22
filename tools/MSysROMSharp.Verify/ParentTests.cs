@@ -3,61 +3,27 @@ using MSysROMSharp.Byml;
 using MSysROMSharp.FileSystem;
 using MSysROMSharp.Param;
 
-// Nested $parent (struct members, array elements) and '?' sub-paths with array indices.
+// Nested $parent (struct members, array elements) and '?' sub-paths with array indices, through ResourceSystem. ParamCheck
+// compares every document with the exe.
 static class ParentTests
 {
-    static ByamlNode D(params (string k, ByamlNode v)[] kv)
-    {
-        var n = ByamlNode.Dictionary();
-        foreach (var (k, v) in kv) n.AsDictionary[k] = v;
-        return n;
-    }
-    static ByamlNode A(params ByamlNode[] e)
-    {
-        var n = ByamlNode.Array();
-        n.AsArray.AddRange(e);
-        return n;
-    }
-    static ByamlNode I(int v) => new(ByamlNodeType.Int, v);
-    static ByamlNode S(string v) => new(ByamlNodeType.String, v);
-
     // What the engine's getters return for a struct with its own $parent: the target's fields,
     // with the struct's own fields on top (dictionaries per key, everything else whole).
     static ByamlNode Overlay(ByamlNode baseNode, ByamlNode own)
     {
         if (baseNode.Value is not ByamlDictionary bd || own.Value is not ByamlDictionary od) return own.Clone();
-        var r = new ByamlNode(ByamlNodeType.Dictionary, bd.Clone());
+        var r = new ByamlDictionary();
+        foreach (var k in bd.Keys.Union(od.Keys).Where(k => k != "$parent").Order(StringComparer.Ordinal)) r[k] = bd.TryGetValue(k, out var b) ? b.Clone() : od[k];
         foreach (var (k, v) in od)
         {
             if (k == "$parent") continue;
-            r.AsDictionary[k] = r[k] is { } b && b.IsDictionary && v.IsDictionary && !v.AsDictionary.ContainsKey("$parent") ? Overlay(b, v) : v.Clone();
+            r[k] = r[k] is { } b && b.IsDictionary && v.IsDictionary && !v.AsDictionary.ContainsKey("$parent") ? Overlay(b, v) : v.Clone();
         }
-        return r;
+        return new ByamlNode(ByamlNodeType.Dictionary, r);
     }
 
     public static void Run(ResourceSystem sys, Action<string> fail)
     {
-        // ---- SelectSubPath: pp::TypedParamBuffer::findComposite (index "%d") + backtracking
-        var e0 = D(("A", D(("x", I(1)))));
-        var e1 = D(("A", D(("x", I(2)))), ("B", D()));
-        var tree = D(("List", A(e0, e1)), ("A", D(("X", D()))), ("A.B", D(("C", D(("y", I(3)))))));
-        var noList = D(("A", D(("X", D()))));
-        (string path, ByamlNode? own, Func<ByamlNode?, bool> ok)[] cases =
-        {
-            ("List[1].A", tree, r => r?["x"]?.Value is 2),
-            ("List[0].A", tree, r => r?["x"]?.Value is 1),
-            ("List[0].B", tree, r => r == null),          // element 0 has no B; "1" does not match "0]"
-            ("List[01].A", tree, r => r == null),         // "%d" never writes a leading zero
-            ("List", tree, r => r == null),               // ends on an array: loadParent refuses it
-            ("List[1].A.x", tree, r => r == null),        // scalars never match
-            ("A.B.C", tree, r => r?["y"]?.Value is 3),    // "A" matches first, fails beneath, then "A.B"
-            ("List[1].A", noList, r => r == null),        // array only inherited: the target's buffer is empty
-        };
-        int subOk = 0;
-        foreach (var (path, own, ok) in cases)
-            if (ok(GeneralFormatDocument.SelectSubPath(tree, own, path))) subOk++; else fail($"SelectSubPath('{path}')");
-        Console.WriteLine($"  SelectSubPath unit cases: {subOk}/{cases.Length}");
-
         // ---- Array sub-path in real data: DragonParam -> DragonMgrParam?DragonInfoList[N].RailMoveSetting
         const string mgrPath = "Scene/Component/DragonMgrParam/Default.game__scene__DragonMgrParam.bgyml";
         const string firePath = "Component/DragonParam/Enemy_Dragon_Fire.game__component__DragonParam.bgyml";
@@ -75,7 +41,7 @@ static class ParentTests
             var own = fireOwn[key]!;
             string pv = (string)own["$parent"]!.Value!;
             var r = GeneralFormatPath.ResolveParent(pv, firePath)!.Value;
-            var target = GeneralFormatDocument.SelectSubPath(mgr, r.SubPath!)!;
+            var target = GeneralFormatDocument.SelectSubPath(mgr, r.SubPath!)!.Merge(defaults: false);
             var expect = Overlay(target, own);
             if (fire.Merged[key]!.ToDebugString() != expect.ToDebugString()) fail($"{key}: merged != DragonMgrParam?{r.SubPath} + own");
             else checkedRefs++;
@@ -84,7 +50,7 @@ static class ParentTests
         if (basic != null)
         {
             var r = GeneralFormatPath.ResolveParent((string)basic["$parent"]!.Value!, firePath)!.Value;
-            var expect = Overlay(GeneralFormatDocument.SelectSubPath(mgr, r.SubPath!)!, basic);
+            var expect = Overlay(GeneralFormatDocument.SelectSubPath(mgr, r.SubPath!)!.Merge(defaults: false), basic);
             if (fire.Merged["MoveParamVariation"]!["Basic"]!.ToDebugString() != expect.ToDebugString()) fail("MoveParamVariation.Basic: merged != target + own");
             else checkedRefs++;
         }

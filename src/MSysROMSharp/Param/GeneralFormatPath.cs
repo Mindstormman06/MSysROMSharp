@@ -12,8 +12,8 @@ public readonly record struct ParentReference(string ResourcePath, string? SubPa
 /// '/' or '?', or a leading "Work/", then replace the last extension with "bgyml". The name must
 /// have a second '.' before it ("Name.type__Name.gyml"); otherwise the engine loads nothing.
 ///
-/// <c>pp::ParentResolver::loadParent</c> (0x71008955a0): copy at most 255 characters, split at the
-/// first '?', resolve a leading '.' relative to the child document's directory (". " is skipped,
+/// <c>pp::ParentResolver::loadParent</c> (0x7100894e98): split at the first '?', keep at most 255 characters
+/// of the file part, resolve a leading '.' relative to the child document's directory (". " is skipped,
 /// ".." pops a directory), otherwise apply the same prefix strip.
 /// </summary>
 public static class GeneralFormatPath
@@ -63,8 +63,7 @@ public static class GeneralFormatPath
     public static ParentReference? ResolveParent(string parentValue, string childResourcePath)
     {
         if (string.IsNullOrEmpty(parentValue)) return null;
-        string v = parentValue.Length > MaxParentPathLength ? parentValue[..MaxParentPathLength] : parentValue;
-
+        string v = parentValue;
         string? sub = null;
         int q = v.IndexOf('?');
         if (q >= 0)
@@ -72,6 +71,7 @@ public static class GeneralFormatPath
             sub = v[(q + 1)..];
             v = v[..q];
         }
+        if (v.Length > MaxParentPathLength) v = v[..MaxParentPathLength];
 
         string path;
         if (v.StartsWith('.'))

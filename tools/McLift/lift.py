@@ -33,23 +33,33 @@ ROOTS = [0x7100da31c4,   # in tryDecompFromDevice: MCPK header check and size
          0x7100a6889c,   # in the same: decoding, once the output buffer exists
          0x71024a0220,   # in sead::ZstdResource's create: filling in the ZSTD_DDict it has just allocated
          0x7101126c84,   # ParallelZstdDecompressor::addZsDic(this, ZSTD_DDict*)
-         0x7100880e70]   # the size ares::System::readDecompressedSize gets from a file's first 0x20 bytes
+         0x7100880e70,   # the size ares::System::readDecompressedSize gets from a file's first 0x20 bytes
+         0x7100880584,   # sead::GetSzsDecompressedSize
+         0x710225bb44]   # in ParallelSZSDecompressor::tryDecompFromDevice: everything once the file is open and the work buffer known
 # Those marked "in" are not whole functions: they start in the middle, on the registers and stack slots McMachine sets up, and
 # end where the exe goes on to allocate or to release its locks. Address -> ExitCode.
 EXITS = {0x7100da3210: 0, 0x7100da3654: 1, 0x7100da37a8: 1,                          # header accepted / rejected
          0x7100da3698: 0, 0x7100da3590: 2, 0x7100da37b0: 3, 0x7100da38a8: 4,         # done / nn::mc error / zstd error / bad DCtx
          0x7100a68800: 0, 0x7100a68b04: 1, 0x7100a688f8: 2, 0x7100a68ba4: 2,         # .zs accepted / refused / no work buffer
          0x7100a688d0: 0, 0x7100a68ab8: 1,                                           # .zs decoded / failed
-         0x71024a02b4: 0}                                                            # dictionary done (possibly refused)
+         0x71024a02b4: 0,                                                            # dictionary done (possibly refused)
+         0x710225bc5c: 0, 0x710225bd84: 1, 0x710225bb6c: 2,                          # .szs decoded / wants its output buffer / shorter than 16 bytes
+         0x710225bdf8: 3, 0x710225bde8: 4, 0x710225be0c: 4}                          # refused by the one-shot decoder / by the chunked one
 # blr through a sead vtable, always the same target here: Thread::sendMessage on the decompressor's own thread. The caller
 # hands over a whole chunk and the thread's body does nothing but this call, so making it directly gives the same result.
-BLR_DIRECT = {0x7100a68a18: 0x7100a15220, 0x7100a68a98: 0x7100a15220}
+BLR_DIRECT = {0x7100a68a18: 0x7100a15220, 0x7100a68a98: 0x7100a15220,
+              0x710225bd0c: 0x710225bf34, 0x710225bdd4: 0x710225bf34}
 # Checks the exe does not make (it would read or write out of bounds), and two values the library reports.
 INJECT = {
     0x7100a687c0: 'if (x9 == 0) throw new ResourceLoadException($"zstd frame wants dictionary id 0x{(uint)x8:X8}, which is not registered (the exe reads through a null pointer here)");',
     0x7100da34c0: 'if (x27 > x22) throw new ResourceLoadException("MCPK zstd frame runs past the end of the file");',
     0x7100da34f8: 'OnResource((byte*)x19, (long)(x25 - x19), (byte*)x23);',
     0x7100da3520: 'if ((long)x23 < 0x22) throw new ResourceLoadException("MCPK has no FMSH block although the BFRES asks for one (ResFile +0xEE bit 3)");',
+    # decodeSZSNxAsm64_ checks nothing. If it writes too much the exe aborts afterwards.
+    0x710225b7ec: 'SzsInput((byte*)x1, 1);', 0x710225b7fc: 'SzsInput((byte*)x1, 2);', 0x710225b81c: 'SzsInput((byte*)x1, 1);',
+    0x710225b844: 'SzsInput((byte*)x1, 1); SzsRoom(1, (uint)x2);',
+    0x710225b824: 'SzsRoom((uint)x7, (uint)x2); SzsBack((byte*)x0, (uint)x3);',
+    0x710225b510: 'SzsBack((byte*)x8, (uint)x11);', 0x710225b5ac: 'SzsBack((byte*)x8, (uint)x11);',   # the chunked decoder checks the rest
     0x7100da3584: 'OnMesh((byte*)x25, (byte*)x27, (byte*)x0, (byte*)x2, (long)x3, (uint)x28);',
 }
 # T1 (stream layout) and T2 (reconstruct) are indexed by a 7-bit selector read from the stream (0x7100083ad8), without a
@@ -58,6 +68,7 @@ INJECT = {
 SELECTOR_TABLES = {0x71041daa40: 113, 0x71041dadc8: 113}
 # Pointers to data (not code) that lifted code loads from the exe image; they are rebased to the embedded copy at startup.
 DATA_PTRS = {0x71046185f8}   # GOT -> CodecNone vtable 0x71041db1f0
+UNUSED_PTRS = {0x7104639020}   # GOT -> sead::FileHandle's vtable: loaded for closing the file, after the exits
 BLR_SITES = {}   # blr address -> (table address, targets)
 # blr sites whose table is not a plain `ldr [table, idx, lsl #3]`: address -> (dispatcher id, slots holding the targets).
 _IDX = (0x71046185c8, [0x71046185c8, 0x71046185d0, 0x71046185d8])   # index-mode workers (GOT slots)
@@ -106,14 +117,16 @@ SHIMS = {
     0x7102b17380: '',                                                                  # nn::util::ReferSymbol (PLT): sdk no-op
     0x710075ceb4: '',                                                                  # nn::g3d ResFile::ResCast: returns its argument (see McMachine)
     0x7100a68c80: 'x0 = ReadChunk((uint*)x1, (byte*)x2, (uint)x3);',                   # sead::FileHandle::tryRead(this, &read, buffer, size)
+    0x7100e7c404: 'x0 = (uint)_size;',                                                 # sead::FileHandle::getFileSize
+    0x7102b18480: 'throw new ResourceLoadException("the exe aborts here");',             # nn::diag::detail::AbortImpl (PLT)
     0x710121b030: '',                                                                  # ZSTD_freeDDict: McDictionary owns the memory
     0x7102b17b50: '', 0x7102b18330: '', 0x7102b17c50: '',                              # nn::os light events between the reader and the decoder thread
     0x7102b18470: 'x0 = *(uint*)(x0 + 0x1c);',                                         # nn::util::BinaryFileHeader::GetFileSize (PLT)
     0x7100097980: 'throw new ResourceLoadException("nn::mc::Error: work memory exhausted (the exe calls exit(0) here)");',  # nn::mc::Error(file, line) -> exit(0)
 }
-SHIM_USES = {0x7102b17290: 'x0 x1 x2', 0x7102b172f0: 'x0 x1 x2', 0x7102b17250: 'x0 x1 x2', 0x7102b17380: '', 0x710075ceb4: 'x0', 0x7102b18470: 'x0', 0x7100097980: '',
+SHIM_USES = {0x7100e7c404: 'x0', 0x7102b18480: '', 0x7102b17290: 'x0 x1 x2', 0x7102b172f0: 'x0 x1 x2', 0x7102b17250: 'x0 x1 x2', 0x7102b17380: '', 0x710075ceb4: 'x0', 0x7102b18470: 'x0', 0x7100097980: '',
              0x7100a68c80: 'x0 x1 x2 x3', 0x710121b030: '', 0x7102b17b50: '', 0x7102b18330: '', 0x7102b17c50: ''}
-NORETURN = {0x7100097980}
+NORETURN = {0x7100097980, 0x7102b18480}
 BOUND_OVERRIDE = {0x710009553c: 15,   # 16-byte table 0x7103806f58 (meshopt_kCodeAuxEncodingTable follows at 0x7103806f68)
                   0x71000832f0: 5}    # MeshCodec state 0..5 (u16 table 0x7103806ef4)
 # `(desc & 7) - 1` = component count - 1, unchecked: twelve four-entry tables sit back to back at 0x7103806f10..0x7103806f58.
@@ -679,7 +692,7 @@ def check_ptr_loads(done):
                 if y is None or a + 4 * k not in info[0]: break
                 if y.mnemonic == 'ldr' and rn(y, y.operands[0].reg)[0] == 'x' and y.operands[1].type == ARM64_OP_MEM and y.operands[1].mem.base == x.operands[0].reg and not y.operands[1].mem.index:
                     g = x.operands[1].imm + y.operands[1].mem.disp; t = q(g)
-                    if BASE <= t < BASE + len(img) and t not in done and g not in DATA_PTRS: raise Exception('pointer load %x -> %x at %x' % (g, t, y.address))
+                    if BASE <= t < BASE + len(img) and t not in done and g not in DATA_PTRS | UNUSED_PTRS: raise Exception('pointer load %x -> %x at %x' % (g, t, y.address))
                 if y.operands and y.operands[0].type == ARM64_OP_REG and y.operands[0].reg == x.operands[0].reg and y.mnemonic[:2] != 'st': break
 
 def main():

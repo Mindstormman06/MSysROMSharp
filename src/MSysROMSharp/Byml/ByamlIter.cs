@@ -305,22 +305,6 @@ public readonly struct ByamlIter
     }
 
     /// <summary>
-    /// S64: 0xD1 (sign-extended), 0xD3, 0xD4 (64-bit at offset). Library extension: the TotK 1.2.1 exe
-    /// has no signed 64-bit ByamlIter getter (only tryGetU64ByKey / tryGetUInt64ByIndex).
-    /// </summary>
-    public bool TryGetS64(ByamlData d, out long value)
-    {
-        value = 0;
-        switch (d.Type)
-        {
-            case 0xD1: value = unchecked((int)d.Value); return true;
-            case 0xD3: value = d.Value; return true;
-            case 0xD4: if (_doc == null) return false; value = unchecked((long)_doc.U64((int)d.Value)); return true;
-            default: return false;
-        }
-    }
-
-    /// <summary>
     /// U64, as byaml::ByamlIter::tryGetU64ByKey (0x7100cbc8ec) / tryGetUInt64ByIndex (0x7100c3d630):
     /// 0xD1 if non-negative, 0xD3, 0xD4 if non-negative, 0xD5.
     /// </summary>
@@ -341,18 +325,6 @@ public readonly struct ByamlIter
             case 0xD5: if (_doc == null) return false; value = _doc.U64((int)d.Value); return true;
             default: return false;
         }
-    }
-
-    /// <summary>
-    /// Double: 0xD6 (64-bit at offset). Library extension: the TotK 1.2.1 exe has no double getter.
-    /// Floats are not promoted, matching tryGetFloatByKey (0x7100a8f1b4), which accepts 0xD2 only.
-    /// </summary>
-    public bool TryGetDouble(ByamlData d, out double value)
-    {
-        value = 0;
-        if (d.Type != 0xD6 || _doc == null) return false;
-        value = BitConverter.UInt64BitsToDouble(_doc.U64((int)d.Value));
-        return true;
     }
 
     /// <summary>String: 0xA0, value = string table index.</summary>
@@ -393,9 +365,7 @@ public readonly struct ByamlIter
     public bool TryGetS32ByKey(string key, out int v) { v = 0; return TryGetDataByKey(key, out var d) && TryGetS32(d, out v); }
     public bool TryGetU32ByKey(string key, out uint v) { v = 0; return TryGetDataByKey(key, out var d) && TryGetU32(d, out v); }
     public bool TryGetFloatByKey(string key, out float v) { v = 0; return TryGetDataByKey(key, out var d) && TryGetFloat(d, out v); }
-    public bool TryGetS64ByKey(string key, out long v) { v = 0; return TryGetDataByKey(key, out var d) && TryGetS64(d, out v); }
     public bool TryGetU64ByKey(string key, out ulong v) { v = 0; return TryGetDataByKey(key, out var d) && TryGetU64(d, out v); }
-    public bool TryGetDoubleByKey(string key, out double v) { v = 0; return TryGetDataByKey(key, out var d) && TryGetDouble(d, out v); }
     public bool TryGetStringByKey(string key, out string v) { v = ""; return TryGetDataByKey(key, out var d) && TryGetString(d, out v); }
     public bool TryGetBinaryByKey(string key, out ReadOnlyMemory<byte> v) { v = default; return TryGetDataByKey(key, out var d) && TryGetBinary(d, out v, out _); }
 
@@ -403,9 +373,7 @@ public readonly struct ByamlIter
     public bool TryGetS32ByIndex(int i, out int v) { v = 0; return TryGetDataByIndex(i, out var d) && TryGetS32(d, out v); }
     public bool TryGetU32ByIndex(int i, out uint v) { v = 0; return TryGetDataByIndex(i, out var d) && TryGetU32(d, out v); }
     public bool TryGetFloatByIndex(int i, out float v) { v = 0; return TryGetDataByIndex(i, out var d) && TryGetFloat(d, out v); }
-    public bool TryGetS64ByIndex(int i, out long v) { v = 0; return TryGetDataByIndex(i, out var d) && TryGetS64(d, out v); }
     public bool TryGetU64ByIndex(int i, out ulong v) { v = 0; return TryGetDataByIndex(i, out var d) && TryGetU64(d, out v); }
-    public bool TryGetDoubleByIndex(int i, out double v) { v = 0; return TryGetDataByIndex(i, out var d) && TryGetDouble(d, out v); }
     public bool TryGetStringByIndex(int i, out string v) { v = ""; return TryGetDataByIndex(i, out var d) && TryGetString(d, out v); }
 
     /// <summary>getStringByIndex: "" on failure (engine returns an empty string, not null).</summary>
@@ -417,9 +385,7 @@ public readonly struct ByamlIter
     public bool TryGetS32(out int v) => TryGetS32(AsData, out v);
     public bool TryGetU32(out uint v) => TryGetU32(AsData, out v);
     public bool TryGetFloat(out float v) => TryGetFloat(AsData, out v);
-    public bool TryGetS64(out long v) => TryGetS64(AsData, out v);
     public bool TryGetU64(out ulong v) => TryGetU64(AsData, out v);
-    public bool TryGetDouble(out double v) => TryGetDouble(AsData, out v);
     public bool TryGetString(out string v) => TryGetString(AsData, out v);
 
     public IEnumerable<ByamlIter> Elements()
