@@ -15,8 +15,9 @@ A C# (.NET 10) library that reads Module System romfs files accurately to the ac
 | `AI/` | `AIFile` (`.ainb`: nodes, values, connections, transitions, blackboard, modules), `AIExpressions` (the expressions in them); see `tools/AIFiles` |
 | `Animation/` | `ASFile` (`.asb`, animation sequences: commands, nodes, states, transitions, bone groups), `AnimationEventFile` (`.baev`, the events of animations and of sequence nodes); see `tools/AnimationFiles` |
 | `Audio/` | `AudioArchive` (`.bars`), its metadata and the sound files in it, without decoding the samples; see `tools/AudioFiles` |
+| `Models/` | `ModelFile` (`.bfres`): models (bones, shapes, vertices, materials), their animations with the values at any frame, and cameras; see `tools/ModelFiles` |
 | `FileSystem/` | `ResourceSystem` (the load pipeline, checked against the exe by `tools/LoadCases`; also the address tables and the pack of global AI files), `RomfsDevice` (layered romfs), `ArchiveDevice`, `LoadedResource` |
-| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text` modes too) |
+| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump` modes too) |
 
 The library has no package dependencies.
 
@@ -26,11 +27,11 @@ The library has no package dependencies.
 var sys = ResourceSystem.OpenRomfs(@"C:\...\romfs" /*, mod romfs overlays... */);
 // At boot this registers the Pack/ZsDic.pack dictionaries, loads the RSTB, and preloads Pack/ResidentCommon.pack into the resident cache.
 
-var res  = sys.Load("Pack/Actor/DgnObj_Small_TBox_A_01.pack");   // resource path, no ".zs"
+var res  = sys.Load("Pack/Actor/Dm_TBox_Field_Iron.pack");   // resource path, no ".zs"
 // res.ReservedSize = the heap size ares::System::prepareSize would reserve (RSTB or fallback)
 var pack = new SarcArchive(res.Data);                            // or sys.OpenArchive(...)
 var docs = new GeneralFormatCache();                             // pp::GeneralFormatMgr's document map; share it across loads
-var ap   = sys.LoadGeneralFormat("Actor/DgnObj_Small_TBox_A_01.engine__actor__ActorParam.bgyml", pack, docs);
+var ap   = sys.LoadGeneralFormat("Actor/Dm_TBox_Field_Iron.engine__actor__ActorParam.bgyml", pack, docs);
 var root = ap.Merged;                                            // every $parent applied, by the rules the game's class sets for each member
 var full = ap.MergedWithDefaults;                                // the same with the game's built-in default for every member no file sets
 // ap.Warnings lists what the game ignores in the file: undeclared keys, values of the wrong type, parents it drops
@@ -40,8 +41,13 @@ byml.Root["Actors"][0].TryGetStringByKey("Gyaml", out var gyaml);   // engine ge
 
 var actor = new ActorLoader(sys).Load("Enemy_Bokoblin_Junior");
 var life  = actor.Find("LifeRef")!.Document!.MergedWithDefaults;     // a component's final values
-foreach (var f in actor.Find("AIInfoRef")!.Files) Console.WriteLine(f);   // what its parameters name: .Document, .AI or .AnimationEvents has the content
+foreach (var f in actor.Find("BSARef")!.Files) Console.WriteLine(f);   // what its parameters name: .Document, .AI, .Model or .AnimationEvents has the content
 var sequence = actor.Find("ASRef")!.AS;                              // the animation sequence
+var file     = actor.Find("ModelInfoRef")!.Files[0].Model!;           // the actor's model, or sys.LoadModel("Model/Enemy_Bokoblin.Bokoblin_Red.bfres")
+var shape    = file.Models[0].Shapes[0];
+var vertices = file.Models[0].Vertices[shape.VertexIndex];
+var p        = vertices.Find("_p0")!;                                 // the positions
+float[] positions = vertices.Read(p);                                // p.Components numbers for each vertex; shape.Meshes[0].ReadIndices() has the triangles
 // actor.Slots, .InitializeSteps, .BlackboardTables; actor.Refusals says why the game would not make it, if its files show that
 ```
 
@@ -55,5 +61,5 @@ AI files come from the pack of global AI files first (`ResourceSystem.GlobalAI`)
 
 ## What it does not read
 
-Models (`.bfres`), physics files (`.bphsh`, `.bphcl`, …) and effect and sound links (`.belnk`) are found and loaded, with the size the
+Textures (`.txtg`), shaders (`.bfsha`), physics files (`.bphsh`, `.bphcl`, …) and effect and sound links (`.belnk`) are found and loaded, with the size the
 game reserves for them, but what is in them is not read. The limits of each part are in the README of its folder in `tools/`.

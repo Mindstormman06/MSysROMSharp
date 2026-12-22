@@ -19,7 +19,7 @@ Needs `pip install unicorn zstandard`. Each takes about half a minute.
 All 1,035 `.asb` files, 3,000 small ones with a few words changed, and all 896 `.baev` files match.
 
 Limits:
-- Nothing is played: the animations themselves are in the models (`.bfres`), which the library does not read.
+- Nothing is played: the animations themselves are in the model files (`.bfres`), see `tools/ModelFiles`.
 - A few parameters of the sequences are called Unknown: the exe reads them, but what for was not found out. No reader was found for the
   number at +8 of a command.
 - Event parameters of the types 2 and 4 are refused. No file has one.

@@ -6,6 +6,7 @@ using MSysROMSharp.Archive;
 using MSysROMSharp.Byml;
 using MSysROMSharp.Compression;
 using MSysROMSharp.IO;
+using MSysROMSharp.Models;
 using MSysROMSharp.Param;
 using MSysROMSharp.Resource;
 
@@ -195,7 +196,7 @@ public sealed class ResourceSystem
 
     /// <summary>
     /// Engine-style load of <paramref name="resourcePath"/> (the name with no compression extension,
-    /// e.g. "Pack/Actor/DgnObj_Small_TBox_A_01.pack", "Model/Npc_Zelda.Group00.bfres").
+    /// e.g. "Pack/Actor/Dm_TBox_Field_Iron.pack", "Model/Enemy_Bokoblin.Bokoblin_Red.bfres").
     /// </summary>
     public LoadedResource Load(string resourcePath, LoadOptions? options = null)
     {
@@ -432,6 +433,17 @@ public sealed class ResourceSystem
     });
     private Dictionary<string, AIFile>? _globalAI;
     private object? _globalAILock;
+
+    /// <summary>
+    /// A model file (.bfres), with the names that model files share (<see cref="ModelFile.ExternalStringPath"/>, which the game loads at boot).
+    /// It does not load the further files the game takes along: <see cref="ModelFile.AnimationEventPath"/> and <see cref="ModelFile.AttachedAnimationPath"/>.
+    /// </summary>
+    public ModelFile LoadModel(string path, LoadOptions? options = null)
+    {
+        var data = Load(path, options).Data;
+        return new ModelFile(data, ModelFile.NeedsExternalStrings(data.Span) ? LazyInitializer.EnsureInitialized(ref _externalStrings, () => Load(ModelFile.ExternalStringPath)).Data : default);
+    }
+    private LoadedResource? _externalStrings;
 
     /// <summary>
     /// The documents that game::challenge::ChallengeModule::loadChallenges (0x71007d6b74) loads at boot and holds: the schedule of

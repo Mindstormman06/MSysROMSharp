@@ -174,7 +174,7 @@ public sealed class ActorLoader
             void Follow(GeneralFormatDocument from, IReadOnlyList<ActorFileTable.Entry> entries, ActorFile? by)
             {
                 foreach (var e in entries)
-                    foreach (var (reference, path) in ActorFileTable.Names(e, from.Root))
+                    foreach (var (reference, path, empty) in ActorFileTable.Names(e, from.Root))
                     {
                         if (path == null) continue;
                         var doc = e.Kind == ActorFileKind.Document ? Document(path) : null;
@@ -186,10 +186,11 @@ public sealed class ActorLoader
                             FileExists = doc != null || ai != null || e.Kind != ActorFileKind.AI && (sys.IsResident(file) || sys.Exists(file, pack)),
                         };
                         if (f.FileExists && file.EndsWith(".baev", StringComparison.Ordinal)) f._events = Events(file);
+                        if (f.FileExists && file.EndsWith(".bfres", StringComparison.Ordinal)) f._model = new(() => sys.LoadModel(file, new LoadOptions { Archive = pack }));
                         c._files.Add(f);
                         if (e.Kind != ActorFileKind.Document)
                         {
-                            if (!f.FileExists && e.Missing.Rule == DocumentRule.Refuse) Refuse(e.Missing.Step, $"'{file}' is missing");
+                            if (!f.FileExists && !empty && e.Missing.Rule == DocumentRule.Refuse) Refuse(e.Missing.Step, $"'{file}' is missing");
                             if (ai != null) Modules(e, f);
                             continue;
                         }

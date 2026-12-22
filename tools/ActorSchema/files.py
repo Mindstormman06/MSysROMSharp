@@ -14,6 +14,8 @@ from actorexe import *
 from ppexe import byml
 
 FORMATTER, FIX_RESOURCE_PATH = 0x71047275c0, 0x7104638cc8     # the object components format paths with; the vtable of the game's own (its first function: game::resource::FixResourcePath)
+FLUSH, FLUSH_SIZE, FLUSH_CALL, FREE = P.WARN, 0x1c4, 0x710091b91c, 0x7108000000       # sead::PrintFormatter::flush, which ppref replaces, and where the function that makes the name of a model's .baev calls it; room for a copy
+G_GRAPHICS = 0x710462f3a0       # engine::graphics::GraphicsModule::sInstance: a model component looks whether a scene is there
 AI_INITIALIZE = 0x71007a3dc0  # engine::ai::AIControllerSet::initialize: here it answers whether the files are there
 LIMIT = 20000000
 CREATE_ACTOR = 0x7100ab92cc   # engine::actor::ActorMgr::requestCreateActorAsync(this, name, ...): loads Pack/Actor/<name>.pack first; the result (0: fine) goes to the address at sp+8
@@ -42,6 +44,7 @@ C_, B_ = 'ControllerSetPath > ', 'SchedulerParamPath > '; L_, T_ = C_ + 'LookIKC
 # What a component refuses because of the values in its files: slot, step, member, test, when. Found by running each component with
 # every member of its documents set to odd values in turn (--odd does that again); those with an address were read in the code.
 RULES = [
+    (2, 1, 'SubModels[]/FmdbName', 'empty', '/FmdbName'), (2, 1, 'SubModels[]/ModelProjectName', 'empty', '/FmdbName'),       # ModelComponent::initialize 0x7100f239b0
     (9, 'post', 'RootAIRef PostCalcAIRef PostUpdateMatrix PostSensorAIRef', 'empty', '-'),       # AIInfoComponent::postInitialize 0x710245bea4
     (10, 2, C_ + 'ShapeNamePathAry[]/FilePath', 'empty', '-'), (10, 2, C_ + 'RagdollReactionList[]/FilePath', 'empty', '-'), (10, 2, T_, 'empty', '-'), (10, 2, L_, 'empty', '-'),
     (10, 'post', C_ + 'RigidBodySensorNamePathAry[]/FilePath', 'empty', '-'), (10, 'post', C_ + 'MatterRigidBodyNamePathAry[]/FilePath', 'empty', '-'), (10, 'post', C_ + 'RigidBodyEntityNamePathAry[]/FilePath', 'empty', '-'),
@@ -66,17 +69,24 @@ RULES = [
     (148, 'post', 'SweepOutElements', 'empty', '-'), (162, 'post', 'ASPlaySpeedMax', '<ASPlaySpeedMin', '-'), (162, 'post', 'ASPlaySpeedMaxWindPower', '<ASPlaySpeedMinWindPower', '-'),
 ]
 
+# What happens without a file that is not a document, read in the code.
+MISSING = {(2, 'Model/{%sModelProjectName}.{%sFmdbName}.bfres' % (x, x)): 'refuse:post' for x in ('', 'SubModels[]/')}       # ModelComponent::postInitialize 0x7102474994, which also wants a model of this name in the file
+
+# Entries that are left out, read in the code: Brain::preInitialize_ 0x7100d8f6d0 loads nothing for a BrainVerb that has files already.
+V_ = 'SchedulerParamPath > BrainVerbs[]/'
+FIRST = {(43, V_ + 'ActionSeqContainer'): V_ + 'BrainVerb=first', (43, V_ + 'FormChangeActionSeqContainers{}'): V_ + 'BrainVerb=first'}
+
 HEADER = '''# The members of a component's parameters that name further files, found by running the TotK 1.2.1 exe: tools/ActorSchema/files.py --table. Tab-separated.
 # F slot step kind member when class missing other path
 #   step: the initialization step that asks for it, or post
 #   kind: doc: a parameter document. ai: a file of the AI system, see AIControllerSet::initialize. phive: a file of the physics library, whose name goes through phive::FormatResourcePath. raw: another file; its name with the members in {}: {m} as it is, {m:file} without its folders, {m:stem} without the extension too, {m:base} up to the first dot
 #   member: a/b: member b of the structure a; []: each entry of a list; {}: each entry of a map; " > ": in the document that this names
-#   when: the bools that have to be true, or with ! false, or names that must not be empty. -: none. created: those that Shooter::postInitialize 0x7101017b54 creates: see ActorFileTable.Created
+#   when: the bools that have to be true, or with ! false, or names that must not be empty. ?name: it is asked for even if the name is empty. name=first: of the entries with the same value in it, only the first that names a file counts. -: none. created: those that Shooter::postInitialize 0x7101017b54 creates: see ActorFileTable.Created
 #   class: what the exe takes the document as. missing, other: what happens without it, or with one of another class: accept | refuse | crash, with :step if that is not the step that asks for it. -: not seen in the parts that can be run alone
 #   path: runtime: the name goes through engine::util::FormatRuntimePath first; direct: it is given to the loader as it is
 # R slot step member test when: values that make a component refuse its files
 #   test: empty: no text, or no entries; with more than one member: all of them. <1: a number below 1. <x: below member x. >2*x: more than twice the entries of x. none: no entry has it true. gamedata: nothing is left of the name after 0x71007dab98. key: crashes the game if the number, or for 0 the Murmur3 hash of the base name of Actor, is 0 or there twice
-#   when: the bool that has to be true, or with ! false or 0
+#   when: the bool that has to be true, or with ! false or 0. /name: a name in the document itself that must not be empty
 '''
 
 class World:
@@ -104,6 +114,7 @@ class World:
         u.mem_write(SWEEP_OUT_ELEMENT, code(0xd65f03c0)); s.ai_component = None
         u.mem_write(GET_BOOL_EXP, code(0x52800020, 0xd65f03c0))
         u.mem_write(AI_INITIALIZE, code(0xd65f03c0)); e.hook(AI_INITIALIZE, ai)
+        u.mem_map(FREE, 0x1000); u.mem_write(FREE, P.img[FLUSH - P.BASE:][:FLUSH_SIZE]); u.mem_write(FLUSH_CALL, code(0x94000000 | (FREE - FLUSH_CALL) >> 2))
         u.ctl_flush_tb()
     def call(s, f, *a):
         """1: succeeded, 0: refused, None: it did not come back."""
@@ -124,6 +135,8 @@ class World:
         def ask(p): asked.append(p); return find(p)
         e.find = ask; c, act = EX.make(e, slot, reference); b = s.zero(0x40); ctx = s.zero(0x100); e.w(ctx, act, e.heap, e.heap, 0, 0, 0, s.pool(), b)
         if slot == 18: s.give_ai(act, ctx, steps, find)
+        if slot == 2: g = s.zero(0x100); x = s.zero(16); e.w(x, x); e.w(g + 0x48, x)
+        e.w(e.q(G_GRAPHICS), g if slot == 2 else 0)
         for step, f in [('pre', EX.V_PRELOAD)] + [(str(k), EX.V_INIT) for k in range(steps)] + ([('post', EX.V_POST)] if post else []):
             asked.clear(); e.raw = []; s.ai = []; r = s.call(e.q(e.q(c) + f), c, ctx, int(step) if step.isdigit() else 0)
             out += [(step, 'doc', p) for p in dict.fromkeys(asked)] + [(step, 'raw', p) for p in dict.fromkeys(e.raw)] + [(step, 'ai', p) for p in s.ai if p]
@@ -171,7 +184,7 @@ def crc(d): return 0 if d is None else zlib.crc32(d) + 1
 MARK = 'M/'
 class Marks:
     def __init__(s, w):
-        e = s.e = w.e; s.w = w; s.types = {}; e.alloc(0x2000); s.none = e.put(code(0xd2800000, 0xd65f03c0)); e.alloc(0x2000); s.checks = []; s.docs = set(); s.direct = set(); s.bools = set(); s.strings = set(); s.only = s.drop = None
+        e = s.e = w.e; s.w = w; s.types = {}; e.alloc(0x2000); s.none = e.put(code(0xd2800000, 0xd65f03c0)); e.alloc(0x2000); s.checks = []; s.docs = set(); s.direct = set(); s.bools = set(); s.strings = set(); s.only = s.drop = s.blank = None
         for f in e.fac.values(): o = e.call(f, e.heap); s.types[e.vcall(o, V_TYPEINFO)] = e.cstr(e.vcall(o, V_CLASSNAME))
         e.top = e.q(e.heap + 0x40)
         e.u.hook_add(UC_HOOK_CODE, lambda u, a, z, ud: s.checks.append((u.reg_read(X[0]), s.types.get(u.reg_read(X[1])))), begin=s.none, end=s.none); e.u.ctl_flush_tb()
@@ -182,6 +195,7 @@ class Marks:
             n = at + k
             if k == 'BlackboardTableRef' or s.only and at == C_ and k != s.only: continue
             if n == s.drop: continue
+            if n == s.blank: d[k] = ''; continue
             if m[0] == 'prop' and m[1] == 'str': d[k] = path(n); s.strings.add(n)
             elif m[0] == 'prop' and m[1] == 'bool' and flag is not None: d[k] = n in flag if isinstance(flag, set) else flag; s.bools.add(n)
             elif m[0] == 'struct' and depth: d[k] = s.document(m[1], n + '/', depth - 1, flag, ext)
@@ -248,6 +262,12 @@ def table(slot):
             if out[-1][2] == 1:       # one that is refused shows nothing
                 for k in all_:
                     if k not in now and not re.search(r'(^|[ {])' + re.escape(b) + r'($|[ :}])', k[1]): when.setdefault(k, set()).add(b)
+        for k in [k for k in all_ if k[0] == 'raw' and slot in (2, 6)]:       # with one of the names in it empty: is it asked for all the same? The first has to be there, if it is not listed with ?
+            for i, b in enumerate(re.findall(r'\{((?:[^{}:]|\{\})+)', k[1])):
+                s.blank = b; out = s.go(slot, cls, steps, classes, flags, 1, ext=ext)[0]; s.blank = None
+                if out[-1][2] == 1 or out[-1][0] == 'post':
+                    asked = (k[0], re.sub(r'\{%s(:\w+)?\}' % re.escape(b), '', k[1])) in look(out, ext)
+                    if asked == (i == 0): when.setdefault(k, set()).add('?' * asked + b)
     for k, w in when.items():       # what goes for the document that names another goes for all in that one
         if k[0] != 'raw': when[k] = {b for b in w if doc(b.lstrip('!')) == doc(k[1])}
     if slot == 137: when[[k for k in found if k[0] == 'raw'][0]] = {'created'}
@@ -269,7 +289,8 @@ def finish(l):
             good = s.go(slot, cls, steps, classes, f, 0)[0]; s.w.ai_exists = lambda n: mark(n) != m; bad = s.go(slot, cls, steps, classes, f, 0)[0][-1]; s.w.ai_exists = lambda n: True
             if good[-1][2] == 1 and m in {mark(p) for st, k, p in good if k == 'ai'}: return 'accept' if bad[2] == 1 else 'refuse'
         return '-'
-    return (slot, at, k, m, when) + ((classes.get(m, '-'), effect('missing'), effect('other') if m in classes else '-', 'direct' if direct else 'runtime') if k == 'doc' else ('-', no_ai() if k == 'ai' else '-', '-', '-'))
+    if (slot, m) in FIRST: when = ' '.join([x for x in [when] if x != '-'] + [FIRST[slot, m]])
+    return (slot, at, k, m, when) + ((classes.get(m, '-'), effect('missing'), effect('other') if m in classes else '-', 'direct' if direct else 'runtime') if k == 'doc' else ('-', no_ai() if k == 'ai' else MISSING.get((slot, m), '-'), '-', '-'))
 
 GLOBAL_AI = None
 FILES = None       # only these slots
@@ -342,7 +363,11 @@ class Maker:
                 elif t in W.e.enums: d[k] = r.choice(W.e.enums[t])[0]
             elif not depth: pass
             elif m[0] == 'struct': d[k] = s.document(t, n + '/', depth - 1)
-            elif m[0] == 'list': d[k] = [s.document(m[3], n + '[]/', depth - 1) for _ in range(r.choice([0, 1, 1, 1, 2, 2, 3]))]
+            elif m[0] == 'list':
+                d[k] = l = [s.document(m[3], n + '[]/', depth - 1) for _ in range(r.choice([0, 1, 1, 1, 2, 2, 3]))]
+                for x in l[1:]:       # the same kind of entry again
+                    for j, y in W.e.cls[m[3]].items():
+                        if y[0] == 'prop' and y[1] in W.e.enums and j in l[0] and r.random() < 0.3: x[j] = l[0][j]
             elif m[0] in ('map', 'enummap'):
                 keys = ['K%d' % i for i in range(3)] if m[0] == 'map' else [x[0] for x in W.e.enums[m[2]]]
                 d[k] = {x: s.document(m[-1], n + '{}/', depth - 1) for x in r.sample(keys, min(len(keys), r.choice([0, 1, 1, 2])))}
@@ -365,7 +390,7 @@ def case(k):
     text = '\n'.join(W.text(slot, ref, STEPS[slot], lambda p: m.files.get(p)))
     m.files['Actor/Case.engine__actor__ActorParam.bgyml'] = byml({'Components': parts})[0]
     return json.dumps(dict(slot=slot, files={p: b.hex() for p, b in m.files.items()}, text=text), sort_keys=True)
-CASE_SLOTS = sorted(set(POST + (10, 10, 10, 66)) - {160}) + [10, 10, 43, 77, 137, 137]
+CASE_SLOTS = sorted(set(POST + (2, 10, 10, 10, 66)) - {160}) + [10, 10, 43, 77, 137, 137]
 # Physics members that need others: names of bodies, shapes and sensors that have to fit together
 NOT_ALONE = {'ControllerEntityNamePathAry', 'ControllerSensorNamePathAry', 'CColEntityNamePathAry', 'CColSensorNamePathAry', 'PathCharacterController', 'ExternalShapeNamePathAry', 'ShapeForInstancingCompound', 'ExtensionPath'}
 

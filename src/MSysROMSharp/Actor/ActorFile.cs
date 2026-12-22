@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.RegularExpressions;
 using MSysROMSharp.AI;
 using MSysROMSharp.Animation;
+using MSysROMSharp.Models;
 using MSysROMSharp.Param;
 
 namespace MSysROMSharp.Actor;
@@ -41,6 +42,10 @@ public sealed class ActorFile
     /// <exception cref="ResourceLoadException">The exe refuses the file.</exception>
     public AnimationEventFile? AnimationEvents => _events?.Value;
     internal Lazy<AnimationEventFile>? _events;
+    /// <summary>What is in a .bfres: a model, or animations. Read when it is first asked for. Null for other files, and if it is missing.</summary>
+    /// <exception cref="ResourceLoadException">The file is broken.</exception>
+    public ModelFile? Model => _model?.Value;
+    internal Lazy<ModelFile>? _model;
     /// <summary>The initialization step that asks for the file. Null: postInitialize.</summary>
     public required int? Step { get; init; }
     /// <summary>The file whose parameters name this one. Null: the component's own document.</summary>
@@ -60,6 +65,10 @@ internal sealed partial class ActorFileTable
     {
         /// <summary>Only for what <see cref="ActorFileTable.Created"/> gives.</summary>
         public bool Created { get; init; }
+        /// <summary>For <see cref="ActorFileKind.Other"/>: the file is asked for even if the first name in it is empty.</summary>
+        public bool AlsoEmpty { get; init; }
+        /// <summary>Of the structures with the same value in this member, only the first that names a file counts.</summary>
+        public string? First { get; init; }
         public readonly List<Entry> Next = new();
         /// <summary>What the component refuses because of the values in this document.</summary>
         public readonly List<Rule> Rules = new();
@@ -79,13 +88,14 @@ internal sealed partial class ActorFileTable
     internal readonly record struct Judgement(DocumentRule Rule, int? Step);
     /// <summary>
     /// Values that make a component refuse its files. Leaves: the members, which all have to be empty for "empty".
-    /// When: the member that has to be true, or with ! false or 0.
+    /// When: the member that has to be true, or with ! false or 0. With / it is one of the document, and a name that must not be empty.
     /// </summary>
     internal sealed record Rule(int? Step, string Member, Hop[] Path, Hop[] Leaves, string Test, string? When)
     {
         /// <summary>What is wrong with the document, or null.</summary>
         public string? Broken(ParamStruct root)
         {
+            if (When is ['/', ..] && !True(root, When[1..])) return null;
             var all = Structures(root, Path, 0).ToList();
             if (Test == "key")
             {
@@ -95,7 +105,7 @@ internal sealed partial class ActorFileTable
             if (Test == "none") return all.Count > 0 && all.All(s => !True(s, Leaves[0].Name)) ? $"has no {Member} that is true" : null;
             foreach (var s in all)
             {
-                if (When != null && (When[0] == '!' ? True(s, When[1..]) : !True(s, When))) continue;
+                if (When != null && When[0] != '/' && (When[0] == '!' ? True(s, When[1..]) : !True(s, When))) continue;
                 string leaf = Leaves[0].Name;
                 if (Test == "gamedata") { if (RuntimePath.GameData(Text(s.Read(leaf))).Length == 0) return $"has a {Member} that names nothing"; }
                 else if (Test == "empty") { if (Leaves.All(l => Empty(s, l))) return $"has an empty {Member}"; }
@@ -142,11 +152,11 @@ internal sealed partial class ActorFileTable
             string at = f[3] == "raw" ? Placeholder().Match(member).Groups[1].Value : local;
             var hops = at.Split('/');
             // a member of a document that is named further up
-            static Condition[] When(string s) => [.. Regex.Matches(s, @"!?(?:\S+ > )*\S+").Select(m => Condition.Parse(m.Value))];
+            static Condition[] When(string s) => [.. Regex.Matches(s, @"!?(?:\S+ > )*\S+").Where(m => m.Value[0] != '?' && !m.Value.EndsWith("=first")).Select(m => Condition.Parse(m.Value))];
             var e = new Entry(Step(f[2]),
                 f[3] switch { "doc" => ActorFileKind.Document, "ai" => ActorFileKind.AI, "phive" => ActorFileKind.Physics, _ => ActorFileKind.Other },
                 member, hops[..^1].Select(Hop.Parse).ToArray(), f[3] == "raw" ? member : hops[^1], f[5] is "-" or "created" ? [] : When(f[5]),
-                f[6] == "-" ? null : ParamSchema.Default.Find(f[6]) ?? throw new InvalidDataException($"ActorFiles: no class {f[6]}"), Judge(f[7], f[2]), Judge(f[8], f[2]), f[9] == "direct") { Created = f[5] == "created" };
+                f[6] == "-" ? null : ParamSchema.Default.Find(f[6]) ?? throw new InvalidDataException($"ActorFiles: no class {f[6]}"), Judge(f[7], f[2]), Judge(f[8], f[2]), f[9] == "direct") { Created = f[5] == "created", AlsoEmpty = f[5].Contains('?'), First = FirstOf().Match(f[5]) is { Success: true } m ? m.Groups[1].Value : null };
             if (up >= 0) documents[(f[1], member[..up])].Next.Add(e);
             else
             {
@@ -182,9 +192,13 @@ internal sealed partial class ActorFileTable
     [GeneratedRegex(@"\{((?:[^{}:]|\{\})+)(?::(\w+))?\}")]
     private static partial Regex Placeholder();
 
-    /// <summary>The names an entry finds in a document that are not empty: as written, and the file.</summary>
-    internal static IEnumerable<(string Reference, string? File)> Names(Entry e, ParamStruct root)
+    [GeneratedRegex(@"(\w+)=first")]
+    private static partial Regex FirstOf();
+
+    /// <summary>The names an entry finds in a document: as written, and the file. Empty ones only for <see cref="Entry.AlsoEmpty"/>.</summary>
+    internal static IEnumerable<(string Reference, string? File, bool Empty)> Names(Entry e, ParamStruct root)
     {
+        var seen = new HashSet<int>();
         foreach (var s in e.Created ? Created(Structures(root, e.Path, 0)) : Structures(root, e.Path, 0, e.When))
         {
             if (e.Kind == ActorFileKind.Other)
@@ -196,12 +210,14 @@ internal sealed partial class ActorFileTable
                     empty |= n++ == 0 && name.Length == 0; first = name;
                     return m.Groups[2].Value switch { "file" => RuntimePath.FileName(name), "stem" => RuntimePath.Stem(name), "base" => RuntimePath.BaseName(name), _ => name };
                 });
-                if (!empty) yield return (n == 1 ? first : file, file);
+                if (!empty || e.AlsoEmpty) yield return (n == 1 ? first : file, file, empty);
                 continue;
             }
-            foreach (var name in Values(s, Hop.Parse(e.Leaf)))
+            var leaf = Hop.Parse(e.Leaf);
+            if (e.First != null && (leaf.All || Text(s.Read(leaf.Name)).Length != 0) && !seen.Add(s.EnumValue(e.First))) continue;
+            foreach (var name in Values(s, leaf))
                 if (name.Length != 0)
-                    yield return (name, e.Kind switch { ActorFileKind.AI => RuntimePath.AI(name), ActorFileKind.Physics => RuntimePath.Physics(name), _ => e.Direct ? name : RuntimePath.Format(name) });
+                    yield return (name, e.Kind switch { ActorFileKind.AI => RuntimePath.AI(name), ActorFileKind.Physics => RuntimePath.Physics(name), _ => e.Direct ? name : RuntimePath.Format(name) }, false);
         }
     }
 

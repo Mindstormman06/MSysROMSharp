@@ -44,7 +44,7 @@ static class ActorCheck
     static string? Refused(ActorComponent c) => c._refusedAt.Where(s => s.Step != null || PostOk.Contains(c.Slot)).OrderBy(s => s.Step ?? int.MaxValue).Select(s => s.Crash ? "stopped" : "refused").FirstOrDefault();
     /// <summary>The text form of files.py: the files that component parameters name.</summary>
     static string Files(Actor a) => string.Join('\n', a.Components.Where(c => FileSlots.Contains(c.Slot)).SelectMany<ActorComponent, string>(c => Refused(c) is { } how ? [$"{c.Slot} {how}"] : c.Files.Where(f => f.Member != "Modules[]").Select(f =>
-            (f.Kind == ActorFileKind.Document && GeneralFormatPath.GetTypeName(f.FilePath) == null ? null : f.FilePath) is { } p && (f.Kind != ActorFileKind.Other || !p.EndsWith(".baev") || f.FileExists)
+            (f.Kind == ActorFileKind.Document && GeneralFormatPath.GetTypeName(f.FilePath) == null ? null : f.FilePath) is { } p && (f.Kind != ActorFileKind.Other || c.Slot == 2 || !p.EndsWith(".baev") || f.FileExists)
                 ? $"{c.Slot} {(f.Step is { } n ? n : "post")} {(f.Kind == ActorFileKind.AI ? "ai " + f.Reference : p)}" : "").Where(l => l.Length > 0).Distinct().OrderBy(Encoding.UTF8.GetBytes, ByteOrder.Instance)));
 
     /// <summary>--actor-files-text [romfs] name...</summary>
@@ -167,7 +167,7 @@ static class ActorCheck
             Console.WriteLine("== actor files: the reference was made from a romfs with other files");
             return 1;
         }
-        var fails = new ConcurrentBag<string>(); var missing = new ConcurrentDictionary<string, string>(); int ok = 0, files = 0, sequences = 0, events = 0;
+        var fails = new ConcurrentBag<string>(); var missing = new ConcurrentDictionary<string, string>(); int ok = 0, files = 0, sequences = 0, events = 0; var models = new ConcurrentDictionary<string, byte>();
         using var loaders = new ThreadLocal<ActorLoader>(() => new ActorLoader(sys));
         Parallel.For(0, names.Length, i =>
         {
@@ -178,6 +178,13 @@ static class ActorCheck
                 // these are read only when asked for: every one has to open
                 Interlocked.Add(ref sequences, x.Components.Count(c => c.AS != null));
                 Interlocked.Add(ref events, x.Components.Sum(c => c.Files.Count(f => f.AnimationEvents != null)));
+                foreach (var c in x.Components) foreach (var f in c.Files)
+                    if (f.FileExists && f.FilePath.EndsWith(".bfres") && models.TryAdd(f.FilePath, 0))
+                    {
+                        // ModelComponent wants the model that the file is named after
+                        var m = f.Model!; string name = f.FilePath[(f.FilePath[..^6].LastIndexOf('.') + 1)..^6];
+                        if (c.Slot == 2 && name != "anim" && m.FindModel(name) == null) fails.Add($"{names[i]}: {f.FilePath} has no model {name}");
+                    }
                 foreach (var c in x.Components) foreach (var f in c.Files) if (!f.FileExists) missing.TryAdd(f.FilePath, names[i]);
                 if (SHA256.HashData(Encoding.UTF8.GetBytes(Files(x))).AsSpan(0, 8).SequenceEqual(reference.AsSpan(32 + 8 * i, 8))) Interlocked.Increment(ref ok);
                 else fails.Add(names[i]);
@@ -186,7 +193,7 @@ static class ActorCheck
         });
         foreach (var f in fails.Order().Take(20)) Console.WriteLine("  FAIL " + f);
         foreach (var g in missing.GroupBy(f => f.Key[..(f.Key.IndexOf('/') + 1)] + "*" + f.Key[f.Key.LastIndexOf('.')..]).OrderBy(g => g.Key)) Console.WriteLine($"  not there: {g.Count()} {g.Key}, e.g. {g.Min(f => f.Key)}");
-        Console.WriteLine($"== actor files: {ok}/{names.Length} actors as in the exe, {files} files, {sequences} animation sequences and {events} animation event files opened ({sw.Elapsed.TotalSeconds:F1}s)");
+        Console.WriteLine($"== actor files: {ok}/{names.Length} actors as in the exe, {files} files, {sequences} animation sequences and {events} animation event files opened, {models.Count} different model files opened ({sw.Elapsed.TotalSeconds:F1}s)");
         return fails.IsEmpty ? 0 : 1;
     }
 

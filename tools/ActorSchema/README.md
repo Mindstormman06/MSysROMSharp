@@ -34,9 +34,13 @@ made-up sets of component files.
 
 Limits:
 - Each component runs alone in `files.py`. What it needs from the rest of the running game is not there. For the components whose
-  initialization does not get to its end that way, only the files asked for up to there are known. For 2, 23, 32, 34, 42, 54, 58, 62-66,
+  initialization does not get to its end that way, only the files asked for up to there are known. For 23, 32, 34, 42, 54, 58, 62-66,
   74, 86, 88, 104, 107, 110, 111, 123, 130, 132-135, 144, 146, 147, 161 and 166 no real file ran through to the end.
 - A made-up actor the exe refuses is only checked for being refused in the library too, not for the reason.
 - Not followed: the models of UMii (slot 156), which the running game puts together, the files of Cave and CaveEnvironment (46, 47),
   which depend on the scene, and what a Shooter creates for a weapon made from the pouch (`IsAttachInitAllCreate`).
-- The names of models and physics files are followed, but these files are not opened.
+- That a second entry for a `BrainVerb` (43) loads nothing is read in the code (0x7100d8f6d0). The made-up cases check it.
+- The model component (2) runs without its `postInitialize`: that it refuses a missing model is read in the code (0x7102474994). It also refuses a
+  file without a model of the name it asks for. The loader does not open the model to look for that, but `--actor-files` does: all have it.
+- Not followed: the models that `GameGraphicsModule::getActorSubModels` (0x7100e3db78) adds for weapons and shields with something fused to them.
+- The names of physics files are followed, but these files are not opened.

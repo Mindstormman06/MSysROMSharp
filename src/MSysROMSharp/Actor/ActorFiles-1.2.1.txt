@@ -3,12 +3,18 @@
 #   step: the initialization step that asks for it, or post
 #   kind: doc: a parameter document. ai: a file of the AI system, see AIControllerSet::initialize. phive: a file of the physics library, whose name goes through phive::FormatResourcePath. raw: another file; its name with the members in {}: {m} as it is, {m:file} without its folders, {m:stem} without the extension too, {m:base} up to the first dot
 #   member: a/b: member b of the structure a; []: each entry of a list; {}: each entry of a map; " > ": in the document that this names
-#   when: the bools that have to be true, or with ! false, or names that must not be empty. -: none. created: those that Shooter::postInitialize 0x7101017b54 creates: see ActorFileTable.Created
+#   when: the bools that have to be true, or with ! false, or names that must not be empty. ?name: it is asked for even if the name is empty. name=first: of the entries with the same value in it, only the first that names a file counts. -: none. created: those that Shooter::postInitialize 0x7101017b54 creates: see ActorFileTable.Created
 #   class: what the exe takes the document as. missing, other: what happens without it, or with one of another class: accept | refuse | crash, with :step if that is not the step that asks for it. -: not seen in the parts that can be run alone
 #   path: runtime: the name goes through engine::util::FormatRuntimePath first; direct: it is given to the loader as it is
 # R slot step member test when: values that make a component refuse its files
 #   test: empty: no text, or no entries; with more than one member: all of them. <1: a number below 1. <x: below member x. >2*x: more than twice the entries of x. none: no entry has it true. gamedata: nothing is left of the name after 0x71007dab98. key: crashes the game if the number, or for 0 the Murmur3 hash of the base name of Actor, is 0 or there twice
-#   when: the bool that has to be true, or with ! false or 0
+#   when: the bool that has to be true, or with ! false or 0. /name: a name in the document itself that must not be empty
+F	2	1	raw	Model/{ModelProjectName}.{FmdbName}.bfres	?ModelProjectName FmdbName	-	refuse:post	-	-
+F	2	1	raw	AnimationEvent/Animation/{ModelProjectName}.anim.baev	?ModelProjectName FmdbName	-	-	-	-
+F	2	1	raw	Model/{ModelProjectName}.anim.bfres	?ModelProjectName FmdbName	-	-	-	-
+F	2	1	raw	Model/{SubModels[]/ModelProjectName}.{SubModels[]/FmdbName}.bfres	FmdbName	-	refuse:post	-	-
+F	2	1	raw	AnimationEvent/Animation/{SubModels[]/ModelProjectName}.anim.baev	FmdbName	-	-	-	-
+F	2	1	raw	Model/{SubModels[]/ModelProjectName}.anim.bfres	FmdbName	-	-	-	-
 F	6	1	raw	Model/{AnimationResources[]/ModelProjectName}.anim.bfres	-	-	-	-	-
 F	6	1	raw	AnimationEvent/Animation/{AnimationResources[]/ModelProjectName:file}.anim.baev	-	-	-	-	-
 F	6	1	raw	Model/{AnimationResources[]/ModelProjectName}.{AnimationResources[]/RetargetModel}.bfres	AnimationResources[]/IsRetarget	-	-	-	-
@@ -59,8 +65,8 @@ F	25	post	raw	Pack/Actor/{ActorHoldSettings{}/Actor:base}.pack	ActorHoldSettings
 F	35	0	doc	Anchors[]/Actors[]/DynamicParam	-	engine__component__BlackboardParamTable	accept	accept	direct
 F	38	0	doc	ClientList[]	-	game__attention__ClientParam	refuse:post	refuse:post	runtime
 F	43	0	doc	SchedulerParamPath	-	game__bsa__SchedulerParam	refuse:1	refuse:1	direct
-F	43	1	doc	SchedulerParamPath > BrainVerbs[]/ActionSeqContainer	!SchedulerParamPath > UseCustomScheduler	game__bsa__ActionSeqContainer	accept	accept	direct
-F	43	1	doc	SchedulerParamPath > BrainVerbs[]/FormChangeActionSeqContainers{}	!SchedulerParamPath > UseCustomScheduler SchedulerParamPath > BrainVerbs[]/ActionSeqContainer	game__bsa__ActionSeqContainer	accept	accept	direct
+F	43	1	doc	SchedulerParamPath > BrainVerbs[]/ActionSeqContainer	!SchedulerParamPath > UseCustomScheduler SchedulerParamPath > BrainVerbs[]/BrainVerb=first	game__bsa__ActionSeqContainer	accept	accept	direct
+F	43	1	doc	SchedulerParamPath > BrainVerbs[]/FormChangeActionSeqContainers{}	!SchedulerParamPath > UseCustomScheduler SchedulerParamPath > BrainVerbs[]/ActionSeqContainer SchedulerParamPath > BrainVerbs[]/BrainVerb=first	game__bsa__ActionSeqContainer	accept	accept	direct
 F	43	1	doc	SchedulerParamPath > InterruptSeqParam	!SchedulerParamPath > UseCustomScheduler	game__bsa__InterruptSeqParam	refuse:post	refuse:post	direct
 F	43	1	doc	SchedulerParamPath > FormChangeInterruptSeqParams{}	!SchedulerParamPath > UseCustomScheduler	game__bsa__InterruptSeqParam	accept	accept	direct
 F	43	2	doc	SchedulerParamPath > MovementControlSeqParam	!SchedulerParamPath > UseCustomScheduler	game__bsa__MovementControlSequnceParameters	refuse:post	refuse:post	direct
@@ -121,6 +127,8 @@ F	130	post	raw	Pack/Actor/{TowingDeviceFileName}.pack	-	-	-	-	-
 F	137	post	raw	Pack/Actor/{ShootableActorSettings[]/Actor:base}.pack	created	-	-	-	-
 F	160	post	raw	Pack/Actor/{WeakPointActorArray[]/ActorPath:base}.pack	-	-	-	-	-
 F	165	post	raw	Pack/Actor/{ActorHoldSettings{}/Actor:base}.pack	ActorHoldSettings{}/IsCreateFirstWithHolder	-	-	-	-
+R	2	1	SubModels[]/FmdbName	empty	/FmdbName
+R	2	1	SubModels[]/ModelProjectName	empty	/FmdbName
 R	9	post	RootAIRef PostCalcAIRef PostUpdateMatrix PostSensorAIRef	empty	-
 R	10	2	ControllerSetPath > ShapeNamePathAry[]/FilePath	empty	-
 R	10	2	ControllerSetPath > RagdollReactionList[]/FilePath	empty	-
