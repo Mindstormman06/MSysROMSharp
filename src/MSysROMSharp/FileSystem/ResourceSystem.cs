@@ -256,9 +256,8 @@ public sealed class ResourceSystem
         {
             case CompressionCodec.Zstd:
             {
-                var head = stored.Span[..Math.Min(0x20, stored.Length)];
-                var h = ZstdResource.ReadFrameHeader(head);
-                if (h.ContentSizeKnown && (int)h.ContentSize != -1) decompressedSizeHint = ((int)h.ContentSize + 0x1F) & ~0x1F;
+                int hint = ZstdResource.ReadSizeHint(stored.Span);
+                if (hint != -1) decompressedSizeHint = (hint + 0x1F) & ~0x1F;
                 data = ZstdResource.Decompress(stored.Span, Dictionaries, out var hdr, out _, options.MaxDecompressedSize, options.Alignment);
                 dictId = hdr.DictionaryId;
                 decoded = true;
@@ -274,7 +273,7 @@ public sealed class ResourceSystem
                 int s = MeshCodecPackage.GetDecompressedSize(stored.Span);
                 if (s != -1) decompressedSizeHint = (s + 0x1F) & ~0x1F;
                 var mc = new MeshCodecPackage(stored);
-                data = mc.Bfres;
+                data = mc.Data; // BFRES + decoded FMSH buffers, as ares::ParallelMcDecompressor leaves the buffer
                 meshBlock = mc.MeshBlock;
                 decoded = true;
                 break;
@@ -379,22 +378,28 @@ public sealed class ResourceSystem
     public ByamlDocument LoadByml(string resourcePath, LoadOptions? options = null) => new(Load(resourcePath, options).Data);
 
     /// <summary>
-    /// Loads a general-format document and resolves its <c>$parent</c> chain as
-    /// pp::GeneralFormatMgr::loadDocumentImpl_ / pp::ParentResolver::loadParent do. Accepts a resource
-    /// path ("Foo/Bar.game__x__Y.bgyml") or a Work path ("Work/Foo/Bar.game__x__Y.gyml"). Each document
-    /// (the requested one and every parent) is looked up in the resident cache, then
-    /// <paramref name="archive"/> if given (no romfs fallback), else romfs.
+    /// Loads a general-format document and resolves every <c>$parent</c> in it (root, nested structs,
+    /// array elements) as pp::GeneralFormatMgr::loadDocumentImpl_ / pp::TypedParam::resolveParent do.
+    /// Accepts a resource path ("Foo/Bar.game__x__Y.bgyml") or a Work path
+    /// ("Work/Foo/Bar.game__x__Y.gyml"). Each referenced document is looked up in the resident cache,
+    /// first in <paramref name="cache"/> (pp::GeneralFormatMgr's document map; see
+    /// <see cref="GeneralFormatCache"/>), then the resident cache, then <paramref name="archive"/> if
+    /// given (no romfs fallback, like a thread-local archive), else romfs. Every document loaded is
+    /// added to the cache. Without a cache, a fresh one is used for this call only.
+    /// <paramref name="maxDepth"/> bounds the reference depth, and a reference cycle throws. The
+    /// engine has neither check; they are library guards.
     /// </summary>
-    public GeneralFormatDocument LoadGeneralFormat(string path, SarcArchive? archive = null, int maxDepth = 32)
+    public GeneralFormatDocument LoadGeneralFormat(string path, SarcArchive? archive = null, GeneralFormatCache? cache = null, int maxDepth = 32)
     {
         string resourcePath = path.EndsWith(".bgyml", StringComparison.Ordinal)
             ? GeneralFormatPath.StripPrefix(path)
             : GeneralFormatPath.ToResourcePath(path) ?? throw new ResourceLoadException($"'{path}' is not a general-format name (Name.type.gyml)");
-        return LoadGeneralFormatCore(resourcePath, archive, maxDepth, new HashSet<string>(StringComparer.Ordinal));
+        return LoadGeneralFormatCore(resourcePath, archive, maxDepth, new HashSet<string>(StringComparer.Ordinal), cache ?? new GeneralFormatCache());
     }
 
-    private GeneralFormatDocument LoadGeneralFormatCore(string resourcePath, SarcArchive? archive, int depth, HashSet<string> visiting)
+    private GeneralFormatDocument LoadGeneralFormatCore(string resourcePath, SarcArchive? archive, int depth, HashSet<string> visiting, GeneralFormatCache loaded)
     {
+        if (loaded.TryGet(resourcePath, out var cached)) return cached;
         if (depth <= 0) throw new ResourceLoadException($"$parent chain too deep at '{resourcePath}'");
         if (!visiting.Add(resourcePath)) throw new ResourceLoadException($"$parent cycle at '{resourcePath}'");
 
@@ -402,8 +407,11 @@ public sealed class ResourceSystem
         var doc = new ByamlDocument(res.Data);
         string? parentValue = GeneralFormatDocument.ReadParentValue(doc);
         ParentReference? parent = parentValue != null ? GeneralFormatPath.ResolveParent(parentValue, resourcePath) : null;
-        GeneralFormatDocument? parentDoc = parent is { } pr ? LoadGeneralFormatCore(pr.ResourcePath, archive, depth - 1, visiting) : null;
+        GeneralFormatDocument? parentDoc = parent is { } pr ? LoadGeneralFormatCore(pr.ResourcePath, archive, depth - 1, visiting, loaded) : null;
+        var gf = new GeneralFormatDocument(resourcePath, doc, parentDoc, parentValue, parent,
+                                           p => LoadGeneralFormatCore(p, archive, depth - 1, visiting, loaded));
         visiting.Remove(resourcePath);
-        return new GeneralFormatDocument(resourcePath, doc, parentDoc, parentValue, parent);
+        loaded.Add(gf);
+        return gf;
     }
 }

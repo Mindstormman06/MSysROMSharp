@@ -13,6 +13,13 @@ using MSysROMSharp.Resource;
 if (args.Length > 0 && args[0] == "--find") return Find.Run(args);
 if (args.Length > 0 && args[0] == "--dump") return Dump.Run(args);
 if (args.Length > 0 && args[0] == "--members") return Members.Run(args);
+if (args.Length > 0 && args[0] == "--nested-parents") return NestedParents.Run(args);
+if (args.Length > 0 && args[0] == "--meshcodec") return MeshCodecCheck.Run(args);
+if (args.Length > 0 && args[0] == "--meshcodec-cases") return MeshCodecCases.Run(args);
+if (args.Length > 0 && args[0] == "--meshcodec-poison") return MeshCodecCases.Poison(args);
+if (args.Length > 0 && args[0] == "--package-cases") return PackageCases.Run(args);
+if (args.Length > 0 && args[0] == "--zs") return ZsCheck.Run(args);
+if (args.Length > 0 && args[0] == "--zs-cases") return ZsCheck.Cases(args);
 string romfs = args.Length > 0 ? args[0] : @"E:\Nintendo Stuff\ROMS\Switch\Tears Dump\romfs";
 int sample = args.Length > 1 ? int.Parse(args[1]) : 400;
 var rng = new Random(12345);
@@ -215,6 +222,7 @@ foreach (var (path, key, ok, rest) in new[] { ("Foo", "Foo", true, ""), ("Foo.Ba
 Console.WriteLine($"  $parent values with a '?' sub-path: {subPathCount}");
 foreach (var w in new[] { "Work/Scene/FormalScene.engine__scene__SceneParam.gyml", "/A/B.c__d.gyml", "Foo.gyml" })
     Console.WriteLine($"  {w} -> {GeneralFormatPath.ToResourcePath(w) ?? "(refused)"}");
+try { ParentTests.Run(sys, Fail); } catch (Exception e) { Fail($"nested $parent tests: {e.Message}"); }
 
 // ------------------------------------------------------------------ MeshCodec
 Section("MeshCodec (.bfres.mc)");
@@ -226,10 +234,12 @@ foreach (var f in Pick(all.Where(f => f.EndsWith(".bfres.mc")).ToList(), 400))
         var res = sys.Load(f[..^3]);
         var raw = dev.TryRead(f, out var bytes) ? bytes : default;
         int expect = MeshCodecPackage.GetDecompressedSize(raw.Span);
+        // Data is the engine buffer: BFRES + decoded FMSH buffers, exactly header-size bytes.
+        uint bfresSize = BitConverter.ToUInt32(res.Span[0x1C..]);
         if (!res.Span[..4].SequenceEqual("FRES"u8)) Fail($"{f}: not FRES");
-        else if (res.Data.Length > expect) Fail($"{f}: bfres {res.Data.Length} > header {expect}");
-        else if (res.Data.Length < expect && (res.MeshCodecBlock.Length < 4 || !res.MeshCodecBlock.Span[..4].SequenceEqual("FMSH"u8))) Fail($"{f}: header size {expect} > bfres {res.Data.Length} but no FMSH block");
-        else { mcOk++; if (res.Data.Length == expect) mcNoMesh++; }
+        else if (res.Data.Length != expect) Fail($"{f}: output {res.Data.Length} != header {expect}");
+        else if (bfresSize < expect && (res.MeshCodecBlock.Length < 4 || !res.MeshCodecBlock.Span[..4].SequenceEqual("FMSH"u8))) Fail($"{f}: header size {expect} > bfres {bfresSize} but no FMSH block");
+        else { mcOk++; if (bfresSize == expect) mcNoMesh++; }
     }
     catch (Exception e) { Fail($"{f}: {e.Message}"); }
 }

@@ -3,21 +3,33 @@ using MSysROMSharp.Byml;
 namespace MSysROMSharp.Param;
 
 /// <summary>
-/// A general-format (.bgyml) parameter document with its <c>$parent</c> chain resolved.
+/// A general-format (.bgyml) parameter document with its <c>$parent</c> references resolved.
 ///
-/// Engine flow: pp::GeneralFormatMgr::loadDocumentImpl_ (0x71008942d8) creates the document, then
-/// pp::TypedParam::resolveParent loads the parent through pp::ParentResolver::loadParent
-/// (0x71008955a0). The child does not copy the parent's values. Each generated getter checks the
-/// presence bit of its field on the child, and if it is clear, walks the parent handle
-/// (TypedParam +0x10/+0x18) to the nearest document that has the field (e.g.
-/// GlobalResidentEvent::getInvStartGameData 0x7100cb29c8, ResidentActorMgrParam::getResidentActors
-/// 0x710101516c). So, per schema field:
+/// Engine flow: pp::GeneralFormatMgr::loadDocumentImpl_ (0x71008942d8) builds the document's
+/// TypedParam tree, then pp::TypedParam::resolveParent (0x7100894860) runs over it. The child does
+/// not copy values: each getter checks its field's presence bit and otherwise asks the parent
+/// TypedParam (e.g. GlobalResidentEvent::getInvStartGameData 0x7100cb29c8). Rules, all read from the
+/// exe:
 /// <list type="bullet">
-///   <item>scalars, strings and arrays come whole from the nearest document that sets them;</item>
-///   <item>nested structs are their own TypedParams, so their fields resolve one by one.</item>
+///   <item>Any struct (the root, a nested struct, an array element, a map value) can carry its own
+///   string "$parent". If it is non-empty, pp::ParentResolver::initParent (0x7100894b38) loads that
+///   document (relative to the document holding the struct) and the struct inherits from it alone.
+///   "*" means no parent. An empty string counts as no own parent.</item>
+///   <item>A struct without its own "$parent" inherits from the struct at the same path in its
+///   enclosing context: pp::ParentResolver::trySetParent (0x71008962e8) searches the context's parent
+///   chain with the visitor at vtable 0x71045d0a38, joining keys with "%s.%s" (FUN_710229fecc).
+///   The context is the nearest enclosing struct that has its own "$parent".</item>
+///   <item>Array elements never inherit by index: pp::TypedParamBuffer::resolveParent (0x71022a0a50)
+///   gives each element only its own "$parent", and resolves its children with no context.</item>
 /// </list>
-/// <see cref="Merged"/> is that resolution done eagerly over the BYML tree: dictionaries merge per
-/// key, recursively, and every other node is taken whole from the child.
+/// <see cref="Merged"/> applies these rules eagerly to the BYML tree. Scalars and arrays come whole
+/// from the nearest document that sets them, and dictionaries merge per key.
+///
+/// The rest depends on the schema, which the data does not carry. A TypedParamBuffer only takes its
+/// parent's array when its mode (+0x20) is 1. A TypedParamMap (0x71022a17d8) or TypedParamEnumMap
+/// (0x7101278a38) takes its parent's map when its mode (+0x28) is non-zero, and merges entries per key
+/// only when that mode is 2. Merged acts as if every array has mode 1 and every dictionary is a
+/// struct or a mode-2 map. For a field with another mode, the engine inherits less than Merged shows.
 /// </summary>
 public sealed class GeneralFormatDocument
 {
@@ -27,41 +39,97 @@ public sealed class GeneralFormatDocument
     public string ResourcePath { get; }
     /// <summary>The file itself, before inheritance.</summary>
     public ByamlDocument Raw { get; }
-    /// <summary>Raw <c>$parent</c> string, if present.</summary>
+    /// <summary>The file as a tree, before inheritance ("$parent" keys included).</summary>
+    public ByamlNode Own { get; }
+    /// <summary>Raw root <c>$parent</c> string, if present.</summary>
     public string? ParentValue { get; }
     public ParentReference? Parent { get; }
-    /// <summary>The resolved parent (already merged with its own parents), or null.</summary>
+    /// <summary>The resolved root parent, or null.</summary>
     public GeneralFormatDocument? ParentDocument { get; }
-    /// <summary>Merged view: the parent chain's data with this document's values applied on top.</summary>
+    /// <summary>Documents loaded for "$parent" values below the root, by resource path.</summary>
+    public IReadOnlyDictionary<string, GeneralFormatDocument> NestedParents => _nested;
+    /// <summary>Merged view: every "$parent" resolved (rules in the class summary). No "$parent" keys remain.</summary>
     public ByamlNode Merged { get; }
 
     /// <summary>Type component of the file name (e.g. "game__actor__ActorParam").</summary>
     public string? TypeName => GeneralFormatPath.GetTypeName(ResourcePath);
 
-    internal GeneralFormatDocument(string resourcePath, ByamlDocument raw, GeneralFormatDocument? parentDoc, string? parentValue, ParentReference? parent)
+    private readonly Dictionary<string, GeneralFormatDocument> _nested = new(StringComparer.Ordinal);
+    private readonly Func<string, GeneralFormatDocument>? _loadDocument;
+
+    // loadDocument loads another general-format document by resource path, for "$parent" values
+    // below the root. Null: nested "$parent" values throw.
+    internal GeneralFormatDocument(string resourcePath, ByamlDocument raw, GeneralFormatDocument? parentDoc, string? parentValue, ParentReference? parent,
+                                   Func<string, GeneralFormatDocument>? loadDocument)
     {
         ResourcePath = resourcePath;
         Raw = raw;
         ParentValue = parentValue;
         Parent = parent;
         ParentDocument = parentDoc;
+        _loadDocument = loadDocument;
+        Own = raw.ToNode();
 
-        var own = raw.ToNode();
-        if (own.Value is ByamlDictionary d) d.Remove(ParentKey);
+        ByamlNode? rootBase = null;
+        if (parentDoc != null)
+            rootBase = parent?.SubPath is { Length: > 0 } sub
+                ? SelectSubPath(parentDoc, sub) ?? throw new ResourceLoadException($"$parent sub-path '{sub}' not found in '{parentDoc.ResourcePath}'")
+                : parentDoc.Merged;
+        Merged = Own.Value is ByamlDictionary ? ResolveStruct(Own, rootBase) : Own.Clone();
+    }
 
-        if (parentDoc == null)
+    // A struct (dictionary): its own "$parent" (below the root) replaces the context; then each key
+    // resolves against the base's value at the same key.
+    private ByamlNode ResolveStruct(ByamlNode own, ByamlNode? context, bool nested = false)
+    {
+        var d = own.AsDictionary;
+        ByamlNode? baseNode = context;
+        if (nested && TryGetOwnParent(own, out var pv))
+            baseNode = LoadNestedBase(pv);
+
+        var result = baseNode?.Value is ByamlDictionary bd ? new ByamlNode(own.Type, bd.Clone()) : new ByamlNode(own.Type, new ByamlDictionary());
+        var rd = result.AsDictionary;
+        foreach (var (k, v) in d)
         {
-            Merged = own;
+            if (k == ParentKey && own.Type == ByamlNodeType.Dictionary && v.Type == ByamlNodeType.String) continue; // the struct's parent field, not data
+            rd[k] = Resolve(v, baseNode?[k]);
         }
-        else
-        {
-            var baseNode = parentDoc.Merged;
-            if (parent?.SubPath is { Length: > 0 } sub)
-                baseNode = SelectSubPath(baseNode, sub) ?? throw new ResourceLoadException($"$parent sub-path '{sub}' not found in '{parentDoc.ResourcePath}'");
-            var merged = baseNode.Clone();
-            ApplyOverride(merged, own);
-            Merged = merged;
-        }
+        return result;
+    }
+
+    private ByamlNode Resolve(ByamlNode own, ByamlNode? context) => own.Value switch
+    {
+        ByamlDictionary => ResolveStruct(own, context?.IsDictionary == true ? context : null, nested: true),
+        // TypedParamBuffer::resolveParent: elements get no context, only their own "$parent".
+        List<ByamlNode> a => new ByamlNode(own.Type, a.Select(e => e.Value is ByamlDictionary ? ResolveStruct(e, null, nested: true) : e.Clone()).ToList()),
+        _ => own.Clone(),
+    };
+
+    /// <summary>
+    /// A struct's own "$parent", as pp::TypedParam::loadBgyml reads it: a 0xA0 string under the key
+    /// "$parent" of a 0xC1/0xC4 dictionary. Empty strings count as absent (resolveParent tests the
+    /// first character).
+    /// </summary>
+    private static bool TryGetOwnParent(ByamlNode dict, out string value)
+    {
+        value = "";
+        if (dict.Type != ByamlNodeType.Dictionary) return false;
+        if (dict[ParentKey] is not { Type: ByamlNodeType.String, Value: string s } || s.Length == 0) return false;
+        value = s;
+        return true;
+    }
+
+    private ByamlNode? LoadNestedBase(string parentValue)
+    {
+        // initParent: "*" returns at once, so the struct has no parent and no context.
+        if (parentValue == "*") return null;
+        var r = GeneralFormatPath.ResolveParent(parentValue, ResourcePath);
+        if (r is not { } pr) return null;
+        if (_loadDocument == null) throw new ResourceLoadException($"'{ResourcePath}' has a nested $parent '{parentValue}' but no document loader");
+        if (!_nested.TryGetValue(pr.ResourcePath, out var doc))
+            _nested[pr.ResourcePath] = doc = _loadDocument(pr.ResourcePath);
+        if (pr.SubPath is not { Length: > 0 } sub) return doc.Merged;
+        return SelectSubPath(doc, sub) ?? throw new ResourceLoadException($"$parent sub-path '{sub}' not found in '{doc.ResourcePath}' (referenced from '{ResourcePath}')");
     }
 
     /// <summary>
@@ -111,48 +179,59 @@ public sealed class GeneralFormatDocument
     }
 
     /// <summary>
-    /// The '?' sub-path of a <c>$parent</c> reference. loadParent passes it to the root TypedParam's
-    /// visitor (vtable 0x71045d0a38), which tests each child's key with <see cref="CompareKeys"/> and
-    /// descends with the rest until it is empty. This follows dictionary keys. Array elements are
-    /// matched by the array type's own key function, which has not been decoded yet, so a sub-path
-    /// that reaches an array throws instead of guessing.
+    /// The struct a '?' sub-path names inside <paramref name="target"/>, or null if the engine would
+    /// not find one. pp::ParentResolver::loadParent (0x7100894e98) runs the visitor at vtable
+    /// 0x71045d0a38 over the target document's root TypedParam and accepts only a struct.
+    /// <list type="bullet">
+    ///   <item>Struct members and map entries are matched with <see cref="CompareKeys"/>
+    ///   (FUN_71022a032c, pp::TypedParamMap::findComposite 0x7100a0ef8c).</item>
+    ///   <item>Array elements are matched by their index written with "%d" (0x71036db76d), so
+    ///   "List[2].X" reaches element 2 (pp::TypedParamBuffer::findComposite 0x710124e09c). The target
+    ///   document's buffer holds only the elements of its own file, so an array that the target only
+    ///   inherits has no elements here.</item>
+    ///   <item>When a key matches but the rest of the path fails beneath it, the search goes on with
+    ///   the next key or index.</item>
+    ///   <item>Scalars never match. A path that ends on an array or a map is refused: loadParent
+    ///   accepts the result only when it is the struct the search ended in.</item>
+    /// </list>
+    /// Two limits come from the missing schema. The engine visits struct members in schema order and
+    /// this method in BYML key order; that only matters if two keys both match, which needs a key
+    /// containing one of "[]{}.". The engine also finds a struct member that no file in the chain
+    /// sets, while this method only sees keys that are present.
     /// </summary>
-    public static ByamlNode? SelectSubPath(ByamlNode node, string subPath)
-    {
-        ByamlNode cur = node;
-        string path = subPath;
-        while (path.Length != 0)
-        {
-            if (cur.IsArray)
-                throw new NotSupportedException($"$parent sub-path '{subPath}' indexes into an array; pp's array element key matching is not implemented");
-            if (cur.Value is not ByamlDictionary dict) return null;
-            ByamlNode? next = null;
-            string rest = "";
-            foreach (var (k, v) in dict)
-                if (CompareKeys(path, k, out rest)) { next = v; break; }
-            if (next == null) return null;
-            cur = next;
-            path = rest;
-        }
-        return cur;
-    }
+    public static ByamlNode? SelectSubPath(GeneralFormatDocument target, string subPath) =>
+        string.IsNullOrEmpty(subPath) ? target.Merged : SelectSubPath(target.Merged, target.Own, subPath);
 
-    /// <summary>Applies <paramref name="child"/> onto <paramref name="target"/> in place (rules in the class summary).</summary>
-    public static void ApplyOverride(ByamlNode target, ByamlNode child)
+    /// <summary>
+    /// <see cref="SelectSubPath(GeneralFormatDocument, string)"/> over a merged tree and its own
+    /// (pre-inheritance) counterpart. <paramref name="own"/> decides which arrays have elements.
+    /// </summary>
+    public static ByamlNode? SelectSubPath(ByamlNode merged, ByamlNode? own, string path)
     {
-        if (target.Value is ByamlDictionary td && child.Value is ByamlDictionary cd)
+        if (path.Length == 0) return merged.Value is ByamlDictionary ? merged : null;
+        switch (merged.Value)
         {
-            foreach (var (k, v) in cd)
-            {
-                if (td.TryGetValue(k, out var existing) && existing.Value is ByamlDictionary && v.Value is ByamlDictionary)
-                    ApplyOverride(existing, v);
-                else
-                    td[k] = v.Clone();
-            }
-            return;
+            case ByamlDictionary dict:
+                foreach (var (k, v) in dict)
+                {
+                    if (k == ParentKey) continue;
+                    if (!CompareKeys(path, k, out var rest)) continue;
+                    var hit = SelectSubPath(v, own?[k], rest);
+                    if (hit != null) return hit;
+                }
+                return null;
+            case List<ByamlNode> list:
+                if (own?.Value is not List<ByamlNode> ownList) return null;
+                for (int i = 0; i < ownList.Count && i < list.Count; i++)
+                {
+                    if (!CompareKeys(path, i.ToString(System.Globalization.CultureInfo.InvariantCulture), out var rest)) continue;
+                    var hit = SelectSubPath(list[i], ownList[i], rest);
+                    if (hit != null) return hit;
+                }
+                return null;
+            default:
+                return null;
         }
-        target.Type = child.Type;
-        target.Value = child.Clone().Value;
     }
 
     /// <summary>Every document in the chain, child first.</summary>
