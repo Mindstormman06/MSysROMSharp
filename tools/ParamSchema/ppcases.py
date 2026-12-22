@@ -1,6 +1,6 @@
 # Makes up parameter documents and has the TotK 1.2.1 exe read them (ppref.py), for the rules real files do not exercise: every
 # inheritance mode, "$type", parents of related and unrelated classes, '?' sub-paths (good and bad, with %XX), relative
-# paths, refused values, wrong node types, keys containing separators, and the BYML node types TotK does not use.
+# paths, parents that do not exist, refused values, wrong node types, keys containing separators, and the BYML node types TotK does not use.
 # The first case is an empty document of every class, for the defaults of all their members.
 # Usage: python ppcases.py <image prefix> <out.txt.gz> [cases to keep] [extra cases for a mismatch search, not kept] [processes] [seed]
 #   Each case: "D path base64" per document, "T path text" per document, then an empty line.
@@ -104,6 +104,7 @@ class Gen:
             def parent():
                 if not later: return r.choice(['*', ''])
                 q, qc = r.choice(later) if r.random() < .5 else later[0]; g_ = q[:-6] + '.gyml'
+                if r.random() < .04: g_ = 'None/' + g_     # a parent that does not exist
                 up = '../' * p.count('/'); s = r.choice(['Work/' + g_, 'Work/' + g_, g_, '/' + g_, './' + up + g_, up + g_])
                 return s + ('?' + g.path(qc) if r.random() < .3 else '')
             root = g.struct(c, 4, parent, True) if r.random() < .98 else [g.number()]
@@ -120,7 +121,6 @@ def run(seed):
     c = G(seed).case() if seed else {'Empty/d.%s.bgyml' % n: byml({})[0] for n in E.cls}; E.reset(); E.loading = []; E.absent = set(); E.on = None
     try: t = {p: E.document(p, c.get) for p in reversed(c)}
     except Exception as e: return seed, None, str(e), E.unknown
-    if E.absent: return seed, None, 'absent ' + str(E.absent), E.unknown
     return seed, ''.join('D %s %s\n' % (p, base64.b64encode(b).decode()) for p, b in c.items()) + ''.join('T %s %s\n' % (p, t[p]) for p in c) + '\n', None, E.unknown
 
 if __name__ == '__main__':

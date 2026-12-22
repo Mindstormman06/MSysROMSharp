@@ -102,6 +102,16 @@ internal sealed class ParamStruct(ParamType type, ParamType declared) : ParamCom
     /// <summary>A composite member, set or not.</summary>
     internal ParamComposite Composite(int i) => _composites[i] ??= Create(type.Composites[i], null);
     internal bool IsSet(int i) => _isSet[i];
+    internal bool IsValue(string name) => type.Find(name) is { Kind: ParamMemberKind.Value };
+    /// <summary>The number the game has for the value of an enum member.</summary>
+    internal int EnumValue(string name)
+    {
+        var e = type.Find(name)!.ValueType!.Enum!; var v = Read(name).Value;
+        for (int i = 0; i < e.Names.Count; i++) if (v is string s && e.Names[i] == s) return e.Values[i];
+        return v is null or string ? e.Refused : Convert.ToInt32(v, CultureInfo.InvariantCulture);
+    }
+    /// <summary>The empty one that a member's getter returns if no file sets it.</summary>
+    internal ParamComposite? Default(string name) => type.TryGetIndex(name, out int i) && type.Find(name)!.Kind != ParamMemberKind.Value ? Composite(i) : null;
 
     private static ParamComposite Create(ParamMember m, ParamType? structType) => m.Kind switch
     {
@@ -188,6 +198,9 @@ internal sealed class ParamStruct(ParamType type, ParamType declared) : ParamCom
             if (s.Type.Find(name) is { Kind: ParamMemberKind.Value } && s.Type.TryGetIndex(name, out int i) && s._values[i] is { } v) return v;
         return null;
     }
+
+    /// <summary><see cref="GetValue"/> with the default filled in.</summary>
+    public ByamlNode Read(string name) => GetValue(name) ?? type.Find(name)!.Default!;
 
     /// <summary>The same for a struct or container.</summary>
     public ParamComposite? GetComposite(string name)

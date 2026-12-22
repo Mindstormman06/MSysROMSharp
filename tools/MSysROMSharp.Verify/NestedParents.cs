@@ -10,9 +10,8 @@ static class NestedParents
     public static int Run(string[] a)
     {
         var sys = ResourceSystem.OpenRomfs(a[1]);
-        int docs = 0, inArray = 0, sub = 0, nestedSub = 0, resolvedDocs = 0, resolvedAfterPreload = 0, failed = 0;
+        int docs = 0, inArray = 0, sub = 0, nestedSub = 0, resolvedDocs = 0, failed = 0;
         var cache = new GeneralFormatCache();
-        var preloaded = new SortedSet<string>(System.StringComparer.Ordinal);
         GeneralFormatDocument? dragon = null;
         var subExamples = new SortedSet<string>(System.StringComparer.Ordinal);
         int CountNested(ByamlNode n, int depth)
@@ -48,29 +47,14 @@ static class NestedParents
             if (root["$parent"]?.Value is string ps && ps.Contains('?')) sub++;
             int n = CountNested(root, 0);
             if (n == 0) return;
-            // A loose-romfs parent of a pack document resolves in-game only if it is already in
-            // GeneralFormatMgr's map; model that by loading it from romfs into the shared cache.
-            for (int attempt = 0; ; attempt++)
+            try
             {
-                try
-                {
-                    var gf = sys.LoadGeneralFormat(name, archive, cache);
-                    if (HasParentKey(gf.Merged)) throw new System.Exception("a $parent key is left in Merged");
-                    if (attempt == 0) resolvedDocs++; else resolvedAfterPreload++;
-                    if (where.Contains("Enemy_Dragon_Fire.game__component__DragonParam")) dragon = gf;
-                    break;
-                }
-                catch (MSysROMSharp.ResourceNotFoundException nf) when (archive != null && attempt < 8 && sys.Device.Exists(nf.ResourcePath))
-                {
-                    sys.LoadGeneralFormat(nf.ResourcePath, null, cache);
-                    preloaded.Add(nf.ResourcePath);
-                }
-                catch (System.Exception ex)
-                {
-                    if (failed++ < 15) System.Console.WriteLine($"  FAIL {where}: {ex.Message}");
-                    break;
-                }
+                var gf = sys.LoadGeneralFormat(name, archive, cache);
+                if (HasParentKey(gf.Merged)) throw new System.Exception("a $parent key is left in Merged");
+                resolvedDocs++;
+                if (where.Contains("Enemy_Dragon_Fire.game__component__DragonParam")) dragon = gf;
             }
+            catch (System.Exception ex) { if (failed++ < 15) System.Console.WriteLine($"  FAIL {where}: {ex.Message}"); }
         }
         foreach (var f in sys.Device.Enumerate("Pack", "*.pack.zs", recursive: true).Append("Pack/Bootup.Nin_NX_NVN.pack.zs").Append("Pack/ResidentCommon.pack.zs"))
         {
@@ -89,8 +73,7 @@ static class NestedParents
         }
         foreach (var ex in subExamples) System.Console.WriteLine($"  nested sub-path: {ex}");
         System.Console.WriteLine($"{docs} docs; {inArray} array elements with their own $parent; {nestedSub} nested $parent values with a '?' sub-path; root sub-paths: {sub}");
-        foreach (var p in preloaded) System.Console.WriteLine($"  preloaded from romfs: {p}");
-        System.Console.WriteLine($"documents with nested $parent: {resolvedDocs} resolved, {resolvedAfterPreload} resolved once their loose-romfs parents were cached, {failed} failed");
+        System.Console.WriteLine($"documents with nested $parent: {resolvedDocs} resolved, {failed} failed");
         if (dragon != null)
         {
             var rms = dragon.Merged["RailMoveSetting"];

@@ -157,7 +157,7 @@ static class ParamCheck
         public GeneralFormatDocument Load(string path)
         {
             if (_docs.TryGetValue(path, out var d)) return d;
-            return _docs[path] = new GeneralFormatDocument(path, new ByamlDocument(read(path) ?? throw new ResourceNotFoundException(path, "the romfs")), Load);
+            return _docs[path] = new GeneralFormatDocument(path, new ByamlDocument(read(path) ?? throw new ResourceNotFoundException(path, "the romfs")), p => read(p) == null ? null : Load(p));
         }
     }
 
@@ -184,7 +184,7 @@ static class ParamCheck
         const int Chunk = 1000;
         Parallel.For(0, (names.Length + Chunk - 1) / Chunk, k =>
         {
-            var loader = new Loader(p => files.TryGetValue(p, out var d) ? d : null);
+            var loader = new Loader(p => files.TryGetValue(p, out var d) ? (ReadOnlyMemory<byte>?)d : null);
             for (int i = k * Chunk; i < Math.Min(names.Length, (k + 1) * Chunk); i++)
             {
                 try
@@ -220,7 +220,7 @@ static class ParamCheck
             if (line.Length == 0) { cases++; docs.Clear(); loader = null; continue; }
             var f = line.Split(' ', 3);
             if (f[0] == "D") { docs[f[1]] = Convert.FromBase64String(f[2]); continue; }
-            loader ??= new Loader(p => docs.TryGetValue(p, out var d) ? d : null);
+            loader ??= new Loader(p => docs.TryGetValue(p, out var d) ? (ReadOnlyMemory<byte>?)d : null);
             string text;
             try
             {
@@ -245,7 +245,7 @@ static class ParamCheck
     public static int Print(string[] a)
     {
         var files = Collect(ResourceSystem.OpenRomfs(a[1]));
-        foreach (var n in a[2..]) Console.WriteLine(Text(new Loader(p => files.TryGetValue(p, out var d) ? d : null).Load(n)));
+        foreach (var n in a[2..]) Console.WriteLine(Text(new Loader(p => files.TryGetValue(p, out var d) ? (ReadOnlyMemory<byte>?)d : null).Load(n)));
         return 0;
     }
 }

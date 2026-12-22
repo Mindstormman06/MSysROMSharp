@@ -1,0 +1,182 @@
+# The members of a component's parameters that name further files, found by running the TotK 1.2.1 exe: tools/ActorSchema/files.py --table. Tab-separated.
+# F slot step kind member when class missing other path
+#   step: the initialization step that asks for it, or post
+#   kind: doc: a parameter document. ai: a file of the AI system, see AIControllerSet::initialize. phive: a file of the physics library, whose name goes through phive::FormatResourcePath. raw: another file; its name with the members in {}: {m} as it is, {m:file} without its folders, {m:stem} without the extension too, {m:base} up to the first dot
+#   member: a/b: member b of the structure a; []: each entry of a list; {}: each entry of a map; " > ": in the document that this names
+#   when: the bools that have to be true, or with ! false, or names that must not be empty. -: none. created: those that Shooter::postInitialize 0x7101017b54 creates: see ActorFileTable.Created
+#   class: what the exe takes the document as. missing, other: what happens without it, or with one of another class: accept | refuse | crash, with :step if that is not the step that asks for it. -: not seen in the parts that can be run alone
+#   path: runtime: the name goes through engine::util::FormatRuntimePath first; direct: it is given to the loader as it is
+# R slot step member test when: values that make a component refuse its files
+#   test: empty: no text, or no entries; with more than one member: all of them. <1: a number below 1. <x: below member x. >2*x: more than twice the entries of x. none: no entry has it true. gamedata: nothing is left of the name after 0x71007dab98. key: crashes the game if the number, or for 0 the Murmur3 hash of the base name of Actor, is 0 or there twice
+#   when: the bool that has to be true, or with ! false or 0
+F	6	1	raw	Model/{AnimationResources[]/ModelProjectName}.anim.bfres	-	-	-	-	-
+F	6	1	raw	AnimationEvent/Animation/{AnimationResources[]/ModelProjectName:file}.anim.baev	-	-	-	-	-
+F	6	1	raw	Model/{AnimationResources[]/ModelProjectName}.{AnimationResources[]/RetargetModel}.bfres	AnimationResources[]/IsRetarget	-	-	-	-
+F	9	post	ai	RootAIRef	-	-	refuse	-	-
+F	9	post	ai	PostCalcAIRef	-	-	refuse	-	-
+F	9	post	ai	PostUpdateMatrix	-	-	refuse	-	-
+F	9	post	ai	PostSensorAIRef	-	-	refuse	-	-
+F	10	0	doc	ControllerSetPath	-	phive__ControllerSetParam	refuse:1	refuse:1	direct
+F	10	1	doc	ControllerSetPath > LookIKControllerNamePathAry[]/FilePath	-	phive__LookIKResourceHeaderParam	refuse:2	refuse:2	direct
+F	10	1	doc	ControllerSetPath > TailBoneControllerNamePathAry[]/FilePath	-	phive__TailBoneResourceHeaderParam	refuse:2	refuse:2	direct
+F	10	1	doc	ControllerSetPath > ShapeNamePathAry[]/FilePath	-	phive__ShapeParam	refuse:2	refuse:2	direct
+F	10	1	doc	ControllerSetPath > ExternalShapeNamePathAry[]/FilePath	-	phive__ShapeParam	-	-	direct
+F	10	1	doc	ControllerSetPath > RagdollReactionList[]/FilePath	-	phive__RagdollReactionListParam	refuse:2	refuse:2	direct
+F	10	2	doc	ControllerSetPath > PathCharacterController	-	phive__CharacterControllerParam	-	-	direct
+F	10	2	doc	ControllerSetPath > MatterRigidBodyNamePathAry[]/FilePath	-	phive__CharacterMatterRigidBodyParam	refuse:post	refuse:post	direct
+F	10	2	doc	ControllerSetPath > ControllerEntityNamePathAry[]/FilePath	-	phive__RigidBodyControllerEntityParam	-	-	direct
+F	10	2	doc	ControllerSetPath > RigidBodyEntityNamePathAry[]/FilePath	-	phive__RigidBodyEntityParam	refuse:post	refuse:post	direct
+F	10	2	doc	ControllerSetPath > CColEntityNamePathAry[]/FilePath	-	phive__ContactCollectionEntityParam	-	-	direct
+F	10	2	doc	ControllerSetPath > ControllerSensorNamePathAry[]/FilePath	-	phive__RigidBodyControllerSensorParam	-	-	direct
+F	10	2	doc	ControllerSetPath > RigidBodySensorNamePathAry[]/FilePath	-	phive__RigidBodySensorParam	refuse:post	refuse:post	direct
+F	10	2	doc	ControllerSetPath > CColSensorNamePathAry[]/FilePath	-	phive__ContactCollectionSensorParam	-	-	direct
+F	10	2	doc	ControllerSetPath > ShapeForInstancingCompound[]	-	phive__ShapeParam	-	-	direct
+F	10	2	doc	ControllerSetPath > LookIKControllerNamePathAry[]/FilePath > ParamVariationInfoArray[]/FilePath	-	phive__LookIKResourceVariationUnitParam	refuse:post	refuse:post	direct
+F	10	2	doc	ControllerSetPath > ConstraintControllerPath	-	phive__ConstraintControllerParam	refuse:post	refuse:post	direct
+F	10	2	doc	ControllerSetPath > FishBoneControllerNamePathAry[]/FilePath	-	phive__FishBoneControllerParam	accept	accept	direct
+F	10	2	doc	ControllerSetPath > TailBoneControllerNamePathAry[]/FilePath > VariationInfoArray[]/FilePath	-	phive__TailBoneResourceVariationUnitParam	refuse:post	refuse:post	direct
+F	10	2	doc	ControllerSetPath > ExtensionPath	-	-	-	-	direct
+F	10	2	doc	ControllerSetPath > BonePrecomputingPath	-	phive__BonePrecomputingParam	refuse:post	refuse:post	direct
+F	10	2	doc	ControllerSetPath > LookingControllerNamePathAry[]/FilePath	-	phive__LookingControllerParam	accept	accept	direct
+F	10	2	doc	ControllerSetPath > EyeTextureScrollNamePathAry[]/FilePath	-	phive__EyeTextureScrollControllerParam	accept	accept	direct
+F	10	2	doc	ControllerSetPath > HelperBoneControlBoneGroup[]/FilePath	-	phive__BoneGroupParam	accept	accept	direct
+F	10	2	doc	ControllerSetPath > PathFootIK	-	phive__FootIKParam	accept	accept	direct
+F	10	2	doc	ControllerSetPath > PathHandIK	-	phive__HandIKParam	accept	accept	direct
+F	10	2	doc	ControllerSetPath > PathBoneModifier	-	phive__BoneModifierParam	accept	accept	direct
+F	10	2	doc	ControllerSetPath > ClothReaction[]/FilePath	-	phive__ClothReaction	accept	accept	direct
+F	10	2	doc	ControllerSetPath > ClothReactionDefault	-	phive__ClothReaction	accept	accept	direct
+F	10	2	doc	ControllerSetPath > ClothAdvandecOption[]/FilePath	-	phive__ClothAdvancedOption	accept	accept	direct
+F	10	2	doc	ControllerSetPath > RagdollStructure[]/FilePath	-	phive__RagdollStructureParam	accept	accept	direct
+F	10	2	doc	ControllerSetPath > RagdollReaction[]/FilePath	-	phive__RagdollReactionParam	accept	accept	direct
+F	10	2	phive	ControllerSetPath > HelperBoneList[]/FilePath	-	-	-	-	-
+F	10	2	phive	ControllerSetPath > ClothList[]/Path	-	-	-	-	-
+F	10	2	phive	ControllerSetPath > ShapeNamePathAry[]/FilePath > PhshMesh[]/PhshMeshPath	-	-	-	-	-
+F	10	2	phive	ControllerSetPath > ShapeNamePathAry[]/FilePath > TmbMesh[]/TmbMeshPath	-	-	-	-	-
+F	10	2	doc	ControllerSetPath > RagdollReactionList[]/FilePath > Reaction[]/FilePath	-	phive__RagdollReactionParam	accept	accept	direct
+F	10	2	doc	ControllerSetPath > RagdollReactionList[]/FilePath > AnimationDrive[]/FilePath	-	phive__RagdollAnimationDriveParam	accept	accept	direct
+F	18	post	ai	EventUniqueAin	UseEventUniqueAin	-	refuse	-	-
+F	25	post	raw	Pack/Actor/{ActorHoldSettings{}/Actor:base}.pack	ActorHoldSettings{}/IsCreateFirstWithHolder	-	-	-	-
+F	35	0	doc	Anchors[]/Actors[]/DynamicParam	-	engine__component__BlackboardParamTable	accept	accept	direct
+F	38	0	doc	ClientList[]	-	game__attention__ClientParam	refuse:post	refuse:post	runtime
+F	43	0	doc	SchedulerParamPath	-	game__bsa__SchedulerParam	refuse:1	refuse:1	direct
+F	43	1	doc	SchedulerParamPath > BrainVerbs[]/ActionSeqContainer	!SchedulerParamPath > UseCustomScheduler	game__bsa__ActionSeqContainer	accept	accept	direct
+F	43	1	doc	SchedulerParamPath > BrainVerbs[]/FormChangeActionSeqContainers{}	!SchedulerParamPath > UseCustomScheduler SchedulerParamPath > BrainVerbs[]/ActionSeqContainer	game__bsa__ActionSeqContainer	accept	accept	direct
+F	43	1	doc	SchedulerParamPath > InterruptSeqParam	!SchedulerParamPath > UseCustomScheduler	game__bsa__InterruptSeqParam	refuse:post	refuse:post	direct
+F	43	1	doc	SchedulerParamPath > FormChangeInterruptSeqParams{}	!SchedulerParamPath > UseCustomScheduler	game__bsa__InterruptSeqParam	accept	accept	direct
+F	43	2	doc	SchedulerParamPath > MovementControlSeqParam	!SchedulerParamPath > UseCustomScheduler	game__bsa__MovementControlSequnceParameters	refuse:post	refuse:post	direct
+F	43	2	doc	ActionVerbAttributesSettingPath	-	game__bsa__ActionVerbAttributesSetting	accept	accept	direct
+F	43	2	doc	FormChangeActionVerbAtrSettings{}	-	game__bsa__ActionVerbAttributesSetting	accept	accept	direct
+F	43	2	doc	BrainVerbAttributesSettingPath	-	game__bsa__BrainVerbAttributesSetting	accept	accept	direct
+F	43	2	doc	FormChangeBrainVerbAtrSettings{}	-	game__bsa__BrainVerbAttributesSetting	accept	accept	direct
+F	43	2	doc	BrainCalcOptions	-	game__bsa__BrainCalcOptions	accept	accept	direct
+F	43	2	doc	EyeLidControllerParam	-	-	accept	-	direct
+F	43	post	ai	ActionSlotMainAin	-	-	refuse	-	-
+F	43	post	ai	ActionSlotSubAin	-	-	refuse	-	-
+F	43	post	ai	ActionSlotSPAin	-	-	refuse	-	-
+F	43	post	ai	ActionSlotSP2Ain	-	-	refuse	-	-
+F	43	post	ai	ActionSlotSP3Ain	-	-	refuse	-	-
+F	43	post	ai	BrainAinPath	-	-	refuse	-	-
+F	43	post	ai	UtilityAinPath	-	-	refuse	-	-
+F	43	post	ai	NoCalcSkipUtilityAin	-	-	refuse	-	-
+F	43	post	ai	PostSensorUtilityAinPath	-	-	refuse	-	-
+F	43	post	ai	SchedulerParamPath > CustomSchedulerAin	SchedulerParamPath > UseCustomScheduler	-	refuse	-	-
+F	43	2	doc	SchedulerParamPath > InterruptSeqParam > InterruptSeqParam/DamageReactionTable	-	pp__CombinationDataTableData	accept	accept	direct
+F	43	2	doc	SchedulerParamPath > InterruptSeqParam > InterruptSeqParam/GuardReactionTable	-	pp__CombinationDataTableData	accept	accept	direct
+F	43	2	doc	SchedulerParamPath > FormChangeInterruptSeqParams{} > InterruptSeqParam/DamageReactionTable	-	pp__CombinationDataTableData	accept	accept	direct
+F	43	2	doc	SchedulerParamPath > FormChangeInterruptSeqParams{} > InterruptSeqParam/GuardReactionTable	-	pp__CombinationDataTableData	accept	accept	direct
+F	43	2	doc	SchedulerParamPath > BrainVerbs[]/ActionSeqContainer > ActionSeqs[]/ConditionsRef	-	game__bsa__ConditionContainer	accept	accept	direct
+F	43	2	doc	SchedulerParamPath > BrainVerbs[]/ActionSeqContainer > ActionSeqs[]/ActionVerbContainerPath	-	game__bsa__ActionVerbContainer	accept	accept	direct
+F	43	2	doc	SchedulerParamPath > BrainVerbs[]/ActionSeqContainer > ActionSeqs[]/AddActionVerbContainerPaths{}	-	game__bsa__ActionVerbContainer	accept	accept	direct
+F	43	2	doc	SchedulerParamPath > BrainVerbs[]/FormChangeActionSeqContainers{} > ActionSeqs[]/ConditionsRef	-	game__bsa__ConditionContainer	accept	accept	direct
+F	43	2	doc	SchedulerParamPath > BrainVerbs[]/FormChangeActionSeqContainers{} > ActionSeqs[]/ActionVerbContainerPath	-	game__bsa__ActionVerbContainer	accept	accept	direct
+F	43	2	doc	SchedulerParamPath > BrainVerbs[]/FormChangeActionSeqContainers{} > ActionSeqs[]/AddActionVerbContainerPaths{}	-	game__bsa__ActionVerbContainer	accept	accept	direct
+F	43	post	ai	SchedulerParamPath > InterruptSeqParam > InterruptSeqAinPath	-	-	refuse	-	-
+F	43	post	ai	SchedulerParamPath > MovementControlSeqParam > MoveControlSeqAinPath	-	-	refuse	-	-
+F	43	post	ai	SchedulerParamPath > BrainVerbs[]/FormChangeActionSeqContainers{} > ActionSeqs[]/AinPath	-	-	refuse	-	-
+F	43	post	ai	SchedulerParamPath > BrainVerbs[]/ActionSeqContainer > ActionSeqs[]/AinPath	-	-	refuse	-	-
+F	45	0	doc	CaptureInfo[]/LightInfo	-	game__capture__CaptureLight	accept	accept	runtime
+F	45	0	doc	CaptureInfo[]/SettingInfo/Target	-	game__capture__CaptureTarget	accept	accept	runtime
+F	48	0	doc	Object[]/ChemicalMaterial	-	game__chm__MaterialParam	refuse:1	refuse:1	runtime
+F	48	1	doc	Object[]/ChemicalMaterial > BurnElement[]	-	game__chm__ElementParam	accept	accept	direct
+F	48	1	doc	Object[]/ChemicalMaterial > ExplodeElement[]	-	game__chm__ElementParam	accept	accept	direct
+F	48	1	doc	Object[]/ChemicalMaterial > ElectrifyElement[]	-	game__chm__ElementParam	accept	accept	direct
+F	48	1	doc	Object[]/ChemicalMaterial > LightElement[]	-	game__chm__ElementParam	accept	accept	direct
+F	48	1	doc	Object[]/ChemicalMaterial > WaterElement[]	-	game__chm__ElementParam	accept	accept	direct
+F	48	1	doc	Object[]/ChemicalMaterial > IceMagicElement[]	-	game__chm__ElementParam	accept	accept	direct
+F	48	1	doc	Object[]/ChemicalMaterial > WaterMagicElement[]	-	game__chm__ElementParam	accept	accept	direct
+F	48	1	doc	Object[]/ChemicalMaterial > PerpetualElement[]	-	game__chm__ElementParam	accept	accept	direct
+F	57	0	doc	DeathProcedures	-	pp__CombinationDataTableData	refuse:post	refuse:post	runtime
+F	61	0	doc	DropTableResourceList[]	-	game__drop__DropTable	refuse:1	refuse:1	direct
+F	61	1	doc	DropTableResourceList[] > DropTableElementResourceList[]	-	game__drop__DropTableElementList	refuse:post	refuse:post	direct
+F	66	0	raw	Phive/NavMesh/{NavMeshSourceFileName}.Nin_NX_NVN.bphnm	-	-	-	-	-
+F	77	0	doc	AttackIntervalRef	-	game__gamebalance__AttackInterval	accept	accept	direct
+F	77	0	doc	CustomAttackIntervalRefs{}	AttackIntervalRef	game__gamebalance__AttackInterval	accept	accept	direct
+F	77	0	doc	PartyMemberSettings	-	game__gamebalance__PartyMemberSettings	refuse:post	refuse:post	direct
+F	95	0	doc	LifeParameters	-	game__life__LifeParameters	refuse:1	refuse:1	runtime
+F	95	1	doc	DamageParameters	-	game__life__DamageParameters	refuse:post	refuse:post	runtime
+F	95	1	doc	HealParameters	-	game__life__HealParameters	refuse:post	refuse:post	runtime
+F	95	1	doc	LifeParameters > LifeGameDataSyncParam	-	game__life__LifeGameDataSyncParam	refuse:post	refuse:post	runtime
+F	121	0	doc	Object[]	-	game__pointlight__LightObjectParam	refuse:post	refuse:post	direct
+F	130	post	raw	Pack/Actor/{TowingDeviceFileName}.pack	-	-	-	-	-
+F	137	post	raw	Pack/Actor/{ShootableActorSettings[]/Actor:base}.pack	created	-	-	-	-
+F	160	post	raw	Pack/Actor/{WeakPointActorArray[]/ActorPath:base}.pack	-	-	-	-	-
+F	165	post	raw	Pack/Actor/{ActorHoldSettings{}/Actor:base}.pack	ActorHoldSettings{}/IsCreateFirstWithHolder	-	-	-	-
+R	9	post	RootAIRef PostCalcAIRef PostUpdateMatrix PostSensorAIRef	empty	-
+R	10	2	ControllerSetPath > ShapeNamePathAry[]/FilePath	empty	-
+R	10	2	ControllerSetPath > RagdollReactionList[]/FilePath	empty	-
+R	10	2	ControllerSetPath > TailBoneControllerNamePathAry[]/FilePath	empty	-
+R	10	2	ControllerSetPath > LookIKControllerNamePathAry[]/FilePath	empty	-
+R	10	post	ControllerSetPath > RigidBodySensorNamePathAry[]/FilePath	empty	-
+R	10	post	ControllerSetPath > MatterRigidBodyNamePathAry[]/FilePath	empty	-
+R	10	post	ControllerSetPath > RigidBodyEntityNamePathAry[]/FilePath	empty	-
+R	10	post	ControllerSetPath > TailBoneControllerNamePathAry[]/FilePath > BoneInfoArray	empty	-
+R	10	post	ControllerSetPath > TailBoneControllerNamePathAry[]/FilePath > BoneInfoArray[]/EnableSimPoint	none	-
+R	10	post	ControllerSetPath > TailBoneControllerNamePathAry[]/FilePath > VariationInfoArray	empty	-
+R	10	post	ControllerSetPath > TailBoneControllerNamePathAry[]/FilePath > VariationInfoArray[]/FilePath	empty	-
+R	10	post	ControllerSetPath > LookIKControllerNamePathAry[]/FilePath > BoneInfoArray	empty	-
+R	10	post	ControllerSetPath > LookIKControllerNamePathAry[]/FilePath > ParamVariationInfoArray	empty	-
+R	10	post	ControllerSetPath > LookIKControllerNamePathAry[]/FilePath > ParamVariationInfoArray[]/FilePath	empty	-
+R	10	post	ControllerSetPath > LookIKControllerNamePathAry[]/FilePath > ParamVariationInfoArray[]/FilePath > MoveBoneUnitDictionary	empty	-
+R	25	post	ActorHoldSettings	empty	-
+R	25	post	ActorHoldSettings{}/MaxActors	<1	-
+R	25	post	ActorHoldSettings{}/Actor	empty	IsCreateFirstWithHolder
+R	165	post	ActorHoldSettings	empty	-
+R	165	post	ActorHoldSettings{}/MaxActors	<1	-
+R	165	post	ActorHoldSettings{}/Actor	empty	IsCreateFirstWithHolder
+R	38	post	ClientList[]	empty	-
+R	43	0	BrainAinPath	empty	-
+R	43	0	SchedulerParamPath	empty	-
+R	43	0	ActionSlotMainAin	empty	-
+R	43	1	SchedulerParamPath > InterruptSeqParam	empty	!UseCustomScheduler
+R	43	2	SchedulerParamPath > BrainVerbs[]/ActionSeqContainer > ActionSeqs	empty	-
+R	43	2	SchedulerParamPath > BrainVerbs[]/FormChangeActionSeqContainers{} > ActionSeqs	empty	-
+R	43	post	SchedulerParamPath > InterruptSeqParam > InterruptSeqAinPath	empty	-
+R	43	post	SchedulerParamPath > MovementControlSeqParam > MoveControlSeqAinPath	empty	-
+R	43	post	SchedulerParamPath > BrainVerbs[]/ActionSeqContainer > ActionSeqs[]/AinPath	empty	-
+R	43	post	SchedulerParamPath > BrainVerbs[]/FormChangeActionSeqContainers{} > ActionSeqs[]/AinPath	empty	-
+R	48	1	Object[]/ChemicalMaterial	empty	-
+R	57	post	DeathProcedures	empty	-
+R	61	0	DropTableResourceList	empty	-
+R	61	1	DropTableResourceList[]	empty	-
+R	61	post	DropTableResourceList[] > DropTableElementResourceList[]	empty	-
+R	64	post	MaxActorContainerNum	<1	-
+R	64	post	OffsetBones	empty	!UseHardcodedValuesFromPrequel
+R	84	post	ClothBoneNumForEye	<1	-
+R	95	0	DamageParameters	empty	-
+R	95	1	LifeParameters	empty	-
+R	95	post	HealParameters	empty	-
+R	121	post	Object[]	empty	-
+R	122	post	BufferSize	<1	-
+R	122	post	RecordInterval	<1	-
+R	127	post	Fmdb	empty	-
+R	129	post	Seats	empty	-
+R	137	post	ShootableActorSettings[]/KeyHash	key	-
+R	137	post	ShootableShareActorSettings[]/KeyHash	key	-
+R	138	post	GoodsList	empty	-
+R	138	post	GoodsList[]/ReleaseRequirements/ReleaseGameData	gamedata	IsCheckReleaseGameData
+R	140	post	WingParamSetList	empty	-
+R	140	post	MaxEmitNum	<1	IsEnableControllEmitPos
+R	140	post	MaxEmitNum	>2*WingParamSetList	IsEnableControllEmitPos
+R	148	post	SweepOutElements	empty	-
+R	162	post	ASPlaySpeedMax	<ASPlaySpeedMin	-
+R	162	post	ASPlaySpeedMaxWindPower	<ASPlaySpeedMinWindPower	-

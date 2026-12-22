@@ -1,5 +1,7 @@
 using System.Collections.Concurrent;
 using System.Text.RegularExpressions;
+using MSysROMSharp.Actor;
+using MSysROMSharp.AI;
 using MSysROMSharp.Archive;
 using MSysROMSharp.Byml;
 using MSysROMSharp.Compression;
@@ -12,18 +14,22 @@ namespace MSysROMSharp.FileSystem;
 public sealed class LoadOptions
 {
     /// <summary>
-    /// Archive binder for the request (request +0x130). When set, ares::ResourceMgr::scheduleLoadFile
-    /// (0x71007ca8d8) pre-checks the archive for "path + codec extension", then for the bare path,
-    /// and returns status 5 (not found) if neither exists. There is no fallback to romfs.
+    /// Archive binder for the request (request +0x130), e.g. the thread's archive: the pack of the actor
+    /// being made. ares::ResourceUnit::prepareResourceLoad (0x710087ec18) looks there first, for "path +
+    /// codec extension" and then for the bare path, and goes to the romfs if the archive has neither.
     /// </summary>
     public SarcArchive? Archive { get; init; }
     public string? ArchiveName { get; init; }
 
     /// <summary>
-    /// Request +0x105. When true (the normal case), scheduleLoadFile takes the codec from the type
-    /// table, and ares::ResourceUnit::loadFile reads "path + codec extension". When false, the codec
-    /// is None and the bare path is read. TotK stores 19 Bootup.pack / UIMultiFilter.pack members
-    /// bare although their extension is Zstd in the type table. Those only load with this off.
+    /// Request +0x103, which is set in a default request. When clear, ares::ResourceMgr::scheduleLoadFile
+    /// (0x71007ca8d8) returns status 5 (not found) if the archive has neither name, so the romfs is not tried.
+    /// </summary>
+    public bool ArchiveFallback { get; init; } = true;
+
+    /// <summary>
+    /// Request +0x105. When true (the normal case), scheduleLoadFile takes the codec to try first from the
+    /// type table. When false, it is None: the bare path. prepareResourceLoad may settle on the other one.
     /// </summary>
     public bool UseCompression { get; init; } = true;
 
@@ -64,6 +70,13 @@ public sealed class ResourceSystem
     public const string ResidentCommonArchivePath = "Pack/ResidentCommon.pack";
     /// <summary>Default archive during module init (ModuleSystem::initializeModules, string 0x710371b81e).</summary>
     public const string BootupArchivePath = "Pack/Bootup.Nin_NX_NVN.pack";
+    /// <summary>
+    /// The animation file the game loads at boot and never lets go of (engine::as::ASModule::preloadPrepare_ 0x7101162848, path from
+    /// game::module::ModuleMgr::getModuleCreateArg). It is only in Bootup.pack, the default archive at that time.
+    /// </summary>
+    public const string DummyASPath = "AS/Dummy.root.asb";
+    /// <summary>The schedules of quest steps (string 0x71037aa893).</summary>
+    public const string AIScheduleArchivePath = "Pack/AIScheduleParam.pack";
     public const string ResourceSizeTableDirectory = "System/Resource";
 
     private static readonly Regex RstbName = new(@"^ResourceSizeTable\.Product\.(\d+)\.rsizetable(\.zs)?$", RegexOptions.CultureInvariant);
@@ -98,7 +111,7 @@ public sealed class ResourceSystem
 
     /// <summary>
     /// Opens a romfs and does the engine's boot-time setup: register the ZsDic dictionaries, load the
-    /// RSTB, then preload ResidentCommon (ResourceModule::prepare_ → CacheResidentCommon).
+    /// RSTB, then preload ResidentCommon (ResourceModule::prepare_ → CacheResidentCommon) and <see cref="DummyASPath"/>.
     /// </summary>
     public static ResourceSystem OpenRomfs(string romfsRoot, params string[] overlayRoots)
     {
@@ -108,6 +121,7 @@ public sealed class ResourceSystem
         sys.LoadZsDic();
         sys.LoadResourceSizeTable();
         if (sys.Exists(ResidentCommonArchivePath)) sys.MountResidentArchive(ResidentCommonArchivePath);
+        if (sys.Exists(BootupArchivePath)) sys.KeepLoaded(DummyASPath, BootupArchivePath);
         return sys;
     }
 
@@ -168,12 +182,12 @@ public sealed class ResourceSystem
     /// <summary>The on-device file name for a resource path (ares::System::appendCompressionExtension).</summary>
     public string GetFilePath(string resourcePath) => Types.AppendCompressionExtension(resourcePath);
 
-    /// <summary>The scheduleLoadFile pre-check: compressed name or bare name present.</summary>
+    /// <summary>True if <see cref="Load"/> would find the file, apart from the resident cache.</summary>
     public bool Exists(string resourcePath, SarcArchive? archive = null)
     {
-        string file = GetFilePath(resourcePath);
-        if (archive != null) return archive.Contains(file) || archive.Contains(resourcePath);
-        return Device.Exists(file);
+        var codec = Types.GetCodec(resourcePath);
+        var factory = Factories.FindFactoryByPath(resourcePath);
+        return Resolve(resourcePath, LoadOptions.Default, archive, null, factory, 8, ref codec, out var device, out _) == null && device.Exists(resourcePath + codec.FileExtension());
     }
 
     /// <summary>True if the resource is in the resident cache.</summary>
@@ -201,94 +215,43 @@ public sealed class ResourceSystem
     private LoadedResource LoadCore(string resourcePath, LoadOptions options, SarcArchive? archive, string? archiveName, bool fromResident)
     {
         string ext = ResourceTypeTable.GetExtension(resourcePath);
-        CompressionCodec codec = options.UseCompression ? Types.GetCodecForExtension(ext) : CompressionCodec.None;
+        var codec = options.UseCompression ? Types.GetCodecForExtension(ext) : CompressionCodec.None;
+        var factory = options.Factory ?? Factories.FindFactoryByPath(resourcePath);
+        int alignment = options.Alignment != 0 ? options.Alignment : factory.IsAresFactory ? factory.ResourceAlignment : 8;
+        if (Resolve(resourcePath, options, archive, archiveName, factory, alignment, ref codec, out var device, out var size) is { } missingFrom)
+            throw new ResourceNotFoundException(resourcePath, missingFrom);
+
+        // ---- ares::ResourceUnit::loadFile reads exactly that file.
         string filePath = resourcePath + codec.FileExtension();
-
-        ReadOnlyMemory<byte> stored;
-        string deviceName;
-        IFileDevice sizeDevice;
-
-        if (archive != null)
-        {
-            deviceName = archiveName ?? "archive";
-            // Pre-check (scheduleLoadFile): compressed name, then bare name.
-            string precheck = options.UseCompression ? GetFilePath(resourcePath) : resourcePath;
-            if (!archive.Contains(precheck) && !archive.Contains(resourcePath))
-                throw new ResourceNotFoundException(resourcePath, deviceName);
-            // Read (ResourceUnit::loadFile): exactly path + codec extension.
-            if (!archive.TryGetFile(filePath, out stored))
-                throw new ResourceLoadException(
-                    $"'{resourcePath}' passes the archive pre-check but '{filePath}' is not in {deviceName}; " +
-                    "ResourceUnit::loadFile fails (file-not-found flag 0x100, status 9). Load it with UseCompression = false.");
-            sizeDevice = new ArchiveDevice(archive, deviceName);
-        }
-        else
-        {
-            deviceName = Device.Name;
-            if (!Device.TryRead(filePath, out stored))
-                throw new ResourceNotFoundException(resourcePath, deviceName);
-            sizeDevice = Device;
-        }
+        string deviceName = device.Name;
+        if (!device.TryRead(filePath, out var stored)) throw new ResourceNotFoundException(resourcePath, deviceName);
 
         ReadOnlyMemory<byte> data = stored;
         uint dictId = 0;
         bool decoded = false;
         ReadOnlyMemory<byte> meshBlock = default;
-        int decompressedSizeHint = 0; // ares::System::readDecompressedSize
 
         switch (codec)
         {
             case CompressionCodec.Zstd:
             {
-                int hint = ZstdResource.ReadSizeHint(stored.Span);
-                if (hint != -1) decompressedSizeHint = (hint + 0x1F) & ~0x1F;
                 data = ZstdResource.Decompress(stored.Span, Dictionaries, out var hdr, out _, options.MaxDecompressedSize, options.Alignment);
                 dictId = hdr.DictionaryId;
                 decoded = true;
                 break;
             }
             case CompressionCodec.Szs:
-                decompressedSizeHint = (Yaz0.GetDecompressedSize(stored.Span) + 0x1F) & ~0x1F;
                 data = Yaz0.Decompress(stored.Span, out _, options.MaxDecompressedSize, options.Alignment);
                 decoded = true;
                 break;
             case CompressionCodec.MeshCodec:
             {
-                int s = MeshCodecPackage.GetDecompressedSize(stored.Span);
-                if (s != -1) decompressedSizeHint = (s + 0x1F) & ~0x1F;
                 var mc = new MeshCodecPackage(stored);
                 data = mc.Data; // BFRES + decoded FMSH buffers, as ares::ParallelMcDecompressor leaves the buffer
                 meshBlock = mc.MeshBlock;
                 decoded = true;
                 break;
             }
-        }
-
-        // ---- ares::System::prepareSize (0x710087f938)
-        var factory = options.Factory ?? Factories.FindFactoryByPath(resourcePath);
-        int alignment = options.Alignment != 0 ? options.Alignment : factory.IsAresFactory ? factory.ResourceAlignment : 8;
-        bool compressed = codec != CompressionCodec.None;
-        int alignTerm = ResourceSizeTable.AlignTerm(alignment, compressed);
-
-        int rstb;
-        bool prefixed = !string.IsNullOrEmpty(options.ArchiveSizeTablePrefix);
-        rstb = prefixed ? FindResourceSize(options.ArchiveSizeTablePrefix + resourcePath) : FindResourceSize(resourcePath);
-
-        int reserved;
-        bool fromTable;
-        if (rstb != 0)
-        {
-            fromTable = true;
-            // "byml"/"sarc" names must also have a readable file size on the device.
-            bool sizeCheck = filePath.EndsWith("byml", StringComparison.Ordinal) || filePath.EndsWith("sarc", StringComparison.Ordinal);
-            reserved = sizeCheck && !sizeDevice.Exists(filePath) ? 0 : ResourceSizeTable.AllocationSizeFromEntry(rstb, alignTerm);
-        }
-        else
-        {
-            fromTable = false;
-            int size = compressed ? decompressedSizeHint : 0;
-            if (size == 0) size = stored.Length; // device tryGetFileSize
-            reserved = ResourceFactoryTable.CalculateFallbackSize(factory, alignTerm, size);
         }
 
         return new LoadedResource
@@ -306,11 +269,88 @@ public sealed class ResourceSystem
             MeshCodecBlock = meshBlock,
             Factory = factory,
             Alignment = alignment,
-            AlignTerm = alignTerm,
-            ResourceSizeTableSize = rstb,
-            ReservedSize = reserved,
-            ReservedSizeFromTable = fromTable,
+            AlignTerm = size.AlignTerm,
+            ResourceSizeTableSize = size.TableSize,
+            ReservedSize = size.Reserved,
+            ReservedSizeFromTable = size.TableSize != 0,
         };
+    }
+
+    /// <summary>
+    /// ares::ResourceUnit::prepareResourceLoad (0x710087ec18): which file a request reads, and the heap size for it.
+    /// Returns null, or the name of the device where the file is missing.
+    /// </summary>
+    internal string? Resolve(string resourcePath, LoadOptions options, SarcArchive? archive, string? archiveName, ResourceFactoryInfo factory, int alignment,
+        ref CompressionCodec codec, out IFileDevice device, out (int Reserved, int TableSize, int AlignTerm) size)
+    {
+        var archiveDevice = archive == null ? null : new ArchiveDevice(archive, archiveName ?? "archive");
+        var tableCodec = Types.GetCodec(resourcePath);
+        device = archiveDevice ?? Device;
+        size = default;
+        // scheduleLoadFile's check, for a request that must not leave its archive.
+        if (archiveDevice != null && !options.ArchiveFallback && !archiveDevice.Exists(resourcePath + codec.FileExtension()) && !archiveDevice.Exists(resourcePath))
+            return archiveDevice.Name;
+
+        size = PrepareSize(resourcePath, codec, device, factory, alignment, options.ArchiveSizeTablePrefix);
+        if (size.Reserved != 0)
+        {
+            // A size, usually from the RSTB, does not mean that the file is there.
+            if (archiveDevice == null || archiveDevice.Exists(resourcePath + codec.FileExtension())) return null;
+            if (codec != CompressionCodec.None && archiveDevice.Exists(resourcePath)) codec = CompressionCodec.None;
+            else { device = Device; codec = tableCodec; }
+            return null;
+        }
+
+        bool bareFirst = codec == CompressionCodec.None;
+        if (archiveDevice == null && bareFirst) return device.Name;
+        var order = new List<(CompressionCodec, IFileDevice)>(3);
+        if (archiveDevice != null)
+        {
+            if (!bareFirst) order.Add((CompressionCodec.None, archiveDevice));
+            else if (tableCodec != CompressionCodec.None) order.Add((tableCodec, archiveDevice));
+            if (tableCodec != CompressionCodec.None) order.Add((tableCodec, Device));
+        }
+        order.Add((CompressionCodec.None, Device));
+        foreach (var (c, d) in order)
+        {
+            size = PrepareSize(resourcePath, c, d, factory, alignment, d == archiveDevice ? options.ArchiveSizeTablePrefix : null);
+            if (size.Reserved == 0) continue;
+            codec = c;
+            device = d;
+            return null;
+        }
+        return archiveDevice?.Name ?? Device.Name;
+    }
+
+    /// <summary>ares::System::prepareSize (0x710087f938). Reserved is 0 when the game takes the file as missing.</summary>
+    private (int Reserved, int TableSize, int AlignTerm) PrepareSize(string resourcePath, CompressionCodec codec, IFileDevice device, ResourceFactoryInfo factory, int alignment, string? tablePrefix)
+    {
+        string filePath = resourcePath + codec.FileExtension();
+        int alignTerm = ResourceSizeTable.AlignTerm(alignment, codec != CompressionCodec.None);
+        int rstb = FindResourceSize(string.IsNullOrEmpty(tablePrefix) ? resourcePath : tablePrefix + resourcePath);
+        if (rstb != 0)
+        {
+            // Only for "byml"/"sarc" names does the file have to be there.
+            bool check = filePath.EndsWith("byml", StringComparison.Ordinal) || filePath.EndsWith("sarc", StringComparison.Ordinal);
+            return (check && !device.Exists(filePath) ? 0 : ResourceSizeTable.AllocationSizeFromEntry(rstb, alignTerm), rstb, alignTerm);
+        }
+        if (!device.TryRead(filePath, out var stored)) return (0, 0, alignTerm);
+        int size = DecompressedSize(codec, stored);
+        return (ResourceFactoryTable.CalculateFallbackSize(factory, alignTerm, size != 0 ? size : stored.Length), 0, alignTerm);
+    }
+
+    /// <summary>ares::System::readDecompressedSize (0x71008803a0): rounded up to 0x20, or 0 if the file does not tell.</summary>
+    private static int DecompressedSize(CompressionCodec codec, ReadOnlyMemory<byte> stored)
+    {
+        int size;
+        switch (codec)
+        {
+            case CompressionCodec.Zstd: size = ZstdResource.ReadSizeHint(stored.Span); if (size == -1) return 0; break;
+            case CompressionCodec.Szs: size = Yaz0.GetDecompressedSize(stored.Span); break;
+            case CompressionCodec.MeshCodec: size = MeshCodecPackage.GetDecompressedSize(stored.Span); if (size == -1) return 0; break;
+            default: return 0;
+        }
+        return (size + 0x1F) & ~0x1F;
     }
 
     /// <summary>Loads from a SARC (e.g. an actor pack) with the engine's archive rules.</summary>
@@ -343,12 +383,88 @@ public sealed class ResourceSystem
         return a;
     }
 
+    /// <summary>One file of an archive that stays loaded because something in the game holds on to it.</summary>
+    private void KeepLoaded(string resourcePath, string archivePath)
+    {
+        var a = OpenArchive(archivePath);
+        if (a.Entries.Any(e => e.Name == resourcePath)) _residentMembers.TryAdd(resourcePath, (archivePath, a));
+    }
+
     /// <summary>
     /// Opt-in: emulate ModuleSystem::initializeModules, which sets Bootup.pack as the default archive
     /// binder while modules initialize. Call <see cref="EndModuleInit"/> to clear it, as the engine does.
     /// </summary>
     public void BeginModuleInit() => DefaultArchive = (BootupArchivePath, OpenArchive(BootupArchivePath));
     public void EndModuleInit() => DefaultArchive = null;
+
+    /// <summary>
+    /// pp::AddressTable::lookupAddress (0x7101032a24): the file of this version for a path without one, e.g. "Pack/AI.Global.Product.pack".
+    /// From "System/AddressTable/Product.(version).Nin_NX_NVN.atbl.byml" (engine::system::FormatAddressTablePath 0x7100e7b700).
+    /// A path that is not in the table stays as it is.
+    /// </summary>
+    public string LookupAddress(string path) => Renamed(LazyInitializer.EnsureInitialized(ref _addressTable, () => Table($"System/AddressTable/Product.{ProductVersion}.Nin_NX_NVN.atbl.byml")), path) is { Length: > 0 } file ? file : path;
+    private ByamlDocument?[]? _addressTable;
+
+    private ByamlDocument?[] Table(string path) => [Exists(path) ? LoadByml(path) : null];
+    private static string? Renamed(ByamlDocument?[] tables, string path)
+    {
+        foreach (var t in tables) if (t != null && t.Root.TryGetStringByKey(path, out var file)) return file;
+        return null;
+    }
+
+    /// <summary>
+    /// engine::ai::AIModule::getFileEntryPath (0x71007a5358): the file that the FileEntry tables of AI, Logic and Sequence have
+    /// for a path of the AI system. The first table with the path counts. All are empty in 1.2.1.
+    /// </summary>
+    public string GetAIFilePath(string path) => RuntimePath.Cut(Renamed(LazyInitializer.EnsureInitialized(ref _aiFileEntries, () =>
+        [.. new[] { "AI", "Logic", "Sequence" }.SelectMany(d => Table(LookupAddress($"{d}/FileEntry/FileEntry.Product.byml")))]), path) ?? path, 127);
+    private ByamlDocument?[]? _aiFileEntries;
+
+    /// <summary>
+    /// The AI files that engine::ai::AIGlobalResource::initialize (0x710129b358) loads at boot, by path: every member of
+    /// "Pack/AI.Global.Product.pack". They are used before any other file. With a path twice, the later one counts.
+    /// </summary>
+    public IReadOnlyDictionary<string, AIFile> GlobalAI => LazyInitializer.EnsureInitialized(ref _globalAI, ref _globalAILock, () =>
+    {
+        var all = new Dictionary<string, AIFile>(); string path = LookupAddress("Pack/AI.Global.Product.pack");
+        if (Exists(path)) { var pack = OpenArchive(path); foreach (var e in pack.Entries) if (pack.TryGetFile(e.Index, out var file)) all[RuntimePath.Cut(e.Name ?? "", 128)] = new AIFile(file); }
+        return all;
+    });
+    private Dictionary<string, AIFile>? _globalAI;
+    private object? _globalAILock;
+
+    /// <summary>
+    /// The documents that game::challenge::ChallengeModule::loadChallenges (0x71007d6b74) loads at boot and holds: the schedule of
+    /// every participant of every quest step, from their own pack, and the documents those refer to. Some characters
+    /// have a schedule that is in no other place.
+    /// </summary>
+    public GeneralFormatCache ChallengeDocuments => LazyInitializer.EnsureInitialized(ref _challengeDocuments, ref _challengeLock, LoadChallengeDocuments);
+    private GeneralFormatCache? _challengeDocuments;
+    private object? _challengeLock;
+
+    private GeneralFormatCache LoadChallengeDocuments()
+    {
+        var docs = new GeneralFormatCache();
+        string table = LookupAddress("RSDB/Challenge.Product.rstbl.byml");
+        if (!Exists(table) || !Exists(AIScheduleArchivePath)) return docs;
+        var pack = OpenArchive(AIScheduleArchivePath);
+        foreach (var row in LoadByml(table).Root.Elements())
+        {
+            // FUN_71007d9290, FUN_71007da0c0, FUN_71007dadb8
+            if (row.TryGetStringByKey("__RowId", out var id) && RuntimePath.BaseName(id) == "ChallengeBase" || !row.TryGetIterByKey("Steps", out var steps)) continue;
+            foreach (var step in steps.Elements())
+                if (step.TryGetIterByKey("Participants", out var participants))
+                    foreach (var p in participants.Elements())
+                    {
+                        if (!p.TryGetStringByKey("Schedule", out var schedule)) continue;
+                        string name = RuntimePath.BaseName(schedule);
+                        if (name.Length is 0 or > 0x78) continue;
+                        try { LoadGeneralFormat($"Component/AIScheduleParam/{name}.game__component__AIScheduleParam.bgyml", pack, docs); }
+                        catch (ResourceNotFoundException) { }
+                    }
+        }
+        return docs;
+    }
 
     /// <summary>Loads and parses a BYML (".byml", ".bgyml", "*.bcett.byml", ...).</summary>
     public ByamlDocument LoadByml(string resourcePath, LoadOptions? options = null) => new(Load(resourcePath, options).Data);
@@ -357,11 +473,12 @@ public sealed class ResourceSystem
     /// Loads a general-format document and resolves every <c>$parent</c> in it (root, nested structs,
     /// array elements) as pp::GeneralFormatMgr::loadDocumentImpl_ / pp::TypedParam::resolveParent do.
     /// Accepts a resource path ("Foo/Bar.game__x__Y.bgyml") or a Work path
-    /// ("Work/Foo/Bar.game__x__Y.gyml"). Each referenced document is looked up in the resident cache,
+    /// ("Work/Foo/Bar.game__x__Y.gyml"). Each referenced document is looked up
     /// first in <paramref name="cache"/> (pp::GeneralFormatMgr's document map; see
     /// <see cref="GeneralFormatCache"/>), then the resident cache, then <paramref name="archive"/> if
-    /// given (no romfs fallback, like a thread-local archive), else romfs. Every document loaded is
+    /// given (like a thread-local archive), then the romfs. Every document loaded is
     /// added to the cache. Without a cache, a fresh one is used for this call only.
+    /// A parent that does not exist is left out, with a note in <see cref="GeneralFormatDocument.Warnings"/>.
     /// <paramref name="maxDepth"/> bounds the reference depth, and a reference cycle throws. The
     /// engine has neither check; they are library guards.
     /// </summary>
@@ -373,6 +490,10 @@ public sealed class ResourceSystem
         return LoadGeneralFormatCore(resourcePath, archive, maxDepth, new HashSet<string>(StringComparer.Ordinal), cache ?? new GeneralFormatCache());
     }
 
+    /// <summary>The same for a path that <see cref="GeneralFormatPath.ToResourcePath"/> has made already. "Work/" in front is a folder here.</summary>
+    internal GeneralFormatDocument LoadGeneralFormatResource(string resourcePath, SarcArchive? archive, GeneralFormatCache cache) =>
+        LoadGeneralFormatCore(resourcePath, archive, 32, new HashSet<string>(StringComparer.Ordinal), cache);
+
     private GeneralFormatDocument LoadGeneralFormatCore(string resourcePath, SarcArchive? archive, int depth, HashSet<string> visiting, GeneralFormatCache loaded)
     {
         if (loaded.TryGet(resourcePath, out var cached)) return cached;
@@ -381,7 +502,11 @@ public sealed class ResourceSystem
 
         var res = Load(resourcePath, new LoadOptions { Archive = archive });
         var doc = new ByamlDocument(res.Data);
-        var gf = new GeneralFormatDocument(resourcePath, doc, p => LoadGeneralFormatCore(p, archive, depth - 1, visiting, loaded));
+        var gf = new GeneralFormatDocument(resourcePath, doc, p =>
+        {
+            try { return LoadGeneralFormatCore(p, archive, depth - 1, visiting, loaded); }
+            catch (ResourceNotFoundException e) when (e.ResourcePath == p) { visiting.Remove(p); return null; }
+        });
         visiting.Remove(resourcePath);
         loaded.Add(gf);
         return gf;

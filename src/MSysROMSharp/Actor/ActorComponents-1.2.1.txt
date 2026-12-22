@@ -1,0 +1,177 @@
+# The component slots of a GameActor, read out of the TotK 1.2.1 exe by tools/ActorSchema/extract.py. Tab-separated.
+# C slot reference component made loaded limit steps class table missing other fills
+#   made: path (if the actor names a file) | always | late (after all others, see initializeAdditionalComponents_) | never
+#   loaded: pre (preloadPrepare) | init (first initialize step) | post (postInitialize) | table (GameParameterTable) | raw (a file that is not a document, first step; with a class under table, also like pre with a limit of 255) | none
+#   limit: longest file name in bytes, the rest is cut off. class: what the component takes the document as. table: the class getBlackboardTables looks for
+#   missing, other: what happens without the document, or with one of another class: accept | refuse (the actor is not made) | crash. - : not known, or nothing to load
+#   fills: the slots of its base classes, which hold the same component
+# First: components that are initialized before the others. Order: the order within a step
+C	0	BlackboardRef	Blackboard	path	pre	255	1	engine__component__BlackboardInfo	engine__component__BlackboardInfo	refuse	refuse	-
+C	1	IModel	-	never	-	0	0	-	-	-	-	-
+C	2	ModelInfoRef	モデル	path	init	127	2	engine__component__ModelInfo	-	refuse	refuse	1
+C	3	ModelBindRef	ModelBind	path	pre	255	0	engine__component__ModelBindParam	engine__component__ModelBindParam	refuse	refuse	-
+C	4	ASInfoRef	ASInfo	path	init	127	1	engine__component__ASInfo	-	refuse	refuse	-
+C	5	ASOptimize	ASOptimize	path	init	127	1	engine__component__ASOptimize	-	refuse	refuse	-
+C	6	AnimationRef	Animation	path	init	127	2	engine__component__AnimationParam	-	refuse	refuse	-
+C	7	RetargetScaleRef	RetargetScale	path	raw	127	1	-	-	accept	accept	-
+C	8	ASRef	AS	path	raw	127	1	-	-	refuse	-	-
+C	9	AIInfoRef	AI	path	post	127	0	engine__actor__AIInfo	-	refuse	refuse	-
+C	10	PhysicsRef	物理	path	pre	255	3	engine__component__PhysicsParam	engine__component__PhysicsParam	refuse	refuse	-
+C	11	ELinkRef	ELink	path	init	127	3	engine__component__ELinkParam	-	accept	accept	-
+C	12	SLinkRef	SLink	path	init	127	2	engine__component__SLinkParam	-	accept	accept	-
+C	13	XLinkRef	XLink	path	init	127	1	-	-	accept	accept	-
+C	14	IXLinkSub	-	never	-	0	0	-	-	-	-	-
+C	15	XLinkRef	-	never	-	0	0	-	-	-	-	-
+C	16	ReactionRef	Reaction	path	init	127	1	engine__component__ReactionParam	-	refuse	refuse	-
+C	17	EventMemberRef	イベント参加者	path	init	127	1	engine__component__EventMemberParam	-	refuse	refuse	-
+C	18	EventPerformerRef	イベント演者	path	init	127	1	engine__component__EventPerformerParam	-	refuse	refuse	17
+C	19	BeforehandLoadEventRef	イベント先読み	path	pre	127	0	engine__component__BeforehandLoadEventParam	engine__component__BeforehandLoadEventParam	accept	accept	-
+C	20	CameraRef	Camera	path	init	127	1	engine__component__CameraParam	-	refuse	refuse	-
+C	21	GameParameterTableRef	GameParameterTable	path	table	255	2	engine__actor__GameParameterTable	-	refuse	refuse	-
+C	22	LODRef	LOD	path	init	255	1	engine__component__LODParam	-	refuse	refuse	-
+C	23	AccessoryRef	Accessory	path	pre	255	0	game__component__EquipmentBaseParam	engine__component__ComponentParamBase	refuse	crash	69 146
+C	24	ActiveCameraAlphaRef	ActiveCameraAlpha	path	pre	255	0	game__component__ActiveCameraAlphaParam	engine__component__ComponentParamBase	refuse	crash	-
+C	25	ActorHolderRef	ActorHolder	path	pre	255	0	game__component__ActorHolderParam	engine__component__ComponentParamBase	refuse	crash	-
+C	26	ActorLogicNodeRef	ActorLogicNode	path	pre	255	0	-	engine__component__ComponentParamBase	accept	-	-
+C	27	ActorMergeRef	ActorMerge	path	pre	255	1	-	engine__component__ComponentParamBase	refuse	-	-
+C	28	ActorPositionCalculatorRef	アクター位置計算機	path	pre	255	0	game__component__ActorPositionCalculatorParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	29	ActorRenderingProxyClient	アクタレンダリングプロキシクライアント	path	pre	255	1	-	engine__component__ComponentParamBase	refuse	accept	-
+C	30	AffiliationRef	所属	path	pre	255	0	game__component__AffiliationParam	engine__component__ComponentParamBase	refuse	accept	-
+C	31	AIScheduleRef	AIスケジュール	path	pre	255	1	game__component__AIScheduleParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	32	AnimeDrivenMoveRef	アニメドリブン移動	path	pre	255	0	game__component__AnimeDrivenMoveParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	33	AreaRendererRef	AreaRenderer	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	34	ArmorRef	Armor	path	pre	255	0	game__component__EquipmentBaseParam	engine__component__ComponentParamBase	refuse	crash	69 146
+C	35	ArmyManagerRef	ArmyManager	path	pre	255	1	game__component__ArmyManagerParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	36	AttachmentRef	アタッチメント	path	pre	255	0	game__component__AttachmentParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	37	AttentionReceiverRef	アテンション受信者	path	pre	255	0	game__component__AttentionReceiverParam	engine__component__ComponentParamBase	refuse	crash	-
+C	38	AttentionSenderRef	アテンション発信者	path	pre	255	1	game__component__AttentionSenderParam	engine__component__ComponentParamBase	refuse	crash	-
+C	39	AutoPlaceRef	AutoPlace	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	40	BattlePresentationRef	戦闘演出	path	pre	255	0	game__component__BattlePresentationParam	engine__component__ComponentParamBase	refuse	crash	-
+C	41	BokoblinBasketRef	ボコブリンのバスケット	path	pre	255	0	game__component__BokoblinBasketParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	42	BowRef	弓	path	pre	255	0	game__component__EquipmentBaseParam	engine__component__ComponentParamBase	refuse	crash	65 69
+C	43	BSARef	BSA	path	pre	255	3	game__component__BSAParam	engine__component__ComponentParamBase	refuse	crash	-
+C	44	BuffRef	Buff	path	pre	255	0	game__component__BuffParam	engine__component__ComponentParamBase	refuse	accept	-
+C	45	CaptureRef	Capture	path	pre	255	1	game__component__CaptureParam	engine__component__ComponentParamBase	refuse	accept	-
+C	46	CaveRef	Cave	path	pre	255	1	game__component__CaveParam	engine__component__ComponentParamBase	refuse	crash	-
+C	47	CaveEnvironmentRef	CaveEnvironment	path	pre	255	1	-	engine__component__ComponentParamBase	refuse	-	-
+C	48	ChemicalRef	ケミカル	path	pre	255	2	game__component__ChemicalParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	49	ActorMergeRef	ChemicalArray	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	50	ChemicalEmitterRef	ChemicalEmitter	path	pre	255	0	game__component__ChemicalEmitterParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	51	ColorVariationRef	カラーバリエーション	path	pre	255	0	game__component__ColorVariationParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	52	CombinedActorIntegratorUpdateRef	CombinedActorIntegratorUpdate	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	53	ConditionRef	Condition	path	pre	255	0	game__component__ConditionParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	54	CouplerRef	カプラー	path	pre	255	0	game__component__CouplerParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	55	CustomDebugObjectRef	-	never	-	0	0	-	-	-	-	-
+C	56	CustomHouseControlRef	カスタム家制御	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	57	DeathRef	死亡処理	path	pre	255	1	game__component__DeathParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	58	DestructibleRef	Destructible	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	59	DestructiblePiece	掘削破片情報	path	raw	127	1	-	engine__component__ComponentParamBase	accept	accept	-
+C	60	DragonRef	Dragon	path	pre	255	0	game__component__DragonParam	engine__component__ComponentParamBase	refuse	accept	-
+C	61	DropRef	ドロップ	path	pre	255	2	game__component__DropParam	engine__component__ComponentParamBase	refuse	crash	-
+C	62	DuplicatedASRef	群集AS	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	63	DuplicatedModelRef	群集モデル	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	64	DynamicActorContainerRef	DynamicActorContainer	path	pre	255	0	game__component__DynamicActorContainerParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	65	DynamicEquipmentRef	動的装備	path	pre	255	0	game__component__EquipmentBaseParam	engine__component__ComponentParamBase	refuse	crash	69
+C	66	DynamicNavMeshRef	DynamicNavMesh	path	pre	255	1	game__component__DynamicNavMeshParam	engine__component__ComponentParamBase	refuse	crash	-
+C	67	EffectBlur	エフェクトブラー	path	raw	127	1	-	engine__component__ComponentParamBase	accept	accept	-
+C	68	EmotionRef	感情	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	69	EquipmentBaseRef	装備ベース	path	pre	255	0	game__component__EquipmentBaseParam	engine__component__ComponentParamBase	refuse	crash	-
+C	70	EquipmentUserRef	装備者	path	pre	255	0	game__component__EquipmentUserParam	engine__component__ComponentParamBase	refuse	crash	-
+C	71	EventColorVariationRef	EventColorVariation	path	pre	255	0	game__component__EventColorVariationParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	72	ExceptionalPhysicsRef	ExceptionalPhysics	path	pre	255	0	game__component__ExceptionalPhysicsParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	73	FittingModelToSlopeRef	FittingModelToSlope	path	pre	255	0	game__component__FittingModelToSlopeParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	74	FluidRef	Fluid	path	pre	255	0	game__component__FluidParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	75	PhysicsRef	ForceNoHit調停	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	76	GameBalanceRef	GameBalance	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	77	GameBalanceClientRef	GameBalanceClient	path	pre	255	1	game__component__GameBalanceClientParam	engine__component__ComponentParamBase	refuse	crash	76
+C	78	GameCameraRef	Camera	path	init	127	2	engine__component__CameraParam	-	refuse	refuse	20
+C	79	GameListenerRef	GameListener	path	pre	255	0	game__component__GameListenerParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	80	ModelInfoRef	ゲームモデルコントローラー	path	pre	255	1	-	engine__component__ComponentParamBase	refuse	-	-
+C	81	PhysicsRef	ゲーム物理	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	82	ReactionRef	ゲームリアクションコントローラー	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	83	XLinkRef	ゲームXLinkサブ	path	none	0	0	-	-	-	-	14
+C	84	GelEnemyRef	GelEnemy	path	pre	255	0	game__component__GelEnemyParam	engine__component__ComponentParamBase	refuse	crash	-
+C	85	GeneralCounterRef	汎用カウンター	path	pre	255	0	game__component__GeneralCounterRef	engine__component__ComponentParamBase	refuse	crash	-
+C	86	GroundControlRef	地形制御	path	pre	255	1	-	engine__component__ComponentParamBase	refuse	-	-
+C	87	HarnessRef	Harness	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	88	HelmetRef	Helmet	path	pre	255	0	game__component__EquipmentBaseParam	engine__component__ComponentParamBase	refuse	crash	65 69
+C	89	HiddenKorokGimmickRef	Unnamed Component	path	pre	255	0	-	engine__component__ComponentParamBase	accept	accept	-
+C	90	HorseRef	馬	path	pre	255	0	game__component__HorseParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	91	HorseReinsOrSaddleRef	HorseReinsOrSaddle	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	92	InactiveCounterRef	InactiveCounter	always	none	0	0	-	-	-	-	-
+C	93	JumpBoardRef	JumpBoard	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	94	KorokCarryRef	KorokCarry	path	pre	255	0	game__component__KorokCarryParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	95	LifeRef	ライフ	path	pre	255	2	game__component__LifeParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	96	LiftableRef	持たれ	path	pre	255	0	game__component__LiftableParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	97	LifterRef	持ち上げ	path	pre	255	0	game__component__LifterParam	engine__component__ComponentParamBase	crash	crash	-
+C	98	LightBallRef	LightBall	path	pre	255	0	game__component__LightBallParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	99	LookIKControllerArbiterRef	LookIKControllerArbiter	path	none	0	0	-	-	-	-	-
+C	100	LumberedRef	木こられ	path	pre	255	0	game__component__LumberedParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	101	ManufacturesIntegratorRef	ManufacturesIntegrator	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	102	MemoryRef	記憶管理	path	pre	255	0	game__component__MemoryRef	engine__component__ComponentParamBase	refuse	refuse	-
+C	103	MiasmaConversionRef	MiasmaConversion	path	pre	255	2	-	engine__component__ComponentParamBase	refuse	-	-
+C	104	MiasmaSwarmRef	MiasmaSwarm	path	pre	255	0	game__component__MiasmaSwarmParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	105	ActorMergeRef	ModelArray	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	106	ModelDebugRef	モデルデバッグ	path	pre	255	1	-	engine__component__ComponentParamBase	refuse	-	-
+C	107	NavMeshObjectRef	ナビメッシュオブジェクト	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	108	NestRef	テリトリー管理	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	109	NpcMovementInfoRef	NpcMovementInfo	path	pre	255	0	game__component__NpcMovementInfoParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	110	PathFindingRef	パス検索	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	111	PerceptionEmitterRef	パーセプション発信機	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	112	PerceptionReceiverRef	パーセプション受信機	path	pre	255	0	game__component__PerceptionReceiverParam	engine__component__ComponentParamBase	refuse	crash	-
+C	113	PerimeterAnalyserRef	周辺解析	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	114	PersonalityRef	NPC個別情報	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	115	PlacementCorrectionRef	配置補正	path	pre	255	0	game__component__PlacementCorrectionParam	engine__component__ComponentParamBase	refuse	accept	-
+C	116	PlacementMotionRef	配置モーション	path	pre	255	0	game__component__PlacementMotionParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	117	PlayerRef	プレイヤー	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	118	PlayerCameraRef	プレイヤーカメラ	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	119	PlayerCameraTargetRef	PlayerCameraTarget	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	120	PlayerHouseRef	PlayerHouse	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	121	PointLightRef	PointLight	path	pre	255	1	game__component__PointLightParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	122	PosVibrateCheckerRef	位置振動チェック	path	pre	255	0	game__component__PosVibrateCheckerRef	engine__component__ComponentParamBase	refuse	refuse	-
+C	123	PouchContentRef	ポーチ内容物	path	pre	255	0	game__component__PouchContentParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	124	QuadrupedRef	四足動物	path	pre	255	0	game__component__QuadrupedParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	125	RagdollReactionControllerRef	RagdollReactionController	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	126	RaumiGolemRef	ミネルゴーレム	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	127	ReplaceModelRef	差し替えモデル	path	pre	255	1	game__component__ReplaceModelParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	128	RepresentedByHeightMapRef	RepresentedByHeightMap	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	129	RidableRef	Ridable	path	pre	255	0	game__component__RidableParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	130	RiderRef	Rider	path	pre	255	0	game__component__RiderParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	131	SageSoulRef	ソウル賢者	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	132	SameBoneModelBindRef	SameBoneModelBind	path	pre	255	0	engine__component__ModelBindParam	engine__component__ModelBindParam	refuse	refuse	3
+C	133	SensorHitRef	センサー衝突	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	134	SheathRef	鞘	path	pre	255	0	game__component__EquipmentBaseParam	engine__component__ComponentParamBase	refuse	crash	69 146
+C	135	ShieldRef	盾	path	pre	255	0	game__component__EquipmentBaseParam	engine__component__ComponentParamBase	refuse	crash	65 69
+C	136	ShootableRef	射出物	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	137	ShooterRef	射出者	path	pre	255	0	game__component__ShooterParam	engine__component__ComponentParamBase	refuse	crash	-
+C	138	ShopRef	ショップ	path	pre	255	0	game__component__ShopParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	139	SnappingRef	はめ込み	path	pre	255	0	game__component__SnappingParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	140	SoundFlapRef	羽ばたき音	path	pre	255	0	game__component__SoundFlapParam	engine__component__ComponentParamBase	refuse	crash	-
+C	141	SoundFootStepRef	足音	path	pre	255	0	game__component__SoundFootStepParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	142	SoundOcclusionRef	サウンド遮蔽	late	pre	255	0	game__component__SoundOcclusionParam	engine__component__ComponentParamBase	accept	crash	-
+C	143	SpecialPowerRef	特殊能力	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	144	SpecialPowerReceiverRef	特殊能力受付	path	pre	255	0	game__component__SpecialPowerReceiverParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	145	SpFigureRef	特殊フィギュア	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	146	StaticEquipmentRef	静的装備	path	pre	255	0	game__component__EquipmentBaseParam	engine__component__ComponentParamBase	refuse	crash	69
+C	147	SwarmRef	群集	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	148	SweepOutRef	掃き出し	path	pre	255	0	game__component__SweepOutParam	engine__component__ComponentParamBase	refuse	crash	-
+C	149	SwordBlurRef	剣ブラー	path	pre	255	0	game__component__SwordBlurParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	150	TargetRef	ターゲット管理	path	pre	255	0	game__component__TargetParam	engine__component__ComponentParamBase	refuse	crash	-
+C	151	TerrainRef	Terrain	path	pre	255	1	-	engine__component__ComponentParamBase	refuse	-	-
+C	152	TerrainDeformRef	TerrainDeform	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	153	TravelerRef	旅人	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	154	TrolleyRailRef	TrolleyRail	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	-	-
+C	155	UltraHandSnapRef	UltraHandSnap	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	156	UMiiRef	UMii	path	pre	255	2	game__component__UMiiParam	engine__component__ComponentParamBase	refuse	refuse	114
+C	157	UMiiDisguiseConfigRef	UMiiDisguiseConfig	path	pre	255	0	game__component__UMiiDisguiseConfigParam	engine__component__ComponentParamBase	refuse	crash	-
+C	158	VoiceRef	ボイス	path	init	255	1	game__component__VoiceParam	-	accept	accept	-
+C	159	WeakPointRef	WeakPoint	path	pre	255	0	game__component__WeakPointParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	160	WeakPointUserRef	WeakPointUser	path	pre	255	0	game__component__WeakPointUserParam	engine__component__ComponentParamBase	refuse	crash	-
+C	161	WeaponRef	武器	path	pre	255	0	game__component__WeaponParam	engine__component__ComponentParamBase	refuse	refuse	65 69
+C	162	WindmillRef	Windmill	path	pre	255	0	game__component__WindmillParam	engine__component__ComponentParamBase	refuse	crash	-
+C	163	WorldInfoRef	ワールド情報	path	pre	255	0	game__component__WorldInfoParam	engine__component__ComponentParamBase	refuse	refuse	-
+C	164	ActorMergeRef	XLinkArray	path	pre	255	0	-	engine__component__ComponentParamBase	refuse	accept	-
+C	165	ZonauBlockMasterRef	ZonauBlockMaster	path	pre	255	0	game__component__ActorHolderParam	engine__component__ComponentParamBase	refuse	crash	25
+C	166	ZonauGearControlRef	ゾナウギア制御	path	pre	255	0	game__component__ZonauGearControlParam	engine__component__ComponentParamBase	refuse	crash	-
+First	0 21 157
+Order	0 3 4 5 7 11 19 20 21 25 26 27 29 30 33 36 37 39 40 41 44 45 46 47 52 55 56 57 59 61 67 68 69 72 74 76 77 78 79 84 85 89 91 92 93 101 102 103 108 109 113 114 118 119 120 121 122 126 131 137 138 142 148 151 152 153 155 157 158 162 163 164 165 166 1 2 12 24 64 98 105 106 128 132 139 156 6 8 10 28 32 49 63 66 70 71 81 86 87 90 94 104 107 110 111 115 116 124 127 140 143 145 147 149 154 159 160 9 14 15 17 18 35 48 50 53 54 60 62 73 95 96 97 99 112 117 123 125 129 133 136 144 38 43 58 75 80 83 88 100 134 135 146 150 161 13 16 22 23 31 34 42 51 65 82 130 141

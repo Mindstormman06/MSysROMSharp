@@ -9,18 +9,18 @@ namespace MSysROMSharp.Param;
 /// Parent documents are read through GfMgrCallback::tryLoadDocument (0x710076f39c) with no archive
 /// in the request, so ares::System::tryLoadSyncImpl (0x710076fecc) uses the thread's archive
 /// (ThreadLocalArchiveMgr::getThreadLocalArchive, 0x710091ef54), e.g. the actor pack being
-/// created. A parent that is a loose romfs file therefore resolves inside a pack only when it is
-/// already cached. Share one instance across <see cref="FileSystem.ResourceSystem.LoadGeneralFormat"/>
-/// calls to model that, or preload documents with <see cref="Add"/>.
+/// created, and after that the romfs. Share one instance across
+/// <see cref="FileSystem.ResourceSystem.LoadGeneralFormat"/> calls to model the map.
 /// </summary>
-public sealed class GeneralFormatCache
+/// <param name="held">Documents that are loaded before anything else and stay loaded; found first.</param>
+public sealed class GeneralFormatCache(GeneralFormatCache? held = null)
 {
     private readonly Dictionary<string, GeneralFormatDocument> _docs = new(StringComparer.Ordinal);
 
     public int Count => _docs.Count;
     public IEnumerable<GeneralFormatDocument> Documents => _docs.Values;
 
-    public bool TryGet(string resourcePath, out GeneralFormatDocument doc) => _docs.TryGetValue(resourcePath, out doc!);
+    public bool TryGet(string resourcePath, out GeneralFormatDocument doc) => held != null && held.TryGet(resourcePath, out doc!) || _docs.TryGetValue(resourcePath, out doc!);
 
     /// <summary>Caches a document under its resource path (an existing entry is kept, as the engine does).</summary>
     public void Add(GeneralFormatDocument doc) => _docs.TryAdd(doc.ResourcePath, doc);

@@ -24,6 +24,8 @@ namespace MSysROMSharp.Param;
 ///   parent, else from the class's default. A list or map the file sets replaces the parent's,
 ///   except for the modes in <see cref="ParamMember.Mode"/>.</item>
 ///   <item>Keys the class does not declare are ignored.</item>
+///   <item>If the parent's file does not exist, the struct has no parent and the game goes on. A file whose class does
+///   not exist crashes it (ResourceGeneralFormat::initialize_, 0x7100ab2bd4), and here throws.</item>
 /// </list>
 /// </summary>
 public sealed class GeneralFormatDocument
@@ -41,7 +43,7 @@ public sealed class GeneralFormatDocument
     /// <summary>Raw root <c>$parent</c> string, if present.</summary>
     public string? ParentValue { get; }
     public ParentReference? Parent { get; }
-    /// <summary>The document the root's "$parent" names, or null.</summary>
+    /// <summary>The document the root's "$parent" names. Null if it names none, or one that does not exist (then <see cref="Parent"/> is not null).</summary>
     public GeneralFormatDocument? ParentDocument { get; private set; }
     /// <summary>Documents loaded for "$parent" values below the root, by resource path.</summary>
     public IReadOnlyDictionary<string, GeneralFormatDocument> NestedParents => _nested;
@@ -72,10 +74,10 @@ public sealed class GeneralFormatDocument
     private ByamlNode? _merged, _full;
     private readonly List<string> _warnings = new();
     private readonly Dictionary<string, GeneralFormatDocument> _nested = new(StringComparer.Ordinal);
-    private readonly Func<string, GeneralFormatDocument> _loadDocument;
+    private readonly Func<string, GeneralFormatDocument?> _loadDocument;
 
-    // loadDocument loads another general-format document by resource path.
-    internal GeneralFormatDocument(string resourcePath, ByamlDocument raw, Func<string, GeneralFormatDocument> loadDocument)
+    // loadDocument loads another general-format document by resource path; null if it does not exist.
+    internal GeneralFormatDocument(string resourcePath, ByamlDocument raw, Func<string, GeneralFormatDocument?> loadDocument)
     {
         ResourcePath = resourcePath;
         Raw = raw;
@@ -97,9 +99,13 @@ public sealed class GeneralFormatDocument
     private ParamStruct? FindParent(string value)
     {
         if (value == "*" || GeneralFormatPath.ResolveParent(value, ResourcePath) is not { } r) return null;
-        GeneralFormatDocument doc;
-        if (ParentDocument?.ResourcePath == r.ResourcePath) doc = ParentDocument;
-        else if (!_nested.TryGetValue(r.ResourcePath, out doc!)) _nested[r.ResourcePath] = doc = _loadDocument(r.ResourcePath);
+        GeneralFormatDocument? doc = ParentDocument;
+        if (Parent?.ResourcePath != r.ResourcePath && !_nested.TryGetValue(r.ResourcePath, out doc) && (doc = _loadDocument(r.ResourcePath)) != null) _nested[r.ResourcePath] = doc;
+        if (doc == null)
+        {
+            _warnings.Add($"$parent '{value}': '{r.ResourcePath}' does not exist, so the game uses no parent");
+            return null;
+        }
 
         var found = SelectSubPath(doc, r.SubPath ?? "");
         if (found == null) _warnings.Add($"$parent '{value}': '{doc.ResourcePath}' has no struct at that path, so the game uses no parent");

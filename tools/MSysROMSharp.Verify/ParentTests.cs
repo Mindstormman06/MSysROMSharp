@@ -28,12 +28,12 @@ static class ParentTests
         const string mgrPath = "Scene/Component/DragonMgrParam/Default.game__scene__DragonMgrParam.bgyml";
         const string firePath = "Component/DragonParam/Enemy_Dragon_Fire.game__component__DragonParam.bgyml";
         var pack = sys.OpenArchive("Pack/Actor/Enemy_Dragon_Fire.pack");
-        try { sys.LoadGeneralFormat(firePath, pack); fail("DragonParam resolved a loose-romfs parent through the actor pack"); }
-        catch (ResourceNotFoundException nf) when (nf.ResourcePath == mgrPath) { }
-
+        // The parent is not in the actor's pack. The request for it may leave the archive (byte +0x1b of the argument that
+        // GfMgrCallback::tryLoadDocument, 0x710076f39c, makes is 1), so it comes from the romfs.
+        if (pack.TryGetFile(mgrPath, out _)) fail("DragonMgrParam is in the actor pack; this test needs one that is not");
         var cache = new GeneralFormatCache();
-        var mgr = sys.LoadGeneralFormat(mgrPath, null, cache);           // as the scene would have loaded it
         var fire = sys.LoadGeneralFormat(firePath, pack, cache);
+        if (!cache.TryGet(mgrPath, out var mgr)) { fail("DragonParam: its parent was not loaded from the romfs"); return; }
         var fireOwn = fire.Own;
         int checkedRefs = 0;
         foreach (var key in new[] { "RailMoveSetting" })
@@ -54,13 +54,13 @@ static class ParentTests
             if (fire.Merged["MoveParamVariation"]!["Basic"]!.ToDebugString() != expect.ToDebugString()) fail("MoveParamVariation.Basic: merged != target + own");
             else checkedRefs++;
         }
-        Console.WriteLine($"  Enemy_Dragon_Fire: {checkedRefs} array sub-path parents match DragonMgrParam (loose parent needs the shared cache, as in-game)");
+        Console.WriteLine($"  Enemy_Dragon_Fire: {checkedRefs} array sub-path parents match DragonMgrParam (read from the romfs, not the pack)");
 
         // ---- Array element with its own $parent (no inheritance by index)
         var aiPack = sys.OpenArchive("Pack/AIScheduleParam.pack");
         var aiName = aiPack.Entries.Select(e => e.Name).First(n => n != null && n.EndsWith(".bgyml") &&
                                                                   new ByamlDocument(aiPack.GetFile(n).ToArray()).ToNode()["DefaultSchedule"]?["EventEntry"]?[0]?["$parent"] != null)!;
-        var ai = sys.LoadGeneralFormat(aiName, aiPack, cache.Count > 0 ? PreloadLoose(sys, cache, aiName, aiPack) : cache);
+        var ai = sys.LoadGeneralFormat(aiName, aiPack, cache);
         var ownList = ai.Own["DefaultSchedule"]!["EventEntry"]!.AsArray;
         var mergedList = ai.Merged["DefaultSchedule"]!["EventEntry"]!.AsArray;
         if (ownList.Count != mergedList.Count) fail("EventEntry: element count changed");
@@ -75,16 +75,5 @@ static class ParentTests
             else elems++;
         }
         Console.WriteLine($"  {aiName}: {elems} array elements resolved through their own $parent");
-    }
-
-    // Loads the loose-romfs parents a pack document needs into the shared cache (engine: already loaded elsewhere).
-    static GeneralFormatCache PreloadLoose(ResourceSystem sys, GeneralFormatCache cache, string name, MSysROMSharp.Archive.SarcArchive pack)
-    {
-        for (int i = 0; i < 8; i++)
-        {
-            try { sys.LoadGeneralFormat(name, pack, cache); return cache; }
-            catch (ResourceNotFoundException nf) when (sys.Device.Exists(nf.ResourcePath)) { sys.LoadGeneralFormat(nf.ResourcePath, null, cache); }
-        }
-        return cache;
     }
 }

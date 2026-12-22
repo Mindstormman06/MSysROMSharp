@@ -24,6 +24,21 @@ if (args.Length > 0 && args[0] == "--meshcodec-poison") return MeshCodecCases.Po
 if (args.Length > 0 && args[0] == "--package-cases") return PackageCases.Run(args);
 if (args.Length > 0 && args[0] == "--zs") return ZsCheck.Run(args);
 if (args.Length > 0 && args[0] == "--zs-cases") return ZsCheck.Cases(args);
+if (args.Length > 0 && args[0] == "--load-cases") return LoadCases.Run(args);
+if (args.Length > 0 && args[0] == "--actors") return ActorCheck.Run(args);
+if (args.Length > 0 && args[0] == "--actor-cases") return ActorCheck.Cases(args);
+if (args.Length > 0 && args[0] == "--actor-text") return ActorCheck.Print(args);
+if (args.Length > 0 && args[0] == "--actor-files") return ActorCheck.RunFiles(args);
+if (args.Length > 0 && args[0] == "--actor-file-cases") return ActorCheck.FileCases(args);
+if (args.Length > 0 && args[0] == "--actor-files-text") return ActorCheck.PrintFiles(args);
+if (args.Length > 0 && args[0] == "--ai") return AICheck.Run(args);
+if (args.Length > 0 && args[0] == "--ai-text") return AICheck.Print(args);
+if (args.Length > 0 && args[0] == "--as") return ASCheck.Run(args);
+if (args.Length > 0 && args[0] == "--as-text") return ASCheck.Print(args);
+if (args.Length > 0 && args[0] == "--aev") return AnimationEventCheck.Run(args);
+if (args.Length > 0 && args[0] == "--aev-text") return AnimationEventCheck.Print(args);
+if (args.Length > 0 && args[0] == "--audio") return AudioCheck.Run(args);
+if (args.Length > 0 && args[0] == "--audio-text") return AudioCheck.Print(args);
 string romfs = args.Length > 0 ? args[0] : @"E:\Nintendo Stuff\ROMS\Switch\Tears Dump\romfs";
 int sample = args.Length > 1 ? int.Parse(args[1]) : 400;
 var rng = new Random(12345);
@@ -103,7 +118,7 @@ foreach (var p in packs)
 }
 Console.WriteLine($"  {sarcFiles} archives, {sarcEntries} entries checked");
 
-// archive-relative loads: ResourceUnit::loadFile reads exactly path + codec extension.
+// Archive loads: path + codec extension, then the bare path (ResourceUnit::prepareResourceLoad).
 int archLoads = 0, bareCodec = 0;
 foreach (var (s, p, name) in Pick(archiveMembers, sample))
 {
@@ -114,13 +129,12 @@ foreach (var (s, p, name) in Pick(archiveMembers, sample))
 foreach (var (s, p, name) in archiveMembers.Where(m => sys.Types.ToResourcePath(m.Item3) == m.Item3 && sys.Types.GetCodec(m.Item3) != CompressionCodec.None))
 {
     bareCodec++;
-    try { sys.LoadFromArchive(s, name, p); Fail($"{p}:{name} is stored bare but loaded with compression on"); }
-    catch (ResourceNotFoundException) { Fail($"{p}:{name}: pre-check should pass"); }
-    catch (ResourceLoadException) { }
-    try { if (sys.LoadFromArchive(s, name, p, useCompression: false).Codec != CompressionCodec.None) Fail($"{p}:{name}: codec should be None"); }
-    catch (Exception e) { Fail($"{p}:{name} (compression off): {e.Message}"); }
+    if (sys.IsResident(name)) continue;
+    foreach (bool on in new[] { true, false })
+        try { var r = sys.LoadFromArchive(s, name, p, useCompression: on); if (r.Codec != CompressionCodec.None || r.DeviceName != p) Fail($"{p}:{name}: read {r.FilePath} from {r.DeviceName}"); }
+        catch (Exception e) { Fail($"{p}:{name} (compression {on}): {e.Message}"); }
 }
-Console.WriteLine($"  {archLoads} archive member loads ok; {bareCodec} bare members with a codec: read fails with compression on, loads with it off");
+Console.WriteLine($"  {archLoads} archive member loads ok; {bareCodec} bare members with a codec load as they are, compression on or off");
 
 // ------------------------------------------------------------------ factories + prepareSize
 Section("Factories + prepareSize");

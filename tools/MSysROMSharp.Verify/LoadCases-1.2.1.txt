@@ -1,0 +1,449 @@
+# path, compression flag, has an archive, size table entry, then which files exist (archive compressed, archive bare, romfs compressed, romfs bare), and what the exe (1.2.1) reads: device, file, memory. Made by tools/LoadCases/loadcases.py.
+Dir/Name.dummy	1	1	0	0000	-
+Dir/Name.dummy	1	1	0	0001	romfs Dir/Name.dummy 2216
+Dir/Name.dummy	1	1	0	0010	romfs Dir/Name.dummy.szs 3016
+Dir/Name.dummy	1	1	0	0011	romfs Dir/Name.dummy.szs 3016
+Dir/Name.dummy	1	1	0	0100	archive Dir/Name.dummy 2216
+Dir/Name.dummy	1	1	0	0101	archive Dir/Name.dummy 2216
+Dir/Name.dummy	1	1	0	0110	archive Dir/Name.dummy 2216
+Dir/Name.dummy	1	1	0	0111	archive Dir/Name.dummy 2216
+Dir/Name.dummy	1	1	0	1000	archive Dir/Name.dummy.szs 3016
+Dir/Name.dummy	1	1	0	1001	archive Dir/Name.dummy.szs 3016
+Dir/Name.dummy	1	1	0	1010	archive Dir/Name.dummy.szs 3016
+Dir/Name.dummy	1	1	0	1011	archive Dir/Name.dummy.szs 3016
+Dir/Name.dummy	1	1	0	1100	archive Dir/Name.dummy.szs 3016
+Dir/Name.dummy	1	1	0	1101	archive Dir/Name.dummy.szs 3016
+Dir/Name.dummy	1	1	0	1110	archive Dir/Name.dummy.szs 3016
+Dir/Name.dummy	1	1	0	1111	archive Dir/Name.dummy.szs 3016
+Dir/Name.dummy	1	1	17185	0000	-
+Dir/Name.dummy	1	1	17185	0001	-
+Dir/Name.dummy	1	1	17185	0010	romfs Dir/Name.dummy.szs 17225
+Dir/Name.dummy	1	1	17185	0011	romfs Dir/Name.dummy.szs 17225
+Dir/Name.dummy	1	1	17185	0100	archive Dir/Name.dummy 17225
+Dir/Name.dummy	1	1	17185	0101	archive Dir/Name.dummy 17225
+Dir/Name.dummy	1	1	17185	0110	archive Dir/Name.dummy 17225
+Dir/Name.dummy	1	1	17185	0111	archive Dir/Name.dummy 17225
+Dir/Name.dummy	1	1	17185	1000	archive Dir/Name.dummy.szs 17225
+Dir/Name.dummy	1	1	17185	1001	archive Dir/Name.dummy.szs 17225
+Dir/Name.dummy	1	1	17185	1010	archive Dir/Name.dummy.szs 17225
+Dir/Name.dummy	1	1	17185	1011	archive Dir/Name.dummy.szs 17225
+Dir/Name.dummy	1	1	17185	1100	archive Dir/Name.dummy.szs 17225
+Dir/Name.dummy	1	1	17185	1101	archive Dir/Name.dummy.szs 17225
+Dir/Name.dummy	1	1	17185	1110	archive Dir/Name.dummy.szs 17225
+Dir/Name.dummy	1	1	17185	1111	archive Dir/Name.dummy.szs 17225
+Dir/Name.dummy	1	0	0	0000	-
+Dir/Name.dummy	1	0	0	0001	romfs Dir/Name.dummy 2216
+Dir/Name.dummy	1	0	0	0010	romfs Dir/Name.dummy.szs 3016
+Dir/Name.dummy	1	0	0	0011	romfs Dir/Name.dummy.szs 3016
+Dir/Name.dummy	1	0	17185	0000	-
+Dir/Name.dummy	1	0	17185	0001	-
+Dir/Name.dummy	1	0	17185	0010	romfs Dir/Name.dummy.szs 17225
+Dir/Name.dummy	1	0	17185	0011	romfs Dir/Name.dummy.szs 17225
+Dir/Name.dummy	0	1	0	0000	-
+Dir/Name.dummy	0	1	0	0001	romfs Dir/Name.dummy 2216
+Dir/Name.dummy	0	1	0	0010	romfs Dir/Name.dummy.szs 3016
+Dir/Name.dummy	0	1	0	0011	romfs Dir/Name.dummy.szs 3016
+Dir/Name.dummy	0	1	0	0100	archive Dir/Name.dummy 2216
+Dir/Name.dummy	0	1	0	0101	archive Dir/Name.dummy 2216
+Dir/Name.dummy	0	1	0	0110	archive Dir/Name.dummy 2216
+Dir/Name.dummy	0	1	0	0111	archive Dir/Name.dummy 2216
+Dir/Name.dummy	0	1	0	1000	archive Dir/Name.dummy.szs 3016
+Dir/Name.dummy	0	1	0	1001	archive Dir/Name.dummy.szs 3016
+Dir/Name.dummy	0	1	0	1010	archive Dir/Name.dummy.szs 3016
+Dir/Name.dummy	0	1	0	1011	archive Dir/Name.dummy.szs 3016
+Dir/Name.dummy	0	1	0	1100	archive Dir/Name.dummy 2216
+Dir/Name.dummy	0	1	0	1101	archive Dir/Name.dummy 2216
+Dir/Name.dummy	0	1	0	1110	archive Dir/Name.dummy 2216
+Dir/Name.dummy	0	1	0	1111	archive Dir/Name.dummy 2216
+Dir/Name.dummy	0	1	17185	0000	-
+Dir/Name.dummy	0	1	17185	0001	-
+Dir/Name.dummy	0	1	17185	0010	romfs Dir/Name.dummy.szs 17225
+Dir/Name.dummy	0	1	17185	0011	romfs Dir/Name.dummy.szs 17225
+Dir/Name.dummy	0	1	17185	0100	archive Dir/Name.dummy 17225
+Dir/Name.dummy	0	1	17185	0101	archive Dir/Name.dummy 17225
+Dir/Name.dummy	0	1	17185	0110	archive Dir/Name.dummy 17225
+Dir/Name.dummy	0	1	17185	0111	archive Dir/Name.dummy 17225
+Dir/Name.dummy	0	1	17185	1000	-
+Dir/Name.dummy	0	1	17185	1001	-
+Dir/Name.dummy	0	1	17185	1010	romfs Dir/Name.dummy.szs 17225
+Dir/Name.dummy	0	1	17185	1011	romfs Dir/Name.dummy.szs 17225
+Dir/Name.dummy	0	1	17185	1100	archive Dir/Name.dummy 17225
+Dir/Name.dummy	0	1	17185	1101	archive Dir/Name.dummy 17225
+Dir/Name.dummy	0	1	17185	1110	archive Dir/Name.dummy 17225
+Dir/Name.dummy	0	1	17185	1111	archive Dir/Name.dummy 17225
+Dir/Name.dummy	0	0	0	0000	-
+Dir/Name.dummy	0	0	0	0001	romfs Dir/Name.dummy 2216
+Dir/Name.dummy	0	0	0	0010	-
+Dir/Name.dummy	0	0	0	0011	romfs Dir/Name.dummy 2216
+Dir/Name.dummy	0	0	17185	0000	-
+Dir/Name.dummy	0	0	17185	0001	romfs Dir/Name.dummy 17225
+Dir/Name.dummy	0	0	17185	0010	-
+Dir/Name.dummy	0	0	17185	0011	romfs Dir/Name.dummy 17225
+Dir/Name.asb	1	1	0	0000	-
+Dir/Name.asb	1	1	0	0001	romfs Dir/Name.asb 2216
+Dir/Name.asb	1	1	0	0010	romfs Dir/Name.asb.zs 3016
+Dir/Name.asb	1	1	0	0011	romfs Dir/Name.asb.zs 3016
+Dir/Name.asb	1	1	0	0100	archive Dir/Name.asb 2216
+Dir/Name.asb	1	1	0	0101	archive Dir/Name.asb 2216
+Dir/Name.asb	1	1	0	0110	archive Dir/Name.asb 2216
+Dir/Name.asb	1	1	0	0111	archive Dir/Name.asb 2216
+Dir/Name.asb	1	1	0	1000	archive Dir/Name.asb.zs 3016
+Dir/Name.asb	1	1	0	1001	archive Dir/Name.asb.zs 3016
+Dir/Name.asb	1	1	0	1010	archive Dir/Name.asb.zs 3016
+Dir/Name.asb	1	1	0	1011	archive Dir/Name.asb.zs 3016
+Dir/Name.asb	1	1	0	1100	archive Dir/Name.asb.zs 3016
+Dir/Name.asb	1	1	0	1101	archive Dir/Name.asb.zs 3016
+Dir/Name.asb	1	1	0	1110	archive Dir/Name.asb.zs 3016
+Dir/Name.asb	1	1	0	1111	archive Dir/Name.asb.zs 3016
+Dir/Name.asb	1	1	17185	0000	-
+Dir/Name.asb	1	1	17185	0001	-
+Dir/Name.asb	1	1	17185	0010	romfs Dir/Name.asb.zs 17225
+Dir/Name.asb	1	1	17185	0011	romfs Dir/Name.asb.zs 17225
+Dir/Name.asb	1	1	17185	0100	archive Dir/Name.asb 17225
+Dir/Name.asb	1	1	17185	0101	archive Dir/Name.asb 17225
+Dir/Name.asb	1	1	17185	0110	archive Dir/Name.asb 17225
+Dir/Name.asb	1	1	17185	0111	archive Dir/Name.asb 17225
+Dir/Name.asb	1	1	17185	1000	archive Dir/Name.asb.zs 17225
+Dir/Name.asb	1	1	17185	1001	archive Dir/Name.asb.zs 17225
+Dir/Name.asb	1	1	17185	1010	archive Dir/Name.asb.zs 17225
+Dir/Name.asb	1	1	17185	1011	archive Dir/Name.asb.zs 17225
+Dir/Name.asb	1	1	17185	1100	archive Dir/Name.asb.zs 17225
+Dir/Name.asb	1	1	17185	1101	archive Dir/Name.asb.zs 17225
+Dir/Name.asb	1	1	17185	1110	archive Dir/Name.asb.zs 17225
+Dir/Name.asb	1	1	17185	1111	archive Dir/Name.asb.zs 17225
+Dir/Name.asb	1	0	0	0000	-
+Dir/Name.asb	1	0	0	0001	romfs Dir/Name.asb 2216
+Dir/Name.asb	1	0	0	0010	romfs Dir/Name.asb.zs 3016
+Dir/Name.asb	1	0	0	0011	romfs Dir/Name.asb.zs 3016
+Dir/Name.asb	1	0	17185	0000	-
+Dir/Name.asb	1	0	17185	0001	-
+Dir/Name.asb	1	0	17185	0010	romfs Dir/Name.asb.zs 17225
+Dir/Name.asb	1	0	17185	0011	romfs Dir/Name.asb.zs 17225
+Dir/Name.asb	0	1	0	0000	-
+Dir/Name.asb	0	1	0	0001	romfs Dir/Name.asb 2216
+Dir/Name.asb	0	1	0	0010	romfs Dir/Name.asb.zs 3016
+Dir/Name.asb	0	1	0	0011	romfs Dir/Name.asb.zs 3016
+Dir/Name.asb	0	1	0	0100	archive Dir/Name.asb 2216
+Dir/Name.asb	0	1	0	0101	archive Dir/Name.asb 2216
+Dir/Name.asb	0	1	0	0110	archive Dir/Name.asb 2216
+Dir/Name.asb	0	1	0	0111	archive Dir/Name.asb 2216
+Dir/Name.asb	0	1	0	1000	archive Dir/Name.asb.zs 3016
+Dir/Name.asb	0	1	0	1001	archive Dir/Name.asb.zs 3016
+Dir/Name.asb	0	1	0	1010	archive Dir/Name.asb.zs 3016
+Dir/Name.asb	0	1	0	1011	archive Dir/Name.asb.zs 3016
+Dir/Name.asb	0	1	0	1100	archive Dir/Name.asb 2216
+Dir/Name.asb	0	1	0	1101	archive Dir/Name.asb 2216
+Dir/Name.asb	0	1	0	1110	archive Dir/Name.asb 2216
+Dir/Name.asb	0	1	0	1111	archive Dir/Name.asb 2216
+Dir/Name.asb	0	1	17185	0000	-
+Dir/Name.asb	0	1	17185	0001	-
+Dir/Name.asb	0	1	17185	0010	romfs Dir/Name.asb.zs 17225
+Dir/Name.asb	0	1	17185	0011	romfs Dir/Name.asb.zs 17225
+Dir/Name.asb	0	1	17185	0100	archive Dir/Name.asb 17225
+Dir/Name.asb	0	1	17185	0101	archive Dir/Name.asb 17225
+Dir/Name.asb	0	1	17185	0110	archive Dir/Name.asb 17225
+Dir/Name.asb	0	1	17185	0111	archive Dir/Name.asb 17225
+Dir/Name.asb	0	1	17185	1000	-
+Dir/Name.asb	0	1	17185	1001	-
+Dir/Name.asb	0	1	17185	1010	romfs Dir/Name.asb.zs 17225
+Dir/Name.asb	0	1	17185	1011	romfs Dir/Name.asb.zs 17225
+Dir/Name.asb	0	1	17185	1100	archive Dir/Name.asb 17225
+Dir/Name.asb	0	1	17185	1101	archive Dir/Name.asb 17225
+Dir/Name.asb	0	1	17185	1110	archive Dir/Name.asb 17225
+Dir/Name.asb	0	1	17185	1111	archive Dir/Name.asb 17225
+Dir/Name.asb	0	0	0	0000	-
+Dir/Name.asb	0	0	0	0001	romfs Dir/Name.asb 2216
+Dir/Name.asb	0	0	0	0010	-
+Dir/Name.asb	0	0	0	0011	romfs Dir/Name.asb 2216
+Dir/Name.asb	0	0	17185	0000	-
+Dir/Name.asb	0	0	17185	0001	romfs Dir/Name.asb 17225
+Dir/Name.asb	0	0	17185	0010	-
+Dir/Name.asb	0	0	17185	0011	romfs Dir/Name.asb 17225
+Dir/Name.byml	1	1	0	0000	-
+Dir/Name.byml	1	1	0	0001	romfs Dir/Name.byml 2216
+Dir/Name.byml	1	1	0	0010	romfs Dir/Name.byml.zs 3016
+Dir/Name.byml	1	1	0	0011	romfs Dir/Name.byml.zs 3016
+Dir/Name.byml	1	1	0	0100	archive Dir/Name.byml 2216
+Dir/Name.byml	1	1	0	0101	archive Dir/Name.byml 2216
+Dir/Name.byml	1	1	0	0110	archive Dir/Name.byml 2216
+Dir/Name.byml	1	1	0	0111	archive Dir/Name.byml 2216
+Dir/Name.byml	1	1	0	1000	archive Dir/Name.byml.zs 3016
+Dir/Name.byml	1	1	0	1001	archive Dir/Name.byml.zs 3016
+Dir/Name.byml	1	1	0	1010	archive Dir/Name.byml.zs 3016
+Dir/Name.byml	1	1	0	1011	archive Dir/Name.byml.zs 3016
+Dir/Name.byml	1	1	0	1100	archive Dir/Name.byml.zs 3016
+Dir/Name.byml	1	1	0	1101	archive Dir/Name.byml.zs 3016
+Dir/Name.byml	1	1	0	1110	archive Dir/Name.byml.zs 3016
+Dir/Name.byml	1	1	0	1111	archive Dir/Name.byml.zs 3016
+Dir/Name.byml	1	1	17185	0000	-
+Dir/Name.byml	1	1	17185	0001	-
+Dir/Name.byml	1	1	17185	0010	romfs Dir/Name.byml.zs 17225
+Dir/Name.byml	1	1	17185	0011	romfs Dir/Name.byml.zs 17225
+Dir/Name.byml	1	1	17185	0100	archive Dir/Name.byml 17225
+Dir/Name.byml	1	1	17185	0101	archive Dir/Name.byml 17225
+Dir/Name.byml	1	1	17185	0110	archive Dir/Name.byml 17225
+Dir/Name.byml	1	1	17185	0111	archive Dir/Name.byml 17225
+Dir/Name.byml	1	1	17185	1000	archive Dir/Name.byml.zs 17225
+Dir/Name.byml	1	1	17185	1001	archive Dir/Name.byml.zs 17225
+Dir/Name.byml	1	1	17185	1010	archive Dir/Name.byml.zs 17225
+Dir/Name.byml	1	1	17185	1011	archive Dir/Name.byml.zs 17225
+Dir/Name.byml	1	1	17185	1100	archive Dir/Name.byml.zs 17225
+Dir/Name.byml	1	1	17185	1101	archive Dir/Name.byml.zs 17225
+Dir/Name.byml	1	1	17185	1110	archive Dir/Name.byml.zs 17225
+Dir/Name.byml	1	1	17185	1111	archive Dir/Name.byml.zs 17225
+Dir/Name.byml	1	0	0	0000	-
+Dir/Name.byml	1	0	0	0001	romfs Dir/Name.byml 2216
+Dir/Name.byml	1	0	0	0010	romfs Dir/Name.byml.zs 3016
+Dir/Name.byml	1	0	0	0011	romfs Dir/Name.byml.zs 3016
+Dir/Name.byml	1	0	17185	0000	-
+Dir/Name.byml	1	0	17185	0001	-
+Dir/Name.byml	1	0	17185	0010	romfs Dir/Name.byml.zs 17225
+Dir/Name.byml	1	0	17185	0011	romfs Dir/Name.byml.zs 17225
+Dir/Name.byml	0	1	0	0000	-
+Dir/Name.byml	0	1	0	0001	romfs Dir/Name.byml 2216
+Dir/Name.byml	0	1	0	0010	romfs Dir/Name.byml.zs 3016
+Dir/Name.byml	0	1	0	0011	romfs Dir/Name.byml.zs 3016
+Dir/Name.byml	0	1	0	0100	archive Dir/Name.byml 2216
+Dir/Name.byml	0	1	0	0101	archive Dir/Name.byml 2216
+Dir/Name.byml	0	1	0	0110	archive Dir/Name.byml 2216
+Dir/Name.byml	0	1	0	0111	archive Dir/Name.byml 2216
+Dir/Name.byml	0	1	0	1000	archive Dir/Name.byml.zs 3016
+Dir/Name.byml	0	1	0	1001	archive Dir/Name.byml.zs 3016
+Dir/Name.byml	0	1	0	1010	archive Dir/Name.byml.zs 3016
+Dir/Name.byml	0	1	0	1011	archive Dir/Name.byml.zs 3016
+Dir/Name.byml	0	1	0	1100	archive Dir/Name.byml 2216
+Dir/Name.byml	0	1	0	1101	archive Dir/Name.byml 2216
+Dir/Name.byml	0	1	0	1110	archive Dir/Name.byml 2216
+Dir/Name.byml	0	1	0	1111	archive Dir/Name.byml 2216
+Dir/Name.byml	0	1	17185	0000	-
+Dir/Name.byml	0	1	17185	0001	-
+Dir/Name.byml	0	1	17185	0010	-
+Dir/Name.byml	0	1	17185	0011	-
+Dir/Name.byml	0	1	17185	0100	archive Dir/Name.byml 17225
+Dir/Name.byml	0	1	17185	0101	archive Dir/Name.byml 17225
+Dir/Name.byml	0	1	17185	0110	archive Dir/Name.byml 17225
+Dir/Name.byml	0	1	17185	0111	archive Dir/Name.byml 17225
+Dir/Name.byml	0	1	17185	1000	archive Dir/Name.byml.zs 17225
+Dir/Name.byml	0	1	17185	1001	archive Dir/Name.byml.zs 17225
+Dir/Name.byml	0	1	17185	1010	archive Dir/Name.byml.zs 17225
+Dir/Name.byml	0	1	17185	1011	archive Dir/Name.byml.zs 17225
+Dir/Name.byml	0	1	17185	1100	archive Dir/Name.byml 17225
+Dir/Name.byml	0	1	17185	1101	archive Dir/Name.byml 17225
+Dir/Name.byml	0	1	17185	1110	archive Dir/Name.byml 17225
+Dir/Name.byml	0	1	17185	1111	archive Dir/Name.byml 17225
+Dir/Name.byml	0	0	0	0000	-
+Dir/Name.byml	0	0	0	0001	romfs Dir/Name.byml 2216
+Dir/Name.byml	0	0	0	0010	-
+Dir/Name.byml	0	0	0	0011	romfs Dir/Name.byml 2216
+Dir/Name.byml	0	0	17185	0000	-
+Dir/Name.byml	0	0	17185	0001	romfs Dir/Name.byml 17225
+Dir/Name.byml	0	0	17185	0010	-
+Dir/Name.byml	0	0	17185	0011	romfs Dir/Name.byml 17225
+Dir/Name.sarc	1	1	0	0000	-
+Dir/Name.sarc	1	1	0	0001	romfs Dir/Name.sarc 2216
+Dir/Name.sarc	1	1	0	0010	romfs Dir/Name.sarc.zs 3016
+Dir/Name.sarc	1	1	0	0011	romfs Dir/Name.sarc.zs 3016
+Dir/Name.sarc	1	1	0	0100	archive Dir/Name.sarc 2216
+Dir/Name.sarc	1	1	0	0101	archive Dir/Name.sarc 2216
+Dir/Name.sarc	1	1	0	0110	archive Dir/Name.sarc 2216
+Dir/Name.sarc	1	1	0	0111	archive Dir/Name.sarc 2216
+Dir/Name.sarc	1	1	0	1000	archive Dir/Name.sarc.zs 3016
+Dir/Name.sarc	1	1	0	1001	archive Dir/Name.sarc.zs 3016
+Dir/Name.sarc	1	1	0	1010	archive Dir/Name.sarc.zs 3016
+Dir/Name.sarc	1	1	0	1011	archive Dir/Name.sarc.zs 3016
+Dir/Name.sarc	1	1	0	1100	archive Dir/Name.sarc.zs 3016
+Dir/Name.sarc	1	1	0	1101	archive Dir/Name.sarc.zs 3016
+Dir/Name.sarc	1	1	0	1110	archive Dir/Name.sarc.zs 3016
+Dir/Name.sarc	1	1	0	1111	archive Dir/Name.sarc.zs 3016
+Dir/Name.sarc	1	1	17185	0000	-
+Dir/Name.sarc	1	1	17185	0001	-
+Dir/Name.sarc	1	1	17185	0010	romfs Dir/Name.sarc.zs 17225
+Dir/Name.sarc	1	1	17185	0011	romfs Dir/Name.sarc.zs 17225
+Dir/Name.sarc	1	1	17185	0100	archive Dir/Name.sarc 17225
+Dir/Name.sarc	1	1	17185	0101	archive Dir/Name.sarc 17225
+Dir/Name.sarc	1	1	17185	0110	archive Dir/Name.sarc 17225
+Dir/Name.sarc	1	1	17185	0111	archive Dir/Name.sarc 17225
+Dir/Name.sarc	1	1	17185	1000	archive Dir/Name.sarc.zs 17225
+Dir/Name.sarc	1	1	17185	1001	archive Dir/Name.sarc.zs 17225
+Dir/Name.sarc	1	1	17185	1010	archive Dir/Name.sarc.zs 17225
+Dir/Name.sarc	1	1	17185	1011	archive Dir/Name.sarc.zs 17225
+Dir/Name.sarc	1	1	17185	1100	archive Dir/Name.sarc.zs 17225
+Dir/Name.sarc	1	1	17185	1101	archive Dir/Name.sarc.zs 17225
+Dir/Name.sarc	1	1	17185	1110	archive Dir/Name.sarc.zs 17225
+Dir/Name.sarc	1	1	17185	1111	archive Dir/Name.sarc.zs 17225
+Dir/Name.sarc	1	0	0	0000	-
+Dir/Name.sarc	1	0	0	0001	romfs Dir/Name.sarc 2216
+Dir/Name.sarc	1	0	0	0010	romfs Dir/Name.sarc.zs 3016
+Dir/Name.sarc	1	0	0	0011	romfs Dir/Name.sarc.zs 3016
+Dir/Name.sarc	1	0	17185	0000	-
+Dir/Name.sarc	1	0	17185	0001	-
+Dir/Name.sarc	1	0	17185	0010	romfs Dir/Name.sarc.zs 17225
+Dir/Name.sarc	1	0	17185	0011	romfs Dir/Name.sarc.zs 17225
+Dir/Name.sarc	0	1	0	0000	-
+Dir/Name.sarc	0	1	0	0001	romfs Dir/Name.sarc 2216
+Dir/Name.sarc	0	1	0	0010	romfs Dir/Name.sarc.zs 3016
+Dir/Name.sarc	0	1	0	0011	romfs Dir/Name.sarc.zs 3016
+Dir/Name.sarc	0	1	0	0100	archive Dir/Name.sarc 2216
+Dir/Name.sarc	0	1	0	0101	archive Dir/Name.sarc 2216
+Dir/Name.sarc	0	1	0	0110	archive Dir/Name.sarc 2216
+Dir/Name.sarc	0	1	0	0111	archive Dir/Name.sarc 2216
+Dir/Name.sarc	0	1	0	1000	archive Dir/Name.sarc.zs 3016
+Dir/Name.sarc	0	1	0	1001	archive Dir/Name.sarc.zs 3016
+Dir/Name.sarc	0	1	0	1010	archive Dir/Name.sarc.zs 3016
+Dir/Name.sarc	0	1	0	1011	archive Dir/Name.sarc.zs 3016
+Dir/Name.sarc	0	1	0	1100	archive Dir/Name.sarc 2216
+Dir/Name.sarc	0	1	0	1101	archive Dir/Name.sarc 2216
+Dir/Name.sarc	0	1	0	1110	archive Dir/Name.sarc 2216
+Dir/Name.sarc	0	1	0	1111	archive Dir/Name.sarc 2216
+Dir/Name.sarc	0	1	17185	0000	-
+Dir/Name.sarc	0	1	17185	0001	-
+Dir/Name.sarc	0	1	17185	0010	-
+Dir/Name.sarc	0	1	17185	0011	-
+Dir/Name.sarc	0	1	17185	0100	archive Dir/Name.sarc 17225
+Dir/Name.sarc	0	1	17185	0101	archive Dir/Name.sarc 17225
+Dir/Name.sarc	0	1	17185	0110	archive Dir/Name.sarc 17225
+Dir/Name.sarc	0	1	17185	0111	archive Dir/Name.sarc 17225
+Dir/Name.sarc	0	1	17185	1000	archive Dir/Name.sarc.zs 17225
+Dir/Name.sarc	0	1	17185	1001	archive Dir/Name.sarc.zs 17225
+Dir/Name.sarc	0	1	17185	1010	archive Dir/Name.sarc.zs 17225
+Dir/Name.sarc	0	1	17185	1011	archive Dir/Name.sarc.zs 17225
+Dir/Name.sarc	0	1	17185	1100	archive Dir/Name.sarc 17225
+Dir/Name.sarc	0	1	17185	1101	archive Dir/Name.sarc 17225
+Dir/Name.sarc	0	1	17185	1110	archive Dir/Name.sarc 17225
+Dir/Name.sarc	0	1	17185	1111	archive Dir/Name.sarc 17225
+Dir/Name.sarc	0	0	0	0000	-
+Dir/Name.sarc	0	0	0	0001	romfs Dir/Name.sarc 2216
+Dir/Name.sarc	0	0	0	0010	-
+Dir/Name.sarc	0	0	0	0011	romfs Dir/Name.sarc 2216
+Dir/Name.sarc	0	0	17185	0000	-
+Dir/Name.sarc	0	0	17185	0001	romfs Dir/Name.sarc 17225
+Dir/Name.sarc	0	0	17185	0010	-
+Dir/Name.sarc	0	0	17185	0011	romfs Dir/Name.sarc 17225
+Dir/Name.bfres	1	1	0	0000	-
+Dir/Name.bfres	1	1	0	0001	romfs Dir/Name.bfres 2216
+Dir/Name.bfres	1	1	0	0010	romfs Dir/Name.bfres.mc 3016
+Dir/Name.bfres	1	1	0	0011	romfs Dir/Name.bfres.mc 3016
+Dir/Name.bfres	1	1	0	0100	archive Dir/Name.bfres 2216
+Dir/Name.bfres	1	1	0	0101	archive Dir/Name.bfres 2216
+Dir/Name.bfres	1	1	0	0110	archive Dir/Name.bfres 2216
+Dir/Name.bfres	1	1	0	0111	archive Dir/Name.bfres 2216
+Dir/Name.bfres	1	1	0	1000	archive Dir/Name.bfres.mc 3016
+Dir/Name.bfres	1	1	0	1001	archive Dir/Name.bfres.mc 3016
+Dir/Name.bfres	1	1	0	1010	archive Dir/Name.bfres.mc 3016
+Dir/Name.bfres	1	1	0	1011	archive Dir/Name.bfres.mc 3016
+Dir/Name.bfres	1	1	0	1100	archive Dir/Name.bfres.mc 3016
+Dir/Name.bfres	1	1	0	1101	archive Dir/Name.bfres.mc 3016
+Dir/Name.bfres	1	1	0	1110	archive Dir/Name.bfres.mc 3016
+Dir/Name.bfres	1	1	0	1111	archive Dir/Name.bfres.mc 3016
+Dir/Name.bfres	1	1	17185	0000	-
+Dir/Name.bfres	1	1	17185	0001	-
+Dir/Name.bfres	1	1	17185	0010	romfs Dir/Name.bfres.mc 17225
+Dir/Name.bfres	1	1	17185	0011	romfs Dir/Name.bfres.mc 17225
+Dir/Name.bfres	1	1	17185	0100	archive Dir/Name.bfres 17225
+Dir/Name.bfres	1	1	17185	0101	archive Dir/Name.bfres 17225
+Dir/Name.bfres	1	1	17185	0110	archive Dir/Name.bfres 17225
+Dir/Name.bfres	1	1	17185	0111	archive Dir/Name.bfres 17225
+Dir/Name.bfres	1	1	17185	1000	archive Dir/Name.bfres.mc 17225
+Dir/Name.bfres	1	1	17185	1001	archive Dir/Name.bfres.mc 17225
+Dir/Name.bfres	1	1	17185	1010	archive Dir/Name.bfres.mc 17225
+Dir/Name.bfres	1	1	17185	1011	archive Dir/Name.bfres.mc 17225
+Dir/Name.bfres	1	1	17185	1100	archive Dir/Name.bfres.mc 17225
+Dir/Name.bfres	1	1	17185	1101	archive Dir/Name.bfres.mc 17225
+Dir/Name.bfres	1	1	17185	1110	archive Dir/Name.bfres.mc 17225
+Dir/Name.bfres	1	1	17185	1111	archive Dir/Name.bfres.mc 17225
+Dir/Name.bfres	1	0	0	0000	-
+Dir/Name.bfres	1	0	0	0001	romfs Dir/Name.bfres 2216
+Dir/Name.bfres	1	0	0	0010	romfs Dir/Name.bfres.mc 3016
+Dir/Name.bfres	1	0	0	0011	romfs Dir/Name.bfres.mc 3016
+Dir/Name.bfres	1	0	17185	0000	-
+Dir/Name.bfres	1	0	17185	0001	-
+Dir/Name.bfres	1	0	17185	0010	romfs Dir/Name.bfres.mc 17225
+Dir/Name.bfres	1	0	17185	0011	romfs Dir/Name.bfres.mc 17225
+Dir/Name.bfres	0	1	0	0000	-
+Dir/Name.bfres	0	1	0	0001	romfs Dir/Name.bfres 2216
+Dir/Name.bfres	0	1	0	0010	romfs Dir/Name.bfres.mc 3016
+Dir/Name.bfres	0	1	0	0011	romfs Dir/Name.bfres.mc 3016
+Dir/Name.bfres	0	1	0	0100	archive Dir/Name.bfres 2216
+Dir/Name.bfres	0	1	0	0101	archive Dir/Name.bfres 2216
+Dir/Name.bfres	0	1	0	0110	archive Dir/Name.bfres 2216
+Dir/Name.bfres	0	1	0	0111	archive Dir/Name.bfres 2216
+Dir/Name.bfres	0	1	0	1000	archive Dir/Name.bfres.mc 3016
+Dir/Name.bfres	0	1	0	1001	archive Dir/Name.bfres.mc 3016
+Dir/Name.bfres	0	1	0	1010	archive Dir/Name.bfres.mc 3016
+Dir/Name.bfres	0	1	0	1011	archive Dir/Name.bfres.mc 3016
+Dir/Name.bfres	0	1	0	1100	archive Dir/Name.bfres 2216
+Dir/Name.bfres	0	1	0	1101	archive Dir/Name.bfres 2216
+Dir/Name.bfres	0	1	0	1110	archive Dir/Name.bfres 2216
+Dir/Name.bfres	0	1	0	1111	archive Dir/Name.bfres 2216
+Dir/Name.bfres	0	1	17185	0000	-
+Dir/Name.bfres	0	1	17185	0001	-
+Dir/Name.bfres	0	1	17185	0010	romfs Dir/Name.bfres.mc 17225
+Dir/Name.bfres	0	1	17185	0011	romfs Dir/Name.bfres.mc 17225
+Dir/Name.bfres	0	1	17185	0100	archive Dir/Name.bfres 17225
+Dir/Name.bfres	0	1	17185	0101	archive Dir/Name.bfres 17225
+Dir/Name.bfres	0	1	17185	0110	archive Dir/Name.bfres 17225
+Dir/Name.bfres	0	1	17185	0111	archive Dir/Name.bfres 17225
+Dir/Name.bfres	0	1	17185	1000	-
+Dir/Name.bfres	0	1	17185	1001	-
+Dir/Name.bfres	0	1	17185	1010	romfs Dir/Name.bfres.mc 17225
+Dir/Name.bfres	0	1	17185	1011	romfs Dir/Name.bfres.mc 17225
+Dir/Name.bfres	0	1	17185	1100	archive Dir/Name.bfres 17225
+Dir/Name.bfres	0	1	17185	1101	archive Dir/Name.bfres 17225
+Dir/Name.bfres	0	1	17185	1110	archive Dir/Name.bfres 17225
+Dir/Name.bfres	0	1	17185	1111	archive Dir/Name.bfres 17225
+Dir/Name.bfres	0	0	0	0000	-
+Dir/Name.bfres	0	0	0	0001	romfs Dir/Name.bfres 2216
+Dir/Name.bfres	0	0	0	0010	-
+Dir/Name.bfres	0	0	0	0011	romfs Dir/Name.bfres 2216
+Dir/Name.bfres	0	0	17185	0000	-
+Dir/Name.bfres	0	0	17185	0001	romfs Dir/Name.bfres 17225
+Dir/Name.bfres	0	0	17185	0010	-
+Dir/Name.bfres	0	0	17185	0011	romfs Dir/Name.bfres 17225
+Dir/Name.bgyml	1	1	0	0000	-
+Dir/Name.bgyml	1	1	0	0001	romfs Dir/Name.bgyml 2216
+Dir/Name.bgyml	1	1	0	0100	archive Dir/Name.bgyml 2216
+Dir/Name.bgyml	1	1	0	0101	archive Dir/Name.bgyml 2216
+Dir/Name.bgyml	1	1	17185	0000	-
+Dir/Name.bgyml	1	1	17185	0001	romfs Dir/Name.bgyml 17225
+Dir/Name.bgyml	1	1	17185	0100	archive Dir/Name.bgyml 17225
+Dir/Name.bgyml	1	1	17185	0101	archive Dir/Name.bgyml 17225
+Dir/Name.bgyml	1	0	0	0000	-
+Dir/Name.bgyml	1	0	0	0001	romfs Dir/Name.bgyml 2216
+Dir/Name.bgyml	1	0	17185	0000	-
+Dir/Name.bgyml	1	0	17185	0001	romfs Dir/Name.bgyml 17225
+Dir/Name.bgyml	0	1	0	0000	-
+Dir/Name.bgyml	0	1	0	0001	romfs Dir/Name.bgyml 2216
+Dir/Name.bgyml	0	1	0	0100	archive Dir/Name.bgyml 2216
+Dir/Name.bgyml	0	1	0	0101	archive Dir/Name.bgyml 2216
+Dir/Name.bgyml	0	1	17185	0000	-
+Dir/Name.bgyml	0	1	17185	0001	romfs Dir/Name.bgyml 17225
+Dir/Name.bgyml	0	1	17185	0100	archive Dir/Name.bgyml 17225
+Dir/Name.bgyml	0	1	17185	0101	archive Dir/Name.bgyml 17225
+Dir/Name.bgyml	0	0	0	0000	-
+Dir/Name.bgyml	0	0	0	0001	romfs Dir/Name.bgyml 2216
+Dir/Name.bgyml	0	0	17185	0000	-
+Dir/Name.bgyml	0	0	17185	0001	romfs Dir/Name.bgyml 17225
+Dir/Name.xyz	1	1	0	0000	-
+Dir/Name.xyz	1	1	0	0001	romfs Dir/Name.xyz 2216
+Dir/Name.xyz	1	1	0	0100	archive Dir/Name.xyz 2216
+Dir/Name.xyz	1	1	0	0101	archive Dir/Name.xyz 2216
+Dir/Name.xyz	1	1	17185	0000	-
+Dir/Name.xyz	1	1	17185	0001	romfs Dir/Name.xyz 17225
+Dir/Name.xyz	1	1	17185	0100	archive Dir/Name.xyz 17225
+Dir/Name.xyz	1	1	17185	0101	archive Dir/Name.xyz 17225
+Dir/Name.xyz	1	0	0	0000	-
+Dir/Name.xyz	1	0	0	0001	romfs Dir/Name.xyz 2216
+Dir/Name.xyz	1	0	17185	0000	-
+Dir/Name.xyz	1	0	17185	0001	romfs Dir/Name.xyz 17225
+Dir/Name.xyz	0	1	0	0000	-
+Dir/Name.xyz	0	1	0	0001	romfs Dir/Name.xyz 2216
+Dir/Name.xyz	0	1	0	0100	archive Dir/Name.xyz 2216
+Dir/Name.xyz	0	1	0	0101	archive Dir/Name.xyz 2216
+Dir/Name.xyz	0	1	17185	0000	-
+Dir/Name.xyz	0	1	17185	0001	romfs Dir/Name.xyz 17225
+Dir/Name.xyz	0	1	17185	0100	archive Dir/Name.xyz 17225
+Dir/Name.xyz	0	1	17185	0101	archive Dir/Name.xyz 17225
+Dir/Name.xyz	0	0	0	0000	-
+Dir/Name.xyz	0	0	0	0001	romfs Dir/Name.xyz 2216
+Dir/Name.xyz	0	0	17185	0000	-
+Dir/Name.xyz	0	0	17185	0001	romfs Dir/Name.xyz 17225

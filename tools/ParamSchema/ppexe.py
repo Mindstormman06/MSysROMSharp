@@ -1,7 +1,7 @@
 # Runs the TotK 1.2.1 exe's typed-parameter code (pp::TypedParam and friends) under Unicorn. Shared by extract.py and
 # ppref.py. Nothing here knows a parameter type: the exe registers and creates them, and lists their members itself.
 # Needs: pip install unicorn
-import struct, json
+import struct, json, re
 from unicorn import *
 from unicorn.arm64_const import *
 
@@ -87,21 +87,24 @@ class Exe:
         elif n == '__cxa_guard_release': u.mem_write(x[0], b'\1'); return
         elif 'GetTlsValue' in n: r = s.tls
         elif 'VSNPrintf' in n: r = s._vsnprintf()
+        elif n == 'strlen': r = len(s.u_bytes(x[0]))
+        elif n == 'memcmp': k = u.reg_read(X[2]); p, q = (bytes(u.mem_read(v, k)) for v in x); r = (p > q) - (p < q) & 0xffffffffffffffff
         elif n == '__cxa_atexit' or 'Mutex' in n: pass
         else: s.unknown.add(n)
         u.reg_write(X[0], r)
     def _vsnprintf(s):
-        """nn::util::VSNPrintf(buffer, size, format, va_list), for the "%s" and "%d" the parameter code uses."""
+        """nn::util::VSNPrintf(buffer, size, format, va_list), for strings and whole numbers."""
         buf, size, fmt, va = [s.u.reg_read(X[i]) for i in range(4)]; f = s.u_bytes(fmt); out = b''; i = 0
         stack, gr_top, _, gr_offs, _ = struct.unpack('<3Q2i', s.u.mem_read(va, 32))
         while i < len(f):
             if f[i:i + 1] != b'%': out += f[i:i + 1]; i += 1; continue
             if gr_offs < 0: a = gr_top + gr_offs; gr_offs += 8
             else: a = stack; stack += 8
-            c = f[i + 1:i + 2]; i += 2
-            if c == b's': out += s.u_bytes(s.q(a))
-            elif c == b'd': out += b'%d' % s.i(a)
-            else: raise Exception('format %r' % f)
+            m = re.match(rb'%(0?\d*)(l*)([sdux])', f[i:])
+            if not m: raise Exception('format %r' % f)
+            i += m.end(); c = m[3]; v = s.u_bytes(s.q(a)) if c == b's' else s.q(a) if m[2] else s.i(a) & 0xffffffff
+            if c == b'd' and v >> (63 if m[2] else 31): v -= 1 << (64 if m[2] else 32)
+            out += (b'%' + m[1] + (b'd' if c == b'u' else c)) % v
         if size: s.u.mem_write(buf, out[:size - 1] + b'\0')
         return len(out)
     def w(s, a, *v): s.u.mem_write(a, struct.pack('<%dQ' % len(v), *v))
@@ -112,7 +115,7 @@ class Exe:
         o = b''
         while b'\0' not in o: o += bytes(s.u.mem_read(a + len(o), 32))
         return o[:o.index(b'\0')]
-    def cstr(s, a): return s.u_bytes(a).decode('utf8')
+    def cstr(s, a): return s.u_bytes(a).decode('utf8', 'replace')     # a cut can go through a character; the library reads that the same way
     def alloc(s, n): a = s.q(s.heap + 0x40); s.w(s.heap + 0x40, (a + n + 31) & ~15); return a
     def put(s, data): a = s.alloc(len(data)); s.u.mem_write(a, data); return a
     def call(s, f, *a):
