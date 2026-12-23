@@ -3,10 +3,12 @@ using System.Text.RegularExpressions;
 using MSysROMSharp.Actor;
 using MSysROMSharp.AI;
 using MSysROMSharp.Archive;
+using MSysROMSharp.Banc;
 using MSysROMSharp.Byml;
 using MSysROMSharp.Compression;
 using MSysROMSharp.IO;
 using MSysROMSharp.Models;
+using MSysROMSharp.Physics;
 using MSysROMSharp.Param;
 using MSysROMSharp.Resource;
 
@@ -422,6 +424,53 @@ public sealed class ResourceSystem
     private ByamlDocument?[]? _aiFileEntries;
 
     /// <summary>
+    /// Loads a map file by its path in the romfs, "Banc/….bcett.byml" (<see cref="BancPath.ToResource"/> makes it from the source path). See <see cref="BancFile"/>.
+    /// <paramref name="cache"/>: parameter documents that are loaded already.
+    /// </summary>
+    public BancFile LoadBanc(string path, Matrix34? transform = null, GeneralFormatCache? cache = null) => ReadBanc(LoadByml(path), transform, cache);
+
+    /// <summary>The same for a map that is not in the romfs.</summary>
+    public BancFile ReadBanc(ByamlDocument map, Matrix34? transform = null, GeneralFormatCache? cache = null)
+    {
+        cache ??= new GeneralFormatCache(ChallengeDocuments);
+        return new BancFile(map, ActorInfos, name => ActorInfoWithoutRow(name, cache), p => TryLoadDocument(p, null, cache), transform);
+    }
+
+    /// <summary>
+    /// Loads the GameBancParam of a scene, "Banc/GameBancParam/MainField.game__banc__GameBancParam.bgyml" (or its source path "Work/….gyml"), and what
+    /// it needs to say which map files the scene has. See <see cref="BancScene"/>.
+    /// </summary>
+    public BancScene LoadBancScene(string path, GeneralFormatCache? cache = null)
+    {
+        cache ??= new GeneralFormatCache(ChallengeDocuments); SarcArchive? lists = null;
+        // the lists are in a pack, which the game holds while it reads them
+        return new BancScene(LoadGeneralFormat(path, null, cache), p =>
+        {
+            if (p.Contains("OutputPlacemarkParamList") && lists == null && Exists("Pack/OutputPlacemarkParamList.pack")) lists = OpenArchive("Pack/OutputPlacemarkParamList.pack");
+            return TryLoadDocument(p, lists, cache);
+        });
+    }
+
+    /// <summary>ActorInfo::loadActorParam (0x7100abf20c): an actor that is not in the tables, by its pack. Null if it has none.</summary>
+    private ActorInfo? ActorInfoWithoutRow(string name, GeneralFormatCache cache)
+    {
+        string pack = $"Pack/Actor/{RuntimePath.Cut(name, 63)}.pack";
+        return Exists(pack) ? new ActorLoader(this, cache).Load(RuntimePath.Cut(name, 63)).Info : null;
+    }
+
+    private GeneralFormatDocument? TryLoadDocument(string path, SarcArchive? archive, GeneralFormatCache cache)
+    {
+        if (GeneralFormatPath.ToResourcePath(path) is not { } file || ParamSchema.Default.Find(GeneralFormatPath.GetTypeName(file)!) == null) return null;
+        try { return LoadGeneralFormatResource(file, archive, cache); }
+        catch (ResourceNotFoundException e) when (e.ResourcePath == file) { return null; }
+    }
+
+    /// <summary>The tables about actors (RSDB).</summary>
+    public ActorInfoTable ActorInfos => LazyInitializer.EnsureInitialized(ref _actorInfos, ref _actorInfosLock, () => new ActorInfoTable(this));
+    private ActorInfoTable? _actorInfos;
+    private object? _actorInfosLock;
+
+    /// <summary>
     /// The AI files that engine::ai::AIGlobalResource::initialize (0x710129b358) loads at boot, by path: every member of
     /// "Pack/AI.Global.Product.pack". They are used before any other file. With a path twice, the later one counts.
     /// </summary>
@@ -444,6 +493,17 @@ public sealed class ResourceSystem
         return new ModelFile(data, ModelFile.NeedsExternalStrings(data.Span) ? LazyInitializer.EnsureInitialized(ref _externalStrings, () => Load(ModelFile.ExternalStringPath)).Data : default);
     }
     private LoadedResource? _externalStrings;
+
+    /// <summary>A collision mesh (.bphsh).</summary>
+    public ShapeFile LoadShape(string path, LoadOptions? options = null) => new(Load(path, options).Data);
+    /// <summary>Where characters can walk (.bphnm).</summary>
+    public NavMeshFile LoadNavMesh(string path, LoadOptions? options = null) => new(Load(path, options).Data);
+    /// <summary>The baked ground of a part of a map (.bphsc).</summary>
+    public StaticCompoundFile LoadStaticCompound(string path, LoadOptions? options = null) => new(Load(path, options).Data);
+    /// <summary>Clothes, hair and the like (.bphcl).</summary>
+    public ClothFile LoadCloth(string path, LoadOptions? options = null) => new(Load(path, options).Data);
+    /// <summary>The bones of a model that follow others (.bphhb).</summary>
+    public HelperBoneFile LoadHelperBones(string path, LoadOptions? options = null) => new(Load(path, options).Data);
 
     /// <summary>
     /// The documents that game::challenge::ChallengeModule::loadChallenges (0x71007d6b74) loads at boot and holds: the schedule of

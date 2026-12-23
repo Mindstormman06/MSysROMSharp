@@ -1,8 +1,13 @@
 # Model files made up by chance, for what the game's own files do not have: every kind of animation curve with every way to go on before its start and
-# after its end, the second kind of camera track, buffers without the mesh codec, user data of all types. Part of modelexe.py, see there.
+# after its end, the second kind of camera track, buffers without the mesh codec, user data of all types,
+# and numbers so small that the game takes them as 0. Part of modelexe.py, see there.
 import struct, random, gzip, hashlib, multiprocessing, time, sys
-COUNT = 360
+PLAIN, COUNT = 360, 600
 FORMATS = [s << 8 | k for s, kinds in ((2, '123489'), (9, '123489'), (10, '1234589'), (11, '123489'), (14, '1234'), (18, '1234589'), (20, '345'), (21, '1234589'), (23, '345'), (24, '345'), (25, '345')) for k in map(int, kinds)]
+
+class Tiny(random.Random):
+    """Numbers of all sizes, down to those that the game takes as 0."""
+    def uniform(s, a, b): return super().uniform(a, b) * 10 ** s.choice([0, 0, -19, -22, -37, -38, -40, -43])
 
 class File:
     """A .bfres with its relocation table."""
@@ -62,7 +67,7 @@ def user(f, r, at, count_at):
         else: f.ptr(b + 8, f.data([struct.pack('<%di' % k, *[r.randint(-999, 999) for _ in range(k)]), struct.pack('<%df' % k, *[r.uniform(-9, 9) for _ in range(k)]), 0, bytes(r.randrange(256) for _ in range(k))][t]))
 
 def make(seed):
-    r = random.Random(seed); f = File(); name = r.choice(['Made.Up.%d', 'MadeUp%d', 'Made.%d.x']) % seed; f.text(0x20, name); some = lambda w, n: [w + str(x) for x in r.sample(range(1000), n)]; F = lambda n, a=9: [r.uniform(-a, a) for _ in range(n)]
+    r = (random.Random if seed < PLAIN else Tiny)(seed); f = File(); name = r.choice(['Made.Up.%d', 'MadeUp%d', 'Made.%d.x']) % seed; f.text(0x20, name); some = lambda w, n: [w + str(x) for x in r.sample(range(1000), n)]; F = lambda n, a=9: [r.uniform(-a, a) for _ in range(n)]
     # a model with a bone, or not
     if r.random() < .8:
         m = f.new(0x78); f.ptr(0x28, m); f.names(0x30, [name]); f.put('H', 0xdc, 1); f.text(m + 8, name); f.text(m + 0x10, ''); user(f, r, m + 0x50, m + 0x70)

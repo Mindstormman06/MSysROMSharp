@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 using MSysROMSharp.AI;
 using MSysROMSharp.Animation;
 using MSysROMSharp.Models;
+using MSysROMSharp.Physics;
 using MSysROMSharp.Param;
 
 namespace MSysROMSharp.Actor;
@@ -46,6 +47,18 @@ public sealed class ActorFile
     /// <exception cref="ResourceLoadException">The file is broken.</exception>
     public ModelFile? Model => _model?.Value;
     internal Lazy<ModelFile>? _model;
+    /// <summary>What is in a .bphsh: a collision mesh. Read when it is first asked for. Null for other files, and if it is missing.</summary>
+    public ShapeFile? Shape => _shape?.Value;
+    internal Lazy<ShapeFile>? _shape;
+    /// <summary>What is in a .bphcl: clothes, hair and the like. Read when it is first asked for. Null for other files, and if it is missing.</summary>
+    public ClothFile? Cloth => _cloth?.Value;
+    internal Lazy<ClothFile>? _cloth;
+    /// <summary>What is in a .bphhb: bones that follow others. Read when it is first asked for. Null for other files, and if it is missing.</summary>
+    public HelperBoneFile? HelperBones => _helperBones?.Value;
+    internal Lazy<HelperBoneFile>? _helperBones;
+    /// <summary>What is in a .bphnm: where characters can walk. Read when it is first asked for. Null for other files, and if it is missing.</summary>
+    public NavMeshFile? NavMesh => _navMesh?.Value;
+    internal Lazy<NavMeshFile>? _navMesh;
     /// <summary>The initialization step that asks for the file. Null: postInitialize.</summary>
     public required int? Step { get; init; }
     /// <summary>The file whose parameters name this one. Null: the component's own document.</summary>

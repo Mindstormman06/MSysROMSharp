@@ -20,8 +20,7 @@ All 1,035 `.asb` files, 3,000 small ones with a few words changed, and all 896 `
 
 Limits:
 - Nothing is played: the animations themselves are in the model files (`.bfres`), see `tools/ModelFiles`.
-- A few parameters of the sequences are called Unknown: the exe reads them, but what for was not found out. No reader was found for the
-  number at +8 of a command.
+- What is called `Unread` is in the files, but the exe has no code that reads it.
 - Event parameters of the types 2 and 4 are refused. No file has one.
 - The `.baev` files were only checked as they are, apart from the version and the name in the header. No altered ones were made. The name in the
   header is empty in all of them, so that it goes in front of what is searched for is only read from the code.

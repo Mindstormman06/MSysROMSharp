@@ -33,20 +33,20 @@ public sealed class AnimationCurve
 
     /// <summary>nn::g3d2::ResAnimCurve::EvaluateFloat (0x7100073d90)</summary>
     /// <exception cref="ResourceLoadException">The curve has whole numbers, is of a type the exe does not have, or is broken.</exception>
-    public float Evaluate(float frame) => Read(() =>
+    public float Evaluate(float frame) => Read<float>(() =>
     {
         if (Type > CurveType.BakedFloat) throw new ResourceLoadException("Not a curve of floats");
-        frame = Wrap(frame, out int times);
-        float offset = _f.F(_o + 0x24), v;
-        if (times != 0) offset += _f.F(_o + 0x28) * times;
+        var at = Wrap(frame, out int times);
+        GameFloat offset = _f.F(_o + 0x24), v;
+        if (times != 0) offset += (GameFloat)_f.F(_o + 0x28) * times;
         if (Type == CurveType.BakedFloat)
         {
-            int at = (int)frame - (int)StartFrame; float part = frame - (int)frame;
-            v = part * Key(at + 1) + (1 - part) * Key(at);
+            int key = (int)at - (int)StartFrame; var part = at - (int)at;
+            v = part * Key(key + 1) + (1 - part) * Key(key);
         }
         else
         {
-            int k = Find(frame, out float from, out float to); float t = (frame - from) * (1 / (to - from));
+            int k = Find(at, out var from, out var to); var t = (at - from) * (1 / (to - from));
             v = Type == CurveType.Linear ? Key(2 * k) + t * Key(2 * k + 1) : Key(4 * k) + t * Key(4 * k + 1) + t * (t * (Key(4 * k + 2) + t * Key(4 * k + 3)));
         }
         return offset + v * _f.F(_o + 0x20);
@@ -71,25 +71,25 @@ public sealed class AnimationCurve
     }
 
     /// <summary>Puts a frame between the first and the last one. times: with <see cref="CurveWrap.RelativeRepeat"/> how often the curve was over, below 0 before it.</summary>
-    private float Wrap(float frame, out int times)
+    private GameFloat Wrap(GameFloat frame, out int times)
     {
         times = 0; if (StartFrame <= frame && EndFrame >= frame) return frame;
-        float before = StartFrame - frame; bool after = before <= 0;
+        var before = StartFrame - frame; bool after = before <= 0;
         var wrap = after ? After : Before; if (wrap == CurveWrap.Clamp) return after ? EndFrame : StartFrame;
-        float over = after ? frame - EndFrame : before, length = EndFrame - StartFrame; int n = (int)(over / length);
+        GameFloat over = after ? frame - EndFrame : before, length = (GameFloat)EndFrame - StartFrame; int n = (int)(over / length);
         over -= length * n;
         if (wrap == CurveWrap.RelativeRepeat) times = after ? unchecked(n + 1) : unchecked(-(n + 1));
         return (wrap != CurveWrap.Mirror || (n & 1) != 0) == after ? StartFrame + over : EndFrame - over;
     }
 
-    private float Key(int i) => _keyType switch { 0 => _f.F(_keys + 4 * i), 1 => _f.S16(_keys + 2 * i), _ => (sbyte)_f.B(_keys + i) };
-    private float Frame(int i) => _frameType switch { 0 => _f.F(_frames + 4 * i), 1 => _f.S16(_frames + 2 * i) * 0.03125f, _ => _f.B(_frames + i) };
+    private GameFloat Key(int i) => _keyType switch { 0 => _f.F(_keys + 4 * i), 1 => _f.S16(_keys + 2 * i), _ => (sbyte)_f.B(_keys + i) };
+    private GameFloat Frame(int i) => _frameType switch { 0 => _f.F(_frames + 4 * i), 1 => _f.S16(_frames + 2 * i) * 0.03125f, _ => _f.B(_frames + i) };
 
     /// <summary>The key a frame comes after (0x710007316c, 0x7100073218, 0x7100073308).</summary>
-    private int Find(float frame, out float from, out float to)
+    private int Find(GameFloat frame, out GameFloat from, out GameFloat to)
     {
         int last = KeyCount - 1;
-        int k = (int)((frame - StartFrame) * (1 / (EndFrame - StartFrame)) * KeyCount); if ((uint)k >= (uint)KeyCount) k = last;
+        int k = (int)((frame - StartFrame) * (1 / ((GameFloat)EndFrame - StartFrame)) * KeyCount); if ((uint)k >= (uint)KeyCount) k = last;
         if (!Later(last)) { from = Frame(last); to = from + 1; return last; }
         if (Later(k)) do k--; while (Later(k)); else while (!Later(k + 1)) k++;
         from = Frame(k); to = Frame(k + 1); return k;

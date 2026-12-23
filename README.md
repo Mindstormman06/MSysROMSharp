@@ -10,14 +10,16 @@ A C# (.NET 10) library that reads Module System romfs files accurately to the ac
 | `Compression/` | `ZstdResource` + `ZstdDictionaryTable` (`.zs` files and their dictionaries, chosen by frame dictId, decoded with the exe's own code), `Yaz0` (`.szs`, likewise), `MeshCodecPackage` (MCPK), `MeshCodec/` (the exe's `.mc`, `.zs` and `.szs` decoders, translated instruction by instruction; see `tools/McLift`) |
 | `Archive/` | `SarcArchive` (sead::SharcArchiveRes, with the engine's own lookup) |
 | `Byml/` | `ByamlDocument`, `ByamlIter` (port of byaml::ByamlIter), `ByamlNode` tree |
-| `Param/` | `GeneralFormatPath` (Work/ → .bgyml, `$parent` resolution), `GeneralFormatDocument` (`Merged`: the parent chain; `MergedWithDefaults`: also the game's built-in default for every member no file sets), `ParamSchema` (the 1,751 parameter classes of 1.2.1, read out of the exe by `tools/ParamSchema`: members, value types, defaults, and how each list and map inherits) |
+| `Param/` | `AglParameterArchive` (AAMP, the small parameter archives in physics files), `GeneralFormatPath` (Work/ → .bgyml, `$parent` resolution), `GeneralFormatDocument` (`Merged`: the parent chain; `MergedWithDefaults`: also the game's built-in default for every member no file sets), `ParamSchema` (the 1,751 parameter classes of 1.2.1, read out of the exe by `tools/ParamSchema`: members, value types, defaults, and how each list and map inherits) |
 | `Actor/` | `ActorLoader` (puts an actor together from its pack: components in their slots, their documents, blackboard tables, game parameters, initialization order, and every further file that their parameters name), `ActorComponentTable` and `ActorFileTable` (the 167 component slots of 1.2.1 and the members that name files, read out of the exe by `tools/ActorSchema`), `RuntimePath` (engine::util::FormatRuntimePath) |
 | `AI/` | `AIFile` (`.ainb`: nodes, values, connections, transitions, blackboard, modules), `AIExpressions` (the expressions in them); see `tools/AIFiles` |
 | `Animation/` | `ASFile` (`.asb`, animation sequences: commands, nodes, states, transitions, bone groups), `AnimationEventFile` (`.baev`, the events of animations and of sequence nodes); see `tools/AnimationFiles` |
 | `Audio/` | `AudioArchive` (`.bars`), its metadata and the sound files in it, without decoding the samples; see `tools/AudioFiles` |
 | `Models/` | `ModelFile` (`.bfres`): models (bones, shapes, vertices, materials), their animations with the values at any frame, and cameras; see `tools/ModelFiles` |
+| `Banc/` | `BancFile` (`.bcett.byml`, a map: its actors with their places, links, rails, AI groups and what they stand on, as the game has them after loading), `BancScene` (which map files a scene loads, at the start and around a position), `BancPath`; see `tools/BancFiles` |
+| `Physics/` | `ShapeFile` (`.bphsh`, collision meshes with their triangles), `StaticCompoundFile` (`.bphsc`, the baked ground of a map, with the shapes and the bodies that the game makes of it and its water), `NavMeshFile` (`.bphnm`), `ClothFile` (`.bphcl`), `HelperBoneFile` (`.bphhb`), and `HavokFile` (the Havok data in them: every object and member, by the types that the exe has); see `tools/PhysicsFiles` |
 | `FileSystem/` | `ResourceSystem` (the load pipeline, checked against the exe by `tools/LoadCases`; also the address tables and the pack of global AI files), `RomfsDevice` (layered romfs), `ArchiveDevice`, `LoadedResource` |
-| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump` modes too) |
+| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump`, `--actor-info`, `--banc`, `--banc-cases`, `--banc-scenes`, `--banc-functions`, `--banc-text`, `--physics`, `--physics-cases`, `--physics-text`, `--physics-dump` modes too) |
 
 The library has no package dependencies.
 
@@ -49,6 +51,20 @@ var vertices = file.Models[0].Vertices[shape.VertexIndex];
 var p        = vertices.Find("_p0")!;                                 // the positions
 float[] positions = vertices.Read(p);                                // p.Components numbers for each vertex; shape.Meshes[0].ReadIndices() has the triangles
 // actor.Slots, .InitializeSteps, .BlackboardTables; actor.Refusals says why the game would not make it, if its files show that
+
+var scene = sys.LoadBancScene("Banc/GameBancParam/MainField.game__banc__GameBancParam.bgyml");
+foreach (var f in scene.StartFiles())                                // what the game loads first; .StaticFile(x, z), .DynamicFile(x, z) and .Around(position) for the rest
+{
+    var map = sys.LoadBanc(f.ResourcePath);
+    foreach (var a in map.Actors) Console.WriteLine($"{a.Info.Name} {a.Translate}");   // also .Links, .Rails, .AIGroup, .Presence (the save flag it depends on), .Dynamic
+}
+
+var ground = sys.LoadStaticCompound("Phive/StaticCompoundBody/MainField/MainField_A-1_X0_Z1.Nin_NX_NVN.bphsc");   // also .LoadShape, .LoadNavMesh, .LoadCloth, .LoadHelperBones
+foreach (var m in ground.ExternalMeshes)
+    if (m.Shape != null) foreach (var t in m.Shape.Triangles()) Console.WriteLine($"{t.A} {t.B} {t.C} {m.Shape.Materials[t.Tag].Material}");
+foreach (var b in ground.RigidBodies) Console.WriteLine($"{b.Name} {b.Kind} {b.Index} {b.Transform.Translation}");   // the bodies the game makes: b.Index counts in ground.Bodies, .WaterBoxShapes, …
+var nav   = sys.LoadNavMesh("Phive/NavMesh/Dungeon121.Nin_NX_NVN.bphnm");
+var faces = nav.NavMesh!.Value["faces"];                              // Havok objects by member name: .Count, [i], .Elements, .Target for a pointer, .Span<T>() for plain data
 ```
 
 ## Where a file is looked up
@@ -61,5 +77,4 @@ AI files come from the pack of global AI files first (`ResourceSystem.GlobalAI`)
 
 ## What it does not read
 
-Textures (`.txtg`), shaders (`.bfsha`), physics files (`.bphsh`, `.bphcl`, …) and effect and sound links (`.belnk`) are found and loaded, with the size the
-game reserves for them, but what is in them is not read. The limits of each part are in the README of its folder in `tools/`.
+Textures (`.txtg`), shaders (`.bfsha`) and effect and sound links (`.belnk`) are found and loaded, with the size the game reserves for them, but what is in them is not read. The limits of each part are in the README of its folder in `tools/`.

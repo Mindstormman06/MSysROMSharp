@@ -27,7 +27,6 @@ public sealed class ActorLoader
 
     private readonly ResourceSystem _sys;
     private readonly GeneralFormatCache? _cache;
-    private readonly Lazy<Dictionary<string, ByamlIter>> _rows;
 
     /// <param name="sys">The romfs.</param>
     /// <param name="cache">
@@ -38,19 +37,10 @@ public sealed class ActorLoader
     public ActorLoader(ResourceSystem sys, GeneralFormatCache? cache = null)
     {
         _sys = sys; _cache = cache;
-        _rows = new(() =>
-        {
-            var rows = new Dictionary<string, ByamlIter>(StringComparer.Ordinal);
-            string path = sys.LookupAddress("RSDB/ActorInfo.Product.rstbl.byml");
-            if (sys.IsResident(path) || sys.Exists(path))
-                foreach (var row in sys.LoadByml(path).Root.Elements())
-                    if (row.TryGetStringByKey("__RowId", out var id)) rows.TryAdd(id, row);
-            return rows;
-        });
     }
 
     /// <summary>The names in the ActorInfo table. Not all of them have a pack, and some packs are not in the table.</summary>
-    public IReadOnlyCollection<string> TableNames => _rows.Value.Keys;
+    public IReadOnlyCollection<string> TableNames => _sys.ActorInfos.Names;
 
     /// <summary>
     /// Makes the actor <paramref name="name"/>. Throws <see cref="ResourceNotFoundException"/> if it has no pack or its pack no
@@ -59,28 +49,28 @@ public sealed class ActorLoader
     public Actor Load(string name)
     {
         var pack = new SarcArchive(_sys.Load($"Pack/Actor/{name}.pack", new LoadOptions { IgnoreResidentCache = true }).Data);
-        return new Assembly(_sys, pack, Documents()).Run(name, _rows.Value.TryGetValue(name, out var row) ? row : null);
+        return new Assembly(_sys, pack, Documents()).Run(name, _sys.ActorInfos.Find(name));
     }
 
     private GeneralFormatCache Documents() => _cache ?? new GeneralFormatCache(_sys.ChallengeDocuments);
 
     /// <summary>Makes an actor from a pack that is not in the romfs.</summary>
     public Actor Load(string name, SarcArchive pack) =>
-        new Assembly(_sys, pack, Documents()).Run(name, _rows.Value.TryGetValue(name, out var row) ? row : null);
+        new Assembly(_sys, pack, Documents()).Run(name, _sys.ActorInfos.Find(name));
 
     private sealed class Assembly(ResourceSystem sys, SarcArchive pack, GeneralFormatCache cache)
     {
         private Actor _a = null!;
         private ActorComponent?[] _slots = null!;
 
-        public Actor Run(string name, ByamlIter? row)
+        public Actor Run(string name, ActorInfo? info)
         {
             var param = sys.LoadGeneralFormat($"Actor/{RuntimePath.Cut(name, 63)}.engine__actor__ActorParam.bgyml", pack, cache);
             var references = new Dictionary<string, string>(StringComparer.Ordinal);
             foreach (var (key, value) in Entries(param)) references[key] = value;
             string Reference(string key) => references.GetValueOrDefault(key, "");
 
-            var info = row is { } r ? new ActorInfo(name, ByamlNode.FromIter(r)) : new ActorInfo(name, Reference, p => Document(RuntimePath.Format(p)));
+            info ??= new ActorInfo(name, Reference, p => Document(RuntimePath.Format(p)), sys.ActorInfos);
             _a = new Actor { Info = info, Pack = pack, Param = param, References = references };
             _slots = _a._slots;
             if (info.ClassName != "GameActor") _a._refusals.Add($"the game has no actor class '{info.ClassName}'");
@@ -187,6 +177,10 @@ public sealed class ActorLoader
                         };
                         if (f.FileExists && file.EndsWith(".baev", StringComparison.Ordinal)) f._events = Events(file);
                         if (f.FileExists && file.EndsWith(".bfres", StringComparison.Ordinal)) f._model = new(() => sys.LoadModel(file, new LoadOptions { Archive = pack }));
+                        if (f.FileExists && file.EndsWith(".bphsh", StringComparison.Ordinal)) f._shape = new(() => sys.LoadShape(file, new LoadOptions { Archive = pack }));
+                        if (f.FileExists && file.EndsWith(".bphcl", StringComparison.Ordinal)) f._cloth = new(() => sys.LoadCloth(file, new LoadOptions { Archive = pack }));
+                        if (f.FileExists && file.EndsWith(".bphhb", StringComparison.Ordinal)) f._helperBones = new(() => sys.LoadHelperBones(file, new LoadOptions { Archive = pack }));
+                        if (f.FileExists && file.EndsWith(".bphnm", StringComparison.Ordinal)) f._navMesh = new(() => sys.LoadNavMesh(file, new LoadOptions { Archive = pack }));
                         c._files.Add(f);
                         if (e.Kind != ActorFileKind.Document)
                         {

@@ -1,7 +1,7 @@
 # Runs the TotK 1.2.1 exe's typed-parameter code (pp::TypedParam and friends) under Unicorn. Shared by extract.py and
 # ppref.py. Nothing here knows a parameter type: the exe registers and creates them, and lists their members itself.
 # Needs: pip install unicorn
-import struct, json, re
+import math, struct, json, re
 from unicorn import *
 from unicorn.arm64_const import *
 
@@ -56,7 +56,7 @@ class Exe:
         u.mem_map(BASE, (len(img) + 0xfff) & ~0xfff); u.mem_write(BASE, img)
         u.mem_map(STUB, 0x20000); u.mem_map(STACK, 0x200000); u.mem_map(HEAP, HEAP_SIZE); u.mem_map(RET, 0x1000)
         u.mem_write(STUB, b'\xc0\x03\x5f\xd6' * 0x8000)
-        u.reg_write(UC_ARM64_REG_CPACR_EL1, 0x300000)
+        u.reg_write(UC_ARM64_REG_CPACR_EL1, 0x300000); u.reg_write(UC_ARM64_REG_FPCR, 1 << 24)      # AppMain (0x7100e7ac68) has numbers under 2^-126 taken as 0
         native = {}; a = STUB + 0x10000
         for n, c in NATIVE.items(): u.mem_write(a, c); native[n] = a; a += 0x40
         s.halloc, s.callback = STUB + 0x11000, STUB + 0xff00; u.mem_write(s.halloc, HEAP_ALLOC)
@@ -89,18 +89,20 @@ class Exe:
         elif 'VSNPrintf' in n: r = s._vsnprintf()
         elif n == 'strlen': r = len(s.u_bytes(x[0]))
         elif n == 'memcmp': k = u.reg_read(X[2]); p, q = (bytes(u.mem_read(v, k)) for v in x); r = (p > q) - (p < q) & 0xffffffffffffffff
+        elif n == 'sqrtf': v = struct.unpack('<f', struct.pack('<I', u.reg_read(UC_ARM64_REG_S0)))[0]; u.reg_write(UC_ARM64_REG_S0, struct.unpack('<I', struct.pack('<f', math.sqrt(v)))[0] if v >= 0 else 0x7fc00000); return
+        elif n == 'memmove': k = u.reg_read(X[2]); u.mem_write(x[0], bytes(u.mem_read(x[1], k))); r = x[0]
         elif n == '__cxa_atexit' or 'Mutex' in n: pass
         else: s.unknown.add(n)
         u.reg_write(X[0], r)
     def _vsnprintf(s):
-        """nn::util::VSNPrintf(buffer, size, format, va_list), for strings and whole numbers."""
+        """nn::util::VSNPrintf(buffer, size, format, va_list), for strings, characters and whole numbers."""
         buf, size, fmt, va = [s.u.reg_read(X[i]) for i in range(4)]; f = s.u_bytes(fmt); out = b''; i = 0
         stack, gr_top, _, gr_offs, _ = struct.unpack('<3Q2i', s.u.mem_read(va, 32))
         while i < len(f):
             if f[i:i + 1] != b'%': out += f[i:i + 1]; i += 1; continue
             if gr_offs < 0: a = gr_top + gr_offs; gr_offs += 8
             else: a = stack; stack += 8
-            m = re.match(rb'%(0?\d*)(l*)([sdux])', f[i:])
+            m = re.match(rb'%(0?\d*)(l*)([sduxc])', f[i:])
             if not m: raise Exception('format %r' % f)
             i += m.end(); c = m[3]; v = s.u_bytes(s.q(a)) if c == b's' else s.q(a) if m[2] else s.i(a) & 0xffffffff
             if c == b'd' and v >> (63 if m[2] else 31): v -= 1 << (64 if m[2] else 32)

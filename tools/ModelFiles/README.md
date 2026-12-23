@@ -19,7 +19,7 @@ dotnet run --project ../MSysROMSharp.Verify -c Release -- --model-cases
 Needs `pip install unicorn numpy`. `models.dat` takes 850 MB. The run over all files takes about a minute with 12 processes. To look at one file:
 `modelexe.py main121 models.dat --text <part of the path>`, and `--model-text "<dump>/romfs" <part of the path>` for what the library reads.
 
-All 14,067 different model files of the game and 360 made-up ones match.
+All 14,067 different model files of the game and 600 made-up ones match. 240 of those are full of numbers so small that the game takes them as 0 (`GameFloat`).
 
 What the exe itself runs in the check:
 - loading (`engine::resource::ModelResource` 0x710075ba6c, 0x7100d97b5c, `agl::g3d::ResFile::Setup` 0x710075cef0): where the buffers are, and which

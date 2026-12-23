@@ -126,13 +126,13 @@ static class ASCheck
         for (int i = 0; i < f.Commands.Count; i++)
         {
             var c = f.Commands[i]; if (f.FindCommand(c.Name) != c || f.FindCommand(c.Name + "!") != null) L("search fails");
-            L($"command {c.Name} {i} 0 {Id(c.Guid)} {c.Node} {c.Interpolation} {Said(c.Unknown)} {Said(c.IgnoresSame)}", c.Tags);
+            L($"command {c.Name} {i} 0 {Id(c.Guid)} {c.Node} {c.Interpolation} {Said(c.Unread)} {Said(c.IgnoresSame)}", c.Tags);
         }
         foreach (var n in f.Nodes) Node(n);
         for (int i = 0; i < f.Events.Count; i++)
         {
             var all = f.Events[i]; L($"event {i} {all.Count(e => e.End == null)} {all.Count(e => e.End != null)}");
-            foreach (var e in all) L($" {e.Name} {e.Unknown:x8} {e.Hash:x8} {Hex(e.Start)}{(e.End is float to ? " " + Hex(to) : "")} |", e.Parameters.Select(p => Plain(p.Value)));
+            foreach (var e in all) L($" {e.Name} {e.RuntimeId:x8} {e.Hash:x8} {Hex(e.Start)}{(e.End is float to ? " " + Hex(to) : "")} |", e.Parameters.Select(p => Plain(p.Value)));
         }
         Transitions();
         foreach (var p in f.Partials) L($"partial {p.Name} {f.Partials.ToList().FindIndex(x => x.Name == p.Name)} {p.ModelBone} {(p.Flag ? 1 : 0)}", p.Bones.Select(b => $"{b.Name} {b.Value} {(b.Flag ? 1 : 0)}"));

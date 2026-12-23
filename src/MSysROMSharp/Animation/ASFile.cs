@@ -53,7 +53,7 @@ public readonly record struct ASValue(ASType Type, uint Flags, object Value, ASF
 /// <param name="Initial">Where it starts. Below 0: at the first value it follows.</param>
 public sealed record ASFloatController(uint Flags, float Rate, int Mode, float Initial, float Multiplier, float Offset, float Min, float Max)
 {
-    private const float ToRadians = 0.01745329238474369f, ToDegrees = 57.2957763671875f, Turn = 6.2831854820251465f, Turns = 0.15915493667125702f, Half = 3.1415927410125732f, Same = 1.1920929e-07f;
+    private static readonly GameFloat ToRadians = 0.01745329238474369f, ToDegrees = 57.2957763671875f, Turn = 6.2831854820251465f, Turns = 0.15915493667125702f, Half = 3.1415927410125732f, Same = 1.1920929e-07f;
     public bool IsCommand => (int)Flags < 0;
     public int Index => (ushort)Flags;
 
@@ -63,51 +63,52 @@ public sealed record ASFloatController(uint Flags, float Rate, int Mode, float I
     /// </summary>
     public float Step(ref float? state, float target, float frames)
     {
-        float v = target;
-        if (state is float s)
+        GameFloat v = target, initial = Initial, rate = Rate, min = Min;
+        if (state is float old)
         {
-            if (float.IsPositiveInfinity(s)) state = s = Initial >= 0 ? Initial : target;
+            GameFloat s = old;
+            if (float.IsPositiveInfinity(old)) state = s = initial >= 0 ? Initial : target;
             v = s;
-            if (Rate <= 0) state = v = target;
+            if (rate <= 0) state = v = target;
             else if (Mode is 1 or 3)
             {
-                float a = Turned(s * ToRadians, target * ToRadians, Rate * ToRadians, frames);
+                var a = Turned(s * ToRadians, target * ToRadians, rate * ToRadians, frames);
                 state = v = (Mode == 3 ? Halved(a) : a) * ToDegrees;
             }
-            else if (Mode == 2) state = v = Turned(s, target, Rate, frames);
-            else if (Mode == 4) state = v = Halved(Turned(s, target, Rate, frames));
-            else if (s != target) state = v = Toward(s, target, Rate * frames);
+            else if (Mode == 2) state = v = Turned(s, target, rate, frames);
+            else if (Mode == 4) state = v = Halved(Turned(s, target, rate, frames));
+            else if (s != target) state = v = Toward(s, target, rate * frames);
         }
         v = Offset + Multiplier * v;
-        float top = v > Max ? Max : v;
-        return v < Min ? Min : top;
+        GameFloat top = v > Max ? Max : (float)v;
+        return v < min ? min : top;
     }
 
-    private static float Toward(float from, float to, float by)
+    private static GameFloat Toward(GameFloat from, GameFloat to, GameFloat by)
     {
-        if (from < to) { float up = from + by; return up >= from && !(up >= to) ? up : to; }
-        if (from > to) { float down = from - by; return down <= from && down > to ? down : to; }
+        if (from < to) { var up = from + by; return up >= from && !(up >= to) ? up : to; }
+        if (from > to) { var down = from - by; return down <= from && down > to ? down : to; }
         return from;
     }
     // 0x7100d09040
-    private static float Turned(float from, float to, float rate, float frames)
+    private static GameFloat Turned(GameFloat from, GameFloat to, GameFloat rate, GameFloat frames)
     {
         from = Wrapped(from); to = Wrapped(to);
-        float d = to - from;
+        var d = to - from;
         if (d >= -Same && d <= Same) return to;
         if (d > Half) from += Turn; else if (d < -Half) to += Turn;
         from = Wrapped(from < to || from > to ? Toward(from, to, rate * frames) : from);
         d = to - from;
         return d >= -Same && d <= Same ? to : from;
     }
-    private static float Wrapped(float a)
+    private static GameFloat Wrapped(GameFloat a)
     {
-        float t = a * Turns; int n = (int)t; if (t != n && t < 0) n--;
+        GameFloat t = a * Turns; int n = (int)t; if (t != n && t < 0) n--;
         a -= n * Turn;
         return a >= Turn || a <= 0 ? 0 : a;
     }
     // 0x7100d08fa8
-    private static float Halved(float a) { a = Wrapped(a); if (!(a >= Half)) return a; a += -Turn; return a > -Half ? a : -Half; }
+    private static GameFloat Halved(GameFloat a) { a = Wrapped(a); if (!(a >= Half)) return a; a += -Turn; return a > -Half ? a : -Half; }
 }
 
 /// <summary>A named value of a node.</summary>
@@ -116,12 +117,16 @@ public readonly record struct ASParameter(string Name, ASValue Value)
     public override string ToString() => $"{Name} = {Value}";
 }
 
-/// <summary>What a node is. The numbers are those of as::Extractor::initialize (0x710105fbb0).</summary>
+/// <summary>
+/// What a node is. The numbers are those of as::Extractor::initialize (0x710105fbb0). The exe has no name for three of them, and no file of the
+/// game has them: <see cref="Empty5"/> and <see cref="Empty15"/> become the plain as::Element, which does nothing and has no children, and
+/// <see cref="PassThrough"/> plays its first child and says from the start that it is finished (0x71022eaaa8, 0x71022eab24).
+/// </summary>
 public enum ASNodeType
 {
-    FloatSelector = 1, StringSelector, SkeletalAnimation, State, Unknown5, OneDimensionalBlender, Sequential, IntSelector, Simultaneous, Event,
-    MaterialAnimation, FrameController, DummyAnimation, RandomSelector, Unknown15, PreviousTagSelector, BonePositionSelector, BoneVisibilityAnimation,
-    InitialFrame, BoneBlender, BoolSelector, Alert, SubtractAnimation, ShapeAnimation, Unknown25,
+    FloatSelector = 1, StringSelector, SkeletalAnimation, State, Empty5, OneDimensionalBlender, Sequential, IntSelector, Simultaneous, Event,
+    MaterialAnimation, FrameController, DummyAnimation, RandomSelector, Empty15, PreviousTagSelector, BonePositionSelector, BoneVisibilityAnimation,
+    InitialFrame, BoneBlender, BoolSelector, Alert, SubtractAnimation, ShapeAnimation, PassThrough,
 }
 
 /// <summary>A link from a node to a child. The last child of a selector is taken if no other fits, whatever its value.</summary>
@@ -151,10 +156,10 @@ public sealed record ASStateLink(int Target, int Check, bool StaysOnNode, IReadO
     /// <param name="get">Gives the string, int, float or bool that a value stands for.</param>
     public bool IsMet(bool nodeIsFinished, Func<ASValue, object> get) => Conditions.Count == 0 ? nodeIsFinished : Conditions.All(c =>
     {
-        const float same = 1.1920929e-07f;
-        var (a, b, equal) = (get(c.Left), get(c.Right)) switch
+        GameFloat same = 1.1920929e-07f;
+        (GameFloat a, GameFloat b, bool equal) = (get(c.Left), get(c.Right)) switch
         {
-            (float x, float y) => (x, y, x - y is >= -same and <= same),
+            (float x, float y) => (x, y, Near(x, y)),
             (int x, int y) => (x, y, x == y),
             (bool x, bool y) => (x ? 1f : 0, y ? 1f : 0, x == y),
             var (x, y) => string.CompareOrdinal((string)x, (string)y) is var o ? (Math.Sign(o), 0f, o == 0) : default,
@@ -164,6 +169,7 @@ public sealed record ASStateLink(int Target, int Check, bool StaysOnNode, IReadO
             ASCompare.Greater => !(a <= b), ASCompare.GreaterOrEqual => !(a < b), ASCompare.Equal => equal, ASCompare.NotEqual => !equal,
             ASCompare.LessOrEqual => !(b < a), ASCompare.Less => !(b <= a), _ => true,
         };
+        bool Near(GameFloat x, GameFloat y) { var d = x - y; return d >= -same && d <= same; }
     });
 }
 
@@ -192,10 +198,37 @@ public sealed class ASNode
     /// <summary>The number of its entry in <see cref="ASFile.XLinkActions"/>, or -1.</summary>
     public required int XLinkProperty { get; init; }
     /// <summary>
-    /// What the node's own code reads, in the order of the file. The names are not from the game: they say what its code does with the value,
-    /// and "Unknown" where that was not found out. Of <see cref="ASNodeType.RandomSelector"/>, "ExcludeCount" is how many of its last choices it
-    /// does not choose again.
+    /// What the node's own code reads, in the order of the file. The names are not from the game: they say what its code does with the value.
     /// </summary>
+    /// <remarks>
+    /// <para><see cref="ASNodeType.RandomSelector"/>. ExcludeCount: how many of its last choices it does not choose again.</para>
+    /// <para><see cref="ASNodeType.Sequential"/>. Unread: the exe makes the value ready but does not ask for it. 0 in all files.</para>
+    /// <para>
+    /// <see cref="ASNodeType.SkeletalAnimation"/>, for the movement that the model takes from its animation (as::RetargetScale::calc 0x710065b6f8).
+    /// LeavingMotion, while the node is being left: 1, none, and otherwise all but the turning. StartMotion, in the step in which the animation starts:
+    /// 1, none; 2, the animation does not count at all; otherwise that of a whole step from its start.
+    /// </para>
+    /// <para>
+    /// <see cref="ASNodeType.MaterialAnimation"/>, <see cref="ASNodeType.BoneVisibilityAnimation"/>. EndsOnLeave: when the node is left, the animation
+    /// is applied a last time and taken off the model (0x71022ea408, 0x71022e7a6c). Otherwise it stays on it.
+    /// </para>
+    /// <para>
+    /// <see cref="ASNodeType.FrameController"/>. Reverse: the frames run from the end to the start (0x71006710ec). EventStart: the frame from which
+    /// events count when the animation starts, or below 0 for its first (as::Context::updateEvent 0x7100912be0). SkipsEventsAfterPause: events at one
+    /// frame do not happen in the first step after a pause (engine::component::ASComponent::onCancelPause 0x7102adbff8). GlobalClock: the frame comes
+    /// from a clock that all actors share, so that they are in step (engine::as::ASModule::calc 0x7102adc670, as::Element_AnimationBase::calcFrame
+    /// 0x71009307c0).
+    /// </para>
+    /// <para>
+    /// <see cref="ASNodeType.InitialFrame"/>. OrSameAnimation: the frame is also taken over from the same animation, and not only from one with a
+    /// fitting tag (0x7100ee9554).
+    /// </para>
+    /// <para>
+    /// <see cref="ASNodeType.BoneBlender"/>. MainChild: the child that counts for the morph, for being in step and for the name: 0, the first,
+    /// otherwise the second (0x71022e80b8, 0x71022e8770, 0x71022e8860). FinishesWith: the node is over with its first child (1), with its second (2), or
+    /// only when both are (0x7100dc6b10).
+    /// </para>
+    /// </remarks>
     public required IReadOnlyList<ASParameter> Parameters { get; init; }
     public required IReadOnlyList<ASChild> Children { get; init; }
     public required IReadOnlyList<ASStateLink> StateLinks { get; init; }
@@ -223,7 +256,7 @@ public sealed class ASNode
             var c = Children[i];
             if (Type switch
             {
-                ASNodeType.FloatSelector => (float)get(c.Value!.Value) <= (float)value && (float)value <= (float)get(c.Max!.Value),
+                ASNodeType.FloatSelector => (GameFloat)(float)get(c.Value!.Value) <= (float)value && (GameFloat)(float)value <= (float)get(c.Max!.Value),
                 ASNodeType.IntSelector or ASNodeType.StringSelector => get(c.Value!.Value).Equals(value),
                 ASNodeType.PreviousTagSelector => c.Tags!.Any(((IEnumerable<string>)value).Contains),
                 _ => throw new InvalidOperationException($"{Type} does not select by a value"),
@@ -252,8 +285,8 @@ public sealed class ASCommand
     public required string Name { get; init; }
     public required Guid Guid { get; init; }
     public required IReadOnlyList<string> Tags { get; init; }
-    /// <summary>The float at +8. No code that reads it was found in the exe.</summary>
-    public required ASValue Unknown { get; init; }
+    /// <summary>The float at +8, for the most part -1. No code that reads it was found in the exe.</summary>
+    public required ASValue Unread { get; init; }
     /// <summary>It does not start again while it runs, if the caller leaves that to the file (as::Context::morphCommand 0x7100d288ec).</summary>
     public required ASValue IgnoresSame { get; init; }
     /// <summary>The kind of interpolation, if neither the caller nor a transition says. 0: the controller's.</summary>
@@ -267,8 +300,8 @@ public sealed class ASCommand
 public sealed class ASEvent
 {
     public required string Name { get; init; }
-    /// <summary>The word at +0xc. As the file loads, the exe puts the number that the game has for <see cref="Name"/> in its place, so what is in the file does not count.</summary>
-    public required uint Unknown { get; init; }
+    /// <summary>The word at +0xc: room for the number that the game has for <see cref="Name"/>. The exe puts it there as the file loads, so what is in the file does not count.</summary>
+    public required uint RuntimeId { get; init; }
     public required uint Hash { get; init; }
     public required float Start { get; init; }
     /// <summary>Null for an event at one frame.</summary>
@@ -317,7 +350,7 @@ public sealed record ASBoneGroup(string Name, bool Inherits, IReadOnlyList<ASBon
                 foreach (var b in Bones)
                 {
                     if (b.Name != model[bone].Name) continue;
-                    float w = MathF.Round(b.Weight * 10000f, MidpointRounding.AwayFromZero) / 10000f;
+                    float w = (GameFloat)MathF.Round((GameFloat)b.Weight * 10000f, MidpointRounding.AwayFromZero) / 10000f;
                     if (b.ChildrenOnly) below[bone] = w; else own[bone] = w;
                     if (own[bone] != null && below[bone] != null) break;
                 }
@@ -500,7 +533,7 @@ public sealed class ASFile
 
     private ASCommand ReadCommand(int o) => new()
     {
-        Name = Text(I(o)), Tags = Texts(I(o + 4)), Unknown = Value(ASType.Float, o + 8), IgnoresSame = Value(ASType.Bool, o + 0x10), Interpolation = I(o + 0x18), Guid = G(o + 0x1c), Node = U16(o + 0x2c),
+        Name = Text(I(o)), Tags = Texts(I(o + 4)), Unread = Value(ASType.Float, o + 8), IgnoresSame = Value(ASType.Bool, o + 0x10), Interpolation = I(o + 0x18), Guid = G(o + 0x1c), Node = U16(o + 0x2c),
     };
 
     private ASNode ReadNode(int index)
@@ -553,7 +586,7 @@ public sealed class ASFile
         int points = I(o), spans = I(o + 4);
         ASEvent Read(int e, bool span) => new()
         {
-            Name = Text(I(e)), Unknown = U(e + 12), Hash = U(e + 16), Start = F(e + 20), End = span ? F(e + 24) : null,
+            Name = Text(I(e)), RuntimeId = U(e + 12), Hash = U(e + 16), Start = F(e + 20), End = span ? F(e + 24) : null,
             Parameters = List(I(I(e + 8)), i =>
             {
                 uint w = U(I(e + 8) + 4 + 4 * i); int v = (int)(w & 0xfffffff);
@@ -613,24 +646,24 @@ public sealed class ASFile
         [ASNodeType.PreviousTagSelector] = new(4, 'T', (0, 'u', "Mode")),
         [ASNodeType.BonePositionSelector] = new(0x20, 'F', (0, 'S', "Bone1"), (8, 'S', "Bone2"), (0x10, 'u', "Axis"), (0x14, 'u', "SelectFlag"), (0x18, 'B', "Sync")),
         [ASNodeType.OneDimensionalBlender] = new(0xc, 'F', (0, 'F', "Value"), (8, 'u', "Mode")),
-        [ASNodeType.Sequential] = new(0x18, '-', (0, 'B', "UseSyncMultiplier"), (8, 'I', "SyncMultiplier"), (0x10, 'I', "Unknown")),
+        [ASNodeType.Sequential] = new(0x18, '-', (0, 'B', "UseSyncMultiplier"), (8, 'I', "SyncMultiplier"), (0x10, 'I', "Unread")),
         [ASNodeType.Simultaneous] = new(4, '-', (0, 'u', "Mode")),
         [ASNodeType.Event] = new(4, '-', (0, 'u', "Event")),
-        [ASNodeType.SkeletalAnimation] = new(0x20, '-', (0, 'S', "Animation"), (8, 'u', "Unknown1"), (0xc, 'u', "Unknown2"), (0x10, 'B', "AddsFrames"), (0x18, 'F', "AddedFrames")),
-        [ASNodeType.MaterialAnimation] = new(0x14, '-', (0, 'u', "Blend"), (4, 'S', "Animation"), (0xc, 'B', "Unknown")),
-        [ASNodeType.BoneVisibilityAnimation] = new(0x20, '-', (0, 'S', "Animation"), (8, 'B', "Unknown"), (0x10, 'B', "AddsFrames"), (0x18, 'F', "AddedFrames")),
+        [ASNodeType.SkeletalAnimation] = new(0x20, '-', (0, 'S', "Animation"), (8, 'u', "LeavingMotion"), (0xc, 'u', "StartMotion"), (0x10, 'B', "AddsFrames"), (0x18, 'F', "AddedFrames")),
+        [ASNodeType.MaterialAnimation] = new(0x14, '-', (0, 'u', "Blend"), (4, 'S', "Animation"), (0xc, 'B', "EndsOnLeave")),
+        [ASNodeType.BoneVisibilityAnimation] = new(0x20, '-', (0, 'S', "Animation"), (8, 'B', "EndsOnLeave"), (0x10, 'B', "AddsFrames"), (0x18, 'F', "AddedFrames")),
         [ASNodeType.ShapeAnimation] = new(8, '-', (0, 'S', "Animation")),
         [ASNodeType.DummyAnimation] = new(0x10, '-', (0, 'F', "Length"), (8, 'B', "Loop")),
-        [ASNodeType.FrameController] = new(0x78, '-', (0, 'F', "Rate"), (8, 'F', "Start"), (0x10, 'F', "End"), (0x18, 'u', "LoopMode"), (0x1c, 'B', "StopsLoop"), (0x24, 'B', "Unknown1"), (0x2c, 'I', "LoopCount"),
-            (0x34, 'I', "RandomLoopCount"), (0x3c, 'B', "IgnoresRandomLoopCount"), (0x44, 'F', "Ratio"), (0x4c, 'F', "Frame"), (0x54, 'F', "LoopFrames"), (0x5c, 'u', "LoopFramesWithFirst"), (0x60, 'F', "Unknown2"),
-            (0x68, 'B', "Unknown3"), (0x70, 'B', "Unknown4")),
-        [ASNodeType.InitialFrame] = new(0x34, '-', (0, 'u', "Mode"), (4, 't', "Tags"), (8, 'B', "Unknown"), (0x10, 'S', "Bone1"), (0x18, 'S', "Bone2"), (0x20, 'u', "Axis"), (0x24, 'B', "WithLoops"), (0x2c, 'B', "WithoutRandomLoops")),
-        [ASNodeType.BoneBlender] = new(0x1c, '-', (0, 'S', "BoneGroup"), (8, 'u', "Unknown1"), (0xc, 'F', "Weight"), (0x14, 'u', "Mode"), (0x18, 'u', "Unknown2")),
+        [ASNodeType.FrameController] = new(0x78, '-', (0, 'F', "Rate"), (8, 'F', "Start"), (0x10, 'F', "End"), (0x18, 'u', "LoopMode"), (0x1c, 'B', "StopsLoop"), (0x24, 'B', "Reverse"), (0x2c, 'I', "LoopCount"),
+            (0x34, 'I', "RandomLoopCount"), (0x3c, 'B', "IgnoresRandomLoopCount"), (0x44, 'F', "Ratio"), (0x4c, 'F', "Frame"), (0x54, 'F', "LoopFrames"), (0x5c, 'u', "LoopFramesWithFirst"), (0x60, 'F', "EventStart"),
+            (0x68, 'B', "SkipsEventsAfterPause"), (0x70, 'B', "GlobalClock")),
+        [ASNodeType.InitialFrame] = new(0x34, '-', (0, 'u', "Mode"), (4, 't', "Tags"), (8, 'B', "OrSameAnimation"), (0x10, 'S', "Bone1"), (0x18, 'S', "Bone2"), (0x20, 'u', "Axis"), (0x24, 'B', "WithLoops"), (0x2c, 'B', "WithoutRandomLoops")),
+        [ASNodeType.BoneBlender] = new(0x1c, '-', (0, 'S', "BoneGroup"), (8, 'u', "MainChild"), (0xc, 'F', "Weight"), (0x14, 'u', "Mode"), (0x18, 'u', "FinishesWith")),
         [ASNodeType.Alert] = new(8, '-', (0, 'S', "Message")),
         [ASNodeType.State] = new(0, '-'),
         [ASNodeType.SubtractAnimation] = new(0, '-'),
-        [ASNodeType.Unknown25] = new(0, '-'),
-        [ASNodeType.Unknown5] = new(-1, '-'),
-        [ASNodeType.Unknown15] = new(-1, '-'),
+        [ASNodeType.PassThrough] = new(0, '-'),
+        [ASNodeType.Empty5] = new(-1, '-'),
+        [ASNodeType.Empty15] = new(-1, '-'),
     };
 }

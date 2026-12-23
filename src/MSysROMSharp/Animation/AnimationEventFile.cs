@@ -29,13 +29,14 @@ public sealed record AnimationEvent(string Name, int Id, bool IsHold, IReadOnlyL
     /// <param name="ends">Whether it ends.</param>
     public bool Happens(AnimationEventTime time, float from, float to, float length, bool starts = false, bool ends = false)
     {
-        if (IsHold) return time.Start <= to && (!(time.End >= 0) || to <= time.End);
-        float at = time.Start == -3 ? length : time.Start;
-        return starts && time.Start == -1 || ends && time.Start == -2 || from < at && at <= to;
+        GameFloat start = time.Start, end = time.End, now = to;
+        if (IsHold) return start <= now && (!(end >= 0) || now <= end);
+        GameFloat at = start == -3 ? length : time.Start;
+        return starts && start == -1 || ends && start == -2 || at > from && at <= now;
     }
 
     /// <summary>For an event with a length: whether all of it lies between the two frames.</summary>
-    public bool IsPassed(AnimationEventTime time, float from, float to) => IsHold && time.End >= 0 && from < time.Start && time.End <= to;
+    public bool IsPassed(AnimationEventTime time, float from, float to) => IsHold && (GameFloat)time.End >= 0 && (GameFloat)from < time.Start && (GameFloat)time.End <= to;
 }
 
 /// <summary>
