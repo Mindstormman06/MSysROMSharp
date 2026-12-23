@@ -35,6 +35,7 @@ ROOTS = [0x7100da31c4,   # in tryDecompFromDevice: MCPK header check and size
          0x7101126c84,   # ParallelZstdDecompressor::addZsDic(this, ZSTD_DDict*)
          0x7100880e70,   # the size ares::System::readDecompressedSize gets from a file's first 0x20 bytes
          0x7100880584,   # sead::GetSzsDecompressedSize
+         0x7100f8c320,   # game::cave::DecompressMeshCodec(streams and work, data, size)
          0x710225bb44]   # in ParallelSZSDecompressor::tryDecompFromDevice: everything once the file is open and the work buffer known
 # Those marked "in" are not whole functions: they start in the middle, on the registers and stack slots McMachine sets up, and
 # end where the exe goes on to allocate or to release its locks. Address -> ExitCode.

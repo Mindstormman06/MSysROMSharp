@@ -5,13 +5,16 @@ namespace MSysROMSharp.Resource;
 /// each one is stored with on disk.
 ///
 /// Source (TotK 1.2.1 main): <c>engine::resource::AresApplicationImpl::initialize_</c> (0x7100ee38d4)
-/// installs the default arrays when the game passes none:
+/// installs arrays of its own if the game passes none:
 /// <list type="bullet">
 ///   <item><c>sExtensionArrayMain</c> @0x710460a248, 32 entries (codec None)</item>
 ///   <item><c>sExtensionArraySzs</c> @0x710460a348, 1 entry (codec Szs)</item>
 ///   <item><c>sExtensionArrayZstd</c> @0x710460a350, 27 entries (codec Zstd)</item>
 ///   <item><c>sExtensionArrayMc</c> @0x710460a428, 1 entry (codec MeshCodec)</item>
 /// </list>
+/// TotK passes some (<c>game::module::ModuleMgr::getModuleCreateArg</c>, 0x71012b80d0, handed on by
+/// <c>engine::resource::ResourceModule::prepare_</c>, 0x7101125b6c): 38 at 0x7104385008, "dummy", 37 at 0x7104385140
+/// and "bfres". They have what the engine's have, and the game's own types, such as "vsts" and "bcul".
 /// <c>ares::ResourceTypeMgr::initialize</c> (0x710112ab38) copies the Main list into the sorted type
 /// list (getTypeIndex) and builds the codec groups from the Szs/Zstd/Mc lists (codec 1/2/3) plus the
 /// application's user list (IApplicationImpl::getExtensionArrayUser, empty .bss in TotK). With no
@@ -42,9 +45,31 @@ public sealed class ResourceTypeTable
 
     public static readonly IReadOnlyList<string> EngineMc = new[] { "bfres" };
 
+    /// <summary>What TotK passes in place of <see cref="EngineMain"/>.</summary>
+    public static readonly IReadOnlyList<string> GameMain = new[]
+    {
+        "beco", "crbin", "vsts", "wbr", "dpi", "bstar", "ainb", "asb", "baev", "bars",
+        "bas", "baslist", "bfarc", "bfevfl", "bfres", "bfsha", "bgyml", "bkres", "blarc", "bmodelsh",
+        "bnsh", "bntx", "bphcl", "bphcs", "bphhb", "bphnm", "bphsc", "bphsh", "byml", "genvb",
+        "hght", "lua", "mate", "norm", "pack", "rsizetable", "sarc", "txtg",
+    };
+
+    /// <summary>What TotK passes in place of <see cref="EngineZstd"/>.</summary>
+    public static readonly IReadOnlyList<string> GameZstd = new[]
+    {
+        "bcul", "beco", "bhtmp", "blwp", "jpg", "vsts", "wbr", "dpi", "bstar", "cutinfo",
+        "camera.bfres", "anim.bfres", "asb", "baev", "baatarc", "bagst", "bars", "belnk", "bfarc", "bfevfl",
+        "bfsha", "bkres", "blarc", "bntx", "bphcs", "bphnm", "bphsc", "bphsh", "bslnk", "byml",
+        "genvb", "pack", "ptcl", "esetb", "esetbtbl", "rsizetable", "sarc",
+    };
+
     private readonly Dictionary<string, CompressionCodec> _codecs = new(StringComparer.Ordinal);
 
-    /// <summary>The table exactly as the 1.2.1 engine builds it.</summary>
+    /// <summary>The table of TotK 1.2.1.</summary>
+    public static ResourceTypeTable CreateGameDefault() =>
+        new(GameMain, EngineSzs, GameZstd, EngineMc);
+
+    /// <summary>The table that the engine builds for a game that passes none.</summary>
     public static ResourceTypeTable CreateEngineDefault() =>
         new(EngineMain, EngineSzs, EngineZstd, EngineMc);
 

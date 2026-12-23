@@ -35406,19 +35406,339 @@ internal sealed unsafe partial class McMachine
         R[0] = x0; R[1] = x1; R[8] = x8; R[9] = x9; R[10] = x10; R[11] = x11; R[96] = A64.PackNzcv(n, z, c, v);
     }
 
-    /// <summary>Lifted from 0x7100ce3220 (4 instructions).</summary>
+    /// <summary>Lifted from 0x7100ce3220 (323 instructions).</summary>
     private void F_7100ce3220(ulong* R)
     {
-        ulong x4, x8;
+        ulong x0, x1, x2, x3, x4, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18;
         bool n, z, c, v; ulong _ea; ulong _t;
-        x4 = R[4]; x8 = R[8]; A64.UnpackNzcv(R[96], out n, out z, out c, out v);
+        x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x8 = R[8]; x9 = R[9]; x10 = R[10]; x11 = R[11]; x12 = R[12]; x13 = R[13]; x14 = R[14]; x15 = R[15]; x16 = R[16]; x17 = R[17]; x18 = R[18]; A64.UnpackNzcv(R[96], out n, out z, out c, out v);
         _ea = 0; _t = 0;
-        _ea = (x4 + 0x1UL); x8 = (uint)(*(byte*)_ea); // 7100ce3220 ldrb w8, [x4, #1]
+        goto L_7100ce3220; // entry
+        L_71007c12b0: if (x3 == 0) goto L_71007c1428; // 71007c12b0 cbz x3, #0x71007c1428
+        _ea = (x4 + 0x2UL); x10 = (uint)(*(ushort*)_ea); // 71007c12b4 ldrh w10, [x4, #2]
+        { ulong _a = x3, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x11 = (ulong)(_t); // 71007c12b8 subs x11, x3, #8
+        if (!c) goto L_71007c1430; // 71007c12bc b.lo #0x71007c1430
+        x8 = (ulong)(unchecked(x3 + x2)); // 71007c12c0 add x8, x3, x2
+        _ea = (x8 - 0x1UL); x9 = (uint)(*(byte*)_ea); // 71007c12c4 ldurb w9, [x8, #-1]
+        if (((uint)x9) == 0) goto L_71007c1420; // 71007c12c8 cbz w9, #0x71007c1420
+        { ulong _a = x3, _b = 0x78UL, _r = unchecked(_a + _b); n = (long)_r < 0; z = _r == 0; c = _r < _a; v = ((~(_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c12cc cmn x3, #0x78
+        if ((c && !z)) goto L_71007c13f4; // 71007c12d0 b.hi #0x71007c13f4
+        _ea = (x2 + x11); x8 = (ulong)(*(ulong*)_ea); // 71007c12d4 ldr x8, [x2, x11]
+        x9 = (uint)(BitOperations.LeadingZeroCount(((uint)x9))); // 71007c12d8 clz w9, w9
+        x13 = (uint)(unchecked(((uint)x9) - 0x17U)); // 71007c12dc sub w13, w9, #0x17
+        L_71007c12e0: x10 = (uint)(unchecked(0U - ((uint)x10))); // 71007c12e0 neg w10, w10
+        x12 = (ulong)(unchecked(x0 + x1)); // 71007c12e4 add x12, x0, x1
+        x9 = (ulong)(unchecked(x4 + 0x4UL)); // 71007c12e8 add x9, x4, #4
+        x10 = (uint)((((uint)x10) & 0x3fU)); // 71007c12ec and w10, w10, #0x3f
+        { uint _a = ((uint)x13), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c12f0 cmp w13, #0x40
+        if ((c && !z)) goto L_71007c14b0; // 71007c12f4 b.hi #0x71007c14b0
+        x16 = (ulong)(unchecked(x12 - 0x3UL)); // 71007c12f8 sub x16, x12, #3
+        x15 = (ulong)(x0); // 71007c12fc mov x15, x0
+        L_71007c1300: { ulong _a = x11, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1300 cmp x11, #8
+        if ((n != v)) goto L_71007c13fc; // 71007c1304 b.lt #0x71007c13fc
+        x17 = (uint)(0U); // 71007c1308 mov w17, wzr
+        x8 = (uint)((((uint)x13) >> 3)); // 71007c130c lsr w8, w13, #3
+        x13 = (uint)((((uint)x13) & 0x7U)); // 71007c1310 and w13, w13, #7
+        L_71007c1314: x11 = (ulong)(unchecked(x11 - ((ulong)(uint)((uint)x8)))); // 71007c1314 sub x11, x11, w8, uxtw
+        { ulong _a = x15, _b = x16, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1318 cmp x15, x16
+        x14 = (ulong)(unchecked(x2 + x11)); // 71007c131c add x14, x2, x11
+        _ea = (x14 + 0x0UL); x8 = (ulong)(*(ulong*)_ea); // 71007c1320 ldr x8, [x14]
+        if (c) goto L_71007c13b0; // 71007c1324 b.hs #0x71007c13b0
+        if (((uint)x17) != 0) goto L_71007c13b0; // 71007c1328 cbnz w17, #0x71007c13b0
+        x17 = (ulong)((x8 << (int)(x13 & 63))); // 71007c132c lsl x17, x8, x13
+        x0 = (ulong)(unchecked(x15 + 0x4UL)); // 71007c1330 add x0, x15, #4
+        x17 = (ulong)((x17 >> (int)(x10 & 63))); // 71007c1334 lsr x17, x17, x10
+        x17 = (ulong)(unchecked(x9 + (x17 << 1))); // 71007c1338 add x17, x9, x17, lsl #1
+        _ea = (x17 + 0x0UL); x18 = (uint)(*(byte*)_ea); // 71007c133c ldrb w18, [x17]
+        _ea = (x17 + 0x1UL); x17 = (uint)(*(byte*)_ea); // 71007c1340 ldrb w17, [x17, #1]
+        x13 = (uint)(unchecked(((uint)x13) + ((uint)x17))); // 71007c1344 add w13, w13, w17
+        _ea = (x15 + 0x0UL); *(byte*)_ea = (byte)((uint)x18); // 71007c1348 strb w18, [x15]
+        x17 = (ulong)((x8 << (int)(x13 & 63))); // 71007c134c lsl x17, x8, x13
+        x17 = (ulong)((x17 >> (int)(x10 & 63))); // 71007c1350 lsr x17, x17, x10
+        x17 = (ulong)(unchecked(x9 + (x17 << 1))); // 71007c1354 add x17, x9, x17, lsl #1
+        _ea = (x17 + 0x0UL); x18 = (uint)(*(byte*)_ea); // 71007c1358 ldrb w18, [x17]
+        _ea = (x17 + 0x1UL); x17 = (uint)(*(byte*)_ea); // 71007c135c ldrb w17, [x17, #1]
+        x13 = (uint)(unchecked(((uint)x13) + ((uint)x17))); // 71007c1360 add w13, w13, w17
+        _ea = (x15 + 0x1UL); *(byte*)_ea = (byte)((uint)x18); // 71007c1364 strb w18, [x15, #1]
+        x17 = (ulong)((x8 << (int)(x13 & 63))); // 71007c1368 lsl x17, x8, x13
+        x17 = (ulong)((x17 >> (int)(x10 & 63))); // 71007c136c lsr x17, x17, x10
+        x17 = (ulong)(unchecked(x9 + (x17 << 1))); // 71007c1370 add x17, x9, x17, lsl #1
+        _ea = (x17 + 0x0UL); x18 = (uint)(*(byte*)_ea); // 71007c1374 ldrb w18, [x17]
+        _ea = (x17 + 0x1UL); x17 = (uint)(*(byte*)_ea); // 71007c1378 ldrb w17, [x17, #1]
+        x13 = (uint)(unchecked(((uint)x13) + ((uint)x17))); // 71007c137c add w13, w13, w17
+        _ea = (x15 + 0x2UL); *(byte*)_ea = (byte)((uint)x18); // 71007c1380 strb w18, [x15, #2]
+        x17 = (ulong)((x8 << (int)(x13 & 63))); // 71007c1384 lsl x17, x8, x13
+        x17 = (ulong)((x17 >> (int)(x10 & 63))); // 71007c1388 lsr x17, x17, x10
+        x17 = (ulong)(unchecked(x9 + (x17 << 1))); // 71007c138c add x17, x9, x17, lsl #1
+        _ea = (x17 + 0x0UL); x18 = (uint)(*(byte*)_ea); // 71007c1390 ldrb w18, [x17]
+        _ea = (x17 + 0x1UL); x17 = (uint)(*(byte*)_ea); // 71007c1394 ldrb w17, [x17, #1]
+        x13 = (uint)(unchecked(((uint)x13) + ((uint)x17))); // 71007c1398 add w13, w13, w17
+        _ea = (x15 + 0x3UL); *(byte*)_ea = (byte)((uint)x18); // 71007c139c strb w18, [x15, #3]
+        x15 = (ulong)(x0); // 71007c13a0 mov x15, x0
+        { uint _a = ((uint)x13), _b = 0x41U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c13a4 cmp w13, #0x41
+        if (!c) goto L_71007c1300; // 71007c13a8 b.lo #0x71007c1300
+        goto L_71007c13b4; // 71007c13ac b #0x71007c13b4
+        L_71007c13b0: x0 = (ulong)(x15); // 71007c13b0 mov x0, x15
+        L_71007c13b4: { ulong _a = x0, _b = x12, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c13b4 cmp x0, x12
+        if (c) goto L_71007c13e4; // 71007c13b8 b.hs #0x71007c13e4
+        x11 = (ulong)(unchecked(x12 - x0)); // 71007c13bc sub x11, x12, x0
+        L_71007c13c0: x12 = (ulong)((x8 << (int)(x13 & 63))); // 71007c13c0 lsl x12, x8, x13
+        { ulong _a = x11, _b = 0x1UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x11 = (ulong)(_t); // 71007c13c4 subs x11, x11, #1
+        x12 = (ulong)((x12 >> (int)(x10 & 63))); // 71007c13c8 lsr x12, x12, x10
+        x12 = (ulong)(unchecked(x9 + (x12 << 1))); // 71007c13cc add x12, x9, x12, lsl #1
+        _ea = (x12 + 0x0UL); x15 = (uint)(*(byte*)_ea); // 71007c13d0 ldrb w15, [x12]
+        _ea = (x12 + 0x1UL); x12 = (uint)(*(byte*)_ea); // 71007c13d4 ldrb w12, [x12, #1]
+        _ea = x0; *(byte*)_ea = (byte)((uint)x15); x0 = (ulong)(x0 + 0x1UL); // 71007c13d8 strb w15, [x0], #1
+        x13 = (uint)(unchecked(((uint)x13) + ((uint)x12))); // 71007c13dc add w13, w13, w12
+        if (!z) goto L_71007c13c0; // 71007c13e0 b.ne #0x71007c13c0
+        L_71007c13e4: { uint _a = ((uint)x13), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c13e4 cmp w13, #0x40
+        x8 = (ulong)(0xffffffffffffffecUL); // 71007c13e8 mov x8, #-0x14
+        if (z) { ulong _a = x14, _b = x2, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c13ec ccmp x14, x2, #0, eq
+        x3 = (ulong)(!z ? x8 : x1); // 71007c13f0 csel x3, x8, x1, ne
+        L_71007c13f4: x0 = (ulong)(x3); // 71007c13f4 mov x0, x3
+        goto Ret; // 71007c13f8 ret 
+        L_71007c13fc: x14 = (ulong)(unchecked(x2 + x11)); // 71007c13fc add x14, x2, x11
+        if (x11 == 0) goto L_71007c13b0; // 71007c1400 cbz x11, #0x71007c13b0
+        x8 = (uint)((((uint)x13) >> 3)); // 71007c1404 lsr w8, w13, #3
+        x14 = (ulong)(unchecked(x14 - x8)); // 71007c1408 sub x14, x14, x8
+        { ulong _a = x14, _b = x2, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c140c cmp x14, x2
+        x8 = (uint)(!c ? ((uint)x11) : ((uint)x8)); // 71007c1410 csel w8, w11, w8, lo
+        x17 = (uint)(!c ? 1U : 0U); // 71007c1414 cset w17, lo
+        x13 = (uint)(unchecked(((uint)x13) - (((uint)x8) << 3))); // 71007c1418 sub w13, w13, w8, lsl #3
+        goto L_71007c1314; // 71007c141c b #0x71007c1314
+        L_71007c1420: x3 = (ulong)(0xffffffffffffffffUL); // 71007c1420 mov x3, #-1
+        goto L_71007c13f4; // 71007c1424 b #0x71007c13f4
+        L_71007c1428: x3 = (ulong)(0xffffffffffffffb8UL); // 71007c1428 mov x3, #-0x48
+        goto L_71007c13f4; // 71007c142c b #0x71007c13f4
+        L_71007c1430: _ea = (x2 + 0x0UL); x8 = (uint)(*(byte*)_ea); // 71007c1430 ldrb w8, [x2]
+        x9 = (ulong)(unchecked(x3 - 0x2UL)); // 71007c1434 sub x9, x3, #2
+        { ulong _a = x9, _b = 0x5UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1438 cmp x9, #5
+        if ((c && !z)) goto L_71007c1488; // 71007c143c b.hi #0x71007c1488
+        x11 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c1440 adrp x11, #0x7103842000
+        x11 = (ulong)(unchecked(x11 + 0x388UL)); // 71007c1444 add x11, x11, #0x388
+        x12 = (ulong)(0x71007c1458UL); // 71007c1448 adr x12, #0x71007c1458
+        _ea = (x11 + x9); x13 = (uint)(*(byte*)_ea); // 71007c144c ldrb w13, [x11, x9]
+        x12 = (ulong)(unchecked(x12 + (x13 << 2))); // 71007c1450 add x12, x12, x13, lsl #2
+        switch (x12) { case 0x71007c1458UL: goto L_71007c1458; case 0x71007c1460UL: goto L_71007c1460; case 0x71007c1468UL: goto L_71007c1468; case 0x71007c1470UL: goto L_71007c1470; case 0x71007c1478UL: goto L_71007c1478; case 0x71007c1480UL: goto L_71007c1480; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c1454 (corrupt stream; the exe would run garbage)"); } // 71007c1454 br x12
+        L_71007c1458: _ea = (x2 + 0x6UL); x9 = (uint)(*(byte*)_ea); // 71007c1458 ldrb w9, [x2, #6]
+        x8 = (ulong)((x8 & 0xff00ffffffffffffUL) | ((x9 & 0xffUL) << 48)); // 71007c145c bfi x8, x9, #0x30, #8
+        L_71007c1460: _ea = (x2 + 0x5UL); x9 = (uint)(*(byte*)_ea); // 71007c1460 ldrb w9, [x2, #5]
+        x8 = (ulong)(unchecked(x8 + (x9 << 40))); // 71007c1464 add x8, x8, x9, lsl #40
+        L_71007c1468: _ea = (x2 + 0x4UL); x9 = (uint)(*(byte*)_ea); // 71007c1468 ldrb w9, [x2, #4]
+        x8 = (ulong)(unchecked(x8 + (x9 << 32))); // 71007c146c add x8, x8, x9, lsl #32
+        L_71007c1470: _ea = (x2 + 0x3UL); x9 = (uint)(*(byte*)_ea); // 71007c1470 ldrb w9, [x2, #3]
+        x8 = (ulong)(unchecked(x8 + (x9 << 24))); // 71007c1474 add x8, x8, x9, lsl #24
+        L_71007c1478: _ea = (x2 + 0x2UL); x9 = (uint)(*(byte*)_ea); // 71007c1478 ldrb w9, [x2, #2]
+        x8 = (ulong)(unchecked(x8 + (x9 << 16))); // 71007c147c add x8, x8, x9, lsl #16
+        L_71007c1480: _ea = (x2 + 0x1UL); x9 = (uint)(*(byte*)_ea); // 71007c1480 ldrb w9, [x2, #1]
+        x8 = (ulong)(unchecked(x8 + (x9 << 8))); // 71007c1484 add x8, x8, x9, lsl #8
+        L_71007c1488: x9 = (ulong)(unchecked(x3 + x2)); // 71007c1488 add x9, x3, x2
+        _ea = (x9 - 0x1UL); x9 = (uint)(*(byte*)_ea); // 71007c148c ldurb w9, [x9, #-1]
+        if (((uint)x9) == 0) goto L_71007c14a8; // 71007c1490 cbz w9, #0x71007c14a8
+        x9 = (uint)(BitOperations.LeadingZeroCount(((uint)x9))); // 71007c1494 clz w9, w9
+        x11 = (ulong)(0UL); // 71007c1498 mov x11, xzr
+        x9 = (uint)(unchecked(((uint)x9) - (((uint)x3) << 3))); // 71007c149c sub w9, w9, w3, lsl #3
+        x13 = (uint)(unchecked(((uint)x9) + 0x29U)); // 71007c14a0 add w13, w9, #0x29
+        goto L_71007c12e0; // 71007c14a4 b #0x71007c12e0
+        L_71007c14a8: x3 = (ulong)(0xffffffffffffffecUL); // 71007c14a8 mov x3, #-0x14
+        goto L_71007c13f4; // 71007c14ac b #0x71007c13f4
+        L_71007c14b0: x14 = (ulong)(unchecked(x2 + x11)); // 71007c14b0 add x14, x2, x11
+        goto L_71007c13b4; // 71007c14b4 b #0x71007c13b4
+        L_7100ce3220: _ea = (x4 + 0x1UL); x8 = (uint)(*(byte*)_ea); // 7100ce3220 ldrb w8, [x4, #1]
         if (((uint)x8) == 0) goto L_7100ce322c; // 7100ce3224 cbz w8, #0x7100ce322c
-        R[4] = x4; R[8] = x8; R[96] = A64.PackNzcv(n, z, c, v); F_7100ce3230(R); return; // 7100ce3228 b #0x7100ce3230
-        L_7100ce322c: R[4] = x4; R[8] = x8; R[96] = A64.PackNzcv(n, z, c, v); F_71007c12b0(R); return; // 7100ce322c b #0x71007c12b0
+        goto L_7100ce3230; // 7100ce3228 b #0x7100ce3230
+        L_7100ce322c: goto L_71007c12b0; // 7100ce322c b #0x71007c12b0
+        L_7100ce3230: if (x3 == 0) goto L_7100ce3400; // 7100ce3230 cbz x3, #0x7100ce3400
+        { ulong _a = x3, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x12 = (ulong)(_t); // 7100ce3234 subs x12, x3, #8
+        if (!c) goto L_7100ce3408; // 7100ce3238 b.lo #0x7100ce3408
+        x8 = (ulong)(unchecked(x3 + x2)); // 7100ce323c add x8, x3, x2
+        _ea = (x8 - 0x1UL); x9 = (uint)(*(byte*)_ea); // 7100ce3240 ldurb w9, [x8, #-1]
+        if (((uint)x9) == 0) goto L_7100ce33f8; // 7100ce3244 cbz w9, #0x7100ce33f8
+        { ulong _a = x3, _b = 0x78UL, _r = unchecked(_a + _b); n = (long)_r < 0; z = _r == 0; c = _r < _a; v = ((~(_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 7100ce3248 cmn x3, #0x78
+        if ((c && !z)) goto L_7100ce34fc; // 7100ce324c b.hi #0x7100ce34fc
+        _ea = (x2 + x12); x8 = (ulong)(*(ulong*)_ea); // 7100ce3250 ldr x8, [x2, x12]
+        x9 = (uint)(BitOperations.LeadingZeroCount(((uint)x9))); // 7100ce3254 clz w9, w9
+        x13 = (uint)(unchecked(((uint)x9) - 0x17U)); // 7100ce3258 sub w13, w9, #0x17
+        L_7100ce325c: _ea = (x4 + 0x2UL); x10 = (uint)(*(ushort*)_ea); // 7100ce325c ldrh w10, [x4, #2]
+        x11 = (ulong)(unchecked(x0 + x1)); // 7100ce3260 add x11, x0, x1
+        x9 = (ulong)(unchecked(x4 + 0x4UL)); // 7100ce3264 add x9, x4, #4
+        { uint _a = ((uint)x13), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 7100ce3268 cmp w13, #0x40
+        x10 = (uint)(unchecked(0U - ((uint)x10))); // 7100ce326c neg w10, w10
+        x10 = (uint)((((uint)x10) & 0x3fU)); // 7100ce3270 and w10, w10, #0x3f
+        if ((c && !z)) goto L_7100ce3380; // 7100ce3274 b.hi #0x7100ce3380
+        x15 = (ulong)(unchecked(x11 - 0x7UL)); // 7100ce3278 sub x15, x11, #7
+        L_7100ce327c: { ulong _a = x12, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 7100ce327c cmp x12, #8
+        if ((n != v)) goto L_7100ce3344; // 7100ce3280 b.lt #0x7100ce3344
+        x16 = (uint)(0U); // 7100ce3284 mov w16, wzr
+        x8 = (uint)((((uint)x13) >> 3)); // 7100ce3288 lsr w8, w13, #3
+        x13 = (uint)((((uint)x13) & 0x7U)); // 7100ce328c and w13, w13, #7
+        L_7100ce3290: x12 = (ulong)(unchecked(x12 - ((ulong)(uint)((uint)x8)))); // 7100ce3290 sub x12, x12, w8, uxtw
+        { ulong _a = x0, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 7100ce3294 cmp x0, x15
+        x14 = (ulong)(unchecked(x2 + x12)); // 7100ce3298 add x14, x2, x12
+        _ea = (x14 + 0x0UL); x8 = (ulong)(*(ulong*)_ea); // 7100ce329c ldr x8, [x14]
+        if (c) goto L_7100ce3380; // 7100ce32a0 b.hs #0x7100ce3380
+        if (((uint)x16) != 0) goto L_7100ce3380; // 7100ce32a4 cbnz w16, #0x7100ce3380
+        x16 = (ulong)((x8 << (int)(x13 & 63))); // 7100ce32a8 lsl x16, x8, x13
+        x16 = (ulong)((x16 >> (int)(x10 & 63))); // 7100ce32ac lsr x16, x16, x10
+        x16 = (ulong)(unchecked(x9 + (x16 << 2))); // 7100ce32b0 add x16, x9, x16, lsl #2
+        _ea = (x16 + 0x0UL); x17 = (uint)(*(ushort*)_ea); // 7100ce32b4 ldrh w17, [x16]
+        _ea = (x0 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x17); // 7100ce32b8 strh w17, [x0]
+        _ea = (x16 + 0x2UL); x17 = (uint)(*(byte*)_ea); // 7100ce32bc ldrb w17, [x16, #2]
+        _ea = (x16 + 0x3UL); x16 = (uint)(*(byte*)_ea); // 7100ce32c0 ldrb w16, [x16, #3]
+        x13 = (uint)(unchecked(((uint)x13) + ((uint)x17))); // 7100ce32c4 add w13, w13, w17
+        x16 = (ulong)(unchecked(x0 + x16)); // 7100ce32c8 add x16, x0, x16
+        x17 = (ulong)((x8 << (int)(x13 & 63))); // 7100ce32cc lsl x17, x8, x13
+        x17 = (ulong)((x17 >> (int)(x10 & 63))); // 7100ce32d0 lsr x17, x17, x10
+        x17 = (ulong)(unchecked(x9 + (x17 << 2))); // 7100ce32d4 add x17, x9, x17, lsl #2
+        _ea = (x17 + 0x0UL); x18 = (uint)(*(ushort*)_ea); // 7100ce32d8 ldrh w18, [x17]
+        _ea = (x16 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x18); // 7100ce32dc strh w18, [x16]
+        _ea = (x17 + 0x2UL); x18 = (uint)(*(byte*)_ea); // 7100ce32e0 ldrb w18, [x17, #2]
+        _ea = (x17 + 0x3UL); x17 = (uint)(*(byte*)_ea); // 7100ce32e4 ldrb w17, [x17, #3]
+        x13 = (uint)(unchecked(((uint)x13) + ((uint)x18))); // 7100ce32e8 add w13, w13, w18
+        x16 = (ulong)(unchecked(x16 + x17)); // 7100ce32ec add x16, x16, x17
+        x17 = (ulong)((x8 << (int)(x13 & 63))); // 7100ce32f0 lsl x17, x8, x13
+        x17 = (ulong)((x17 >> (int)(x10 & 63))); // 7100ce32f4 lsr x17, x17, x10
+        x17 = (ulong)(unchecked(x9 + (x17 << 2))); // 7100ce32f8 add x17, x9, x17, lsl #2
+        _ea = (x17 + 0x0UL); x18 = (uint)(*(ushort*)_ea); // 7100ce32fc ldrh w18, [x17]
+        _ea = (x16 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x18); // 7100ce3300 strh w18, [x16]
+        _ea = (x17 + 0x2UL); x18 = (uint)(*(byte*)_ea); // 7100ce3304 ldrb w18, [x17, #2]
+        _ea = (x17 + 0x3UL); x17 = (uint)(*(byte*)_ea); // 7100ce3308 ldrb w17, [x17, #3]
+        x13 = (uint)(unchecked(((uint)x13) + ((uint)x18))); // 7100ce330c add w13, w13, w18
+        x16 = (ulong)(unchecked(x16 + x17)); // 7100ce3310 add x16, x16, x17
+        x17 = (ulong)((x8 << (int)(x13 & 63))); // 7100ce3314 lsl x17, x8, x13
+        x17 = (ulong)((x17 >> (int)(x10 & 63))); // 7100ce3318 lsr x17, x17, x10
+        x17 = (ulong)(unchecked(x9 + (x17 << 2))); // 7100ce331c add x17, x9, x17, lsl #2
+        _ea = (x17 + 0x0UL); x18 = (uint)(*(ushort*)_ea); // 7100ce3320 ldrh w18, [x17]
+        _ea = (x16 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x18); // 7100ce3324 strh w18, [x16]
+        _ea = (x17 + 0x2UL); x18 = (uint)(*(byte*)_ea); // 7100ce3328 ldrb w18, [x17, #2]
+        _ea = (x17 + 0x3UL); x17 = (uint)(*(byte*)_ea); // 7100ce332c ldrb w17, [x17, #3]
+        x13 = (uint)(unchecked(((uint)x13) + ((uint)x18))); // 7100ce3330 add w13, w13, w18
+        x0 = (ulong)(unchecked(x16 + x17)); // 7100ce3334 add x0, x16, x17
+        { uint _a = ((uint)x13), _b = 0x41U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 7100ce3338 cmp w13, #0x41
+        if (!c) goto L_7100ce327c; // 7100ce333c b.lo #0x7100ce327c
+        goto L_7100ce3488; // 7100ce3340 b #0x7100ce3488
+        L_7100ce3344: if (x12 != 0) goto L_7100ce3394; // 7100ce3344 cbnz x12, #0x7100ce3394
+        x15 = (ulong)(unchecked(x11 - 0x2UL)); // 7100ce3348 sub x15, x11, #2
+        x14 = (ulong)(x2); // 7100ce334c mov x14, x2
+        L_7100ce3350: { ulong _a = x12, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 7100ce3350 cmp x12, #8
+        if ((n != v)) goto L_7100ce33b0; // 7100ce3354 b.lt #0x7100ce33b0
+        x16 = (uint)(0U); // 7100ce3358 mov w16, wzr
+        x8 = (uint)((((uint)x13) >> 3)); // 7100ce335c lsr w8, w13, #3
+        x13 = (uint)((((uint)x13) & 0x7U)); // 7100ce3360 and w13, w13, #7
+        L_7100ce3364: x12 = (ulong)(unchecked(x12 - ((ulong)(uint)((uint)x8)))); // 7100ce3364 sub x12, x12, w8, uxtw
+        { ulong _a = x0, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 7100ce3368 cmp x0, x15
+        x14 = (ulong)(unchecked(x2 + x12)); // 7100ce336c add x14, x2, x12
+        _ea = (x14 + 0x0UL); x8 = (ulong)(*(ulong*)_ea); // 7100ce3370 ldr x8, [x14]
+        if ((c && !z)) goto L_7100ce337c; // 7100ce3374 b.hi #0x7100ce337c
+        if (((uint)x16) == 0) goto L_7100ce33d0; // 7100ce3378 cbz w16, #0x7100ce33d0
+        L_7100ce337c: goto L_7100ce34b4; // 7100ce337c b #0x7100ce34b4
+        L_7100ce3380: x15 = (ulong)(unchecked(x11 - 0x2UL)); // 7100ce3380 sub x15, x11, #2
+        x14 = (ulong)(unchecked(x2 + x12)); // 7100ce3384 add x14, x2, x12
+        L_7100ce3388: { uint _a = ((uint)x13), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 7100ce3388 cmp w13, #0x40
+        if ((!c || z)) goto L_7100ce3350; // 7100ce338c b.ls #0x7100ce3350
+        goto L_7100ce34b4; // 7100ce3390 b #0x7100ce34b4
+        L_7100ce3394: x8 = (uint)((((uint)x13) >> 3)); // 7100ce3394 lsr w8, w13, #3
+        x14 = (ulong)(unchecked(x12 - x8)); // 7100ce3398 sub x14, x12, x8
+        { ulong _a = x14, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 7100ce339c cmp x14, #0
+        x16 = (ulong)((x14 >> 63)); // 7100ce33a0 lsr x16, x14, #0x3f
+        x8 = (uint)((n != v) ? ((uint)x12) : ((uint)x8)); // 7100ce33a4 csel w8, w12, w8, lt
+        x13 = (uint)(unchecked(((uint)x13) - (((uint)x8) << 3))); // 7100ce33a8 sub w13, w13, w8, lsl #3
+        goto L_7100ce3290; // 7100ce33ac b #0x7100ce3290
+        L_7100ce33b0: if (x12 == 0) goto L_7100ce34b4; // 7100ce33b0 cbz x12, #0x7100ce34b4
+        x8 = (uint)((((uint)x13) >> 3)); // 7100ce33b4 lsr w8, w13, #3
+        x14 = (ulong)(unchecked(x14 - x8)); // 7100ce33b8 sub x14, x14, x8
+        { ulong _a = x14, _b = x2, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 7100ce33bc cmp x14, x2
+        x8 = (uint)(!c ? ((uint)x12) : ((uint)x8)); // 7100ce33c0 csel w8, w12, w8, lo
+        x16 = (uint)(!c ? 1U : 0U); // 7100ce33c4 cset w16, lo
+        x13 = (uint)(unchecked(((uint)x13) - (((uint)x8) << 3))); // 7100ce33c8 sub w13, w13, w8, lsl #3
+        goto L_7100ce3364; // 7100ce33cc b #0x7100ce3364
+        L_7100ce33d0: x16 = (ulong)((x8 << (int)(x13 & 63))); // 7100ce33d0 lsl x16, x8, x13
+        x16 = (ulong)((x16 >> (int)(x10 & 63))); // 7100ce33d4 lsr x16, x16, x10
+        x16 = (ulong)(unchecked(x9 + (x16 << 2))); // 7100ce33d8 add x16, x9, x16, lsl #2
+        _ea = (x16 + 0x0UL); x17 = (uint)(*(ushort*)_ea); // 7100ce33dc ldrh w17, [x16]
+        _ea = (x0 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x17); // 7100ce33e0 strh w17, [x0]
+        _ea = (x16 + 0x2UL); x17 = (uint)(*(byte*)_ea); // 7100ce33e4 ldrb w17, [x16, #2]
+        _ea = (x16 + 0x3UL); x16 = (uint)(*(byte*)_ea); // 7100ce33e8 ldrb w16, [x16, #3]
+        x13 = (uint)(unchecked(((uint)x13) + ((uint)x17))); // 7100ce33ec add w13, w13, w17
+        x0 = (ulong)(unchecked(x0 + x16)); // 7100ce33f0 add x0, x0, x16
+        goto L_7100ce3388; // 7100ce33f4 b #0x7100ce3388
+        L_7100ce33f8: x3 = (ulong)(0xffffffffffffffffUL); // 7100ce33f8 mov x3, #-1
+        goto L_7100ce34fc; // 7100ce33fc b #0x7100ce34fc
+        L_7100ce3400: x3 = (ulong)(0xffffffffffffffb8UL); // 7100ce3400 mov x3, #-0x48
+        goto L_7100ce34fc; // 7100ce3404 b #0x7100ce34fc
+        L_7100ce3408: _ea = (x2 + 0x0UL); x8 = (uint)(*(byte*)_ea); // 7100ce3408 ldrb w8, [x2]
+        x9 = (ulong)(unchecked(x3 - 0x2UL)); // 7100ce340c sub x9, x3, #2
+        { ulong _a = x9, _b = 0x5UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 7100ce3410 cmp x9, #5
+        if ((c && !z)) goto L_7100ce3460; // 7100ce3414 b.hi #0x7100ce3460
+        x10 = (ulong)((ulong)(Ro + Ro_7103842000)); // 7100ce3418 adrp x10, #0x7103842000
+        x10 = (ulong)(unchecked(x10 + 0x3a6UL)); // 7100ce341c add x10, x10, #0x3a6
+        x11 = (ulong)(0x7100ce3430UL); // 7100ce3420 adr x11, #0x7100ce3430
+        _ea = (x10 + x9); x12 = (uint)(*(byte*)_ea); // 7100ce3424 ldrb w12, [x10, x9]
+        x11 = (ulong)(unchecked(x11 + (x12 << 2))); // 7100ce3428 add x11, x11, x12, lsl #2
+        switch (x11) { case 0x7100ce3430UL: goto L_7100ce3430; case 0x7100ce3438UL: goto L_7100ce3438; case 0x7100ce3440UL: goto L_7100ce3440; case 0x7100ce3448UL: goto L_7100ce3448; case 0x7100ce3450UL: goto L_7100ce3450; case 0x7100ce3458UL: goto L_7100ce3458; default: throw new ResourceLoadException("mc: jump out of table at 0x7100ce342c (corrupt stream; the exe would run garbage)"); } // 7100ce342c br x11
+        L_7100ce3430: _ea = (x2 + 0x6UL); x9 = (uint)(*(byte*)_ea); // 7100ce3430 ldrb w9, [x2, #6]
+        x8 = (ulong)((x8 & 0xff00ffffffffffffUL) | ((x9 & 0xffUL) << 48)); // 7100ce3434 bfi x8, x9, #0x30, #8
+        L_7100ce3438: _ea = (x2 + 0x5UL); x9 = (uint)(*(byte*)_ea); // 7100ce3438 ldrb w9, [x2, #5]
+        x8 = (ulong)(unchecked(x8 + (x9 << 40))); // 7100ce343c add x8, x8, x9, lsl #40
+        L_7100ce3440: _ea = (x2 + 0x4UL); x9 = (uint)(*(byte*)_ea); // 7100ce3440 ldrb w9, [x2, #4]
+        x8 = (ulong)(unchecked(x8 + (x9 << 32))); // 7100ce3444 add x8, x8, x9, lsl #32
+        L_7100ce3448: _ea = (x2 + 0x3UL); x9 = (uint)(*(byte*)_ea); // 7100ce3448 ldrb w9, [x2, #3]
+        x8 = (ulong)(unchecked(x8 + (x9 << 24))); // 7100ce344c add x8, x8, x9, lsl #24
+        L_7100ce3450: _ea = (x2 + 0x2UL); x9 = (uint)(*(byte*)_ea); // 7100ce3450 ldrb w9, [x2, #2]
+        x8 = (ulong)(unchecked(x8 + (x9 << 16))); // 7100ce3454 add x8, x8, x9, lsl #16
+        L_7100ce3458: _ea = (x2 + 0x1UL); x9 = (uint)(*(byte*)_ea); // 7100ce3458 ldrb w9, [x2, #1]
+        x8 = (ulong)(unchecked(x8 + (x9 << 8))); // 7100ce345c add x8, x8, x9, lsl #8
+        L_7100ce3460: x9 = (ulong)(unchecked(x3 + x2)); // 7100ce3460 add x9, x3, x2
+        _ea = (x9 - 0x1UL); x9 = (uint)(*(byte*)_ea); // 7100ce3464 ldurb w9, [x9, #-1]
+        if (((uint)x9) == 0) goto L_7100ce3480; // 7100ce3468 cbz w9, #0x7100ce3480
+        x9 = (uint)(BitOperations.LeadingZeroCount(((uint)x9))); // 7100ce346c clz w9, w9
+        x12 = (ulong)(0UL); // 7100ce3470 mov x12, xzr
+        x9 = (uint)(unchecked(((uint)x9) - (((uint)x3) << 3))); // 7100ce3474 sub w9, w9, w3, lsl #3
+        x13 = (uint)(unchecked(((uint)x9) + 0x29U)); // 7100ce3478 add w13, w9, #0x29
+        goto L_7100ce325c; // 7100ce347c b #0x7100ce325c
+        L_7100ce3480: x3 = (ulong)(0xffffffffffffffecUL); // 7100ce3480 mov x3, #-0x14
+        goto L_7100ce34fc; // 7100ce3484 b #0x7100ce34fc
+        L_7100ce3488: x15 = (ulong)(unchecked(x11 - 0x2UL)); // 7100ce3488 sub x15, x11, #2
+        goto L_7100ce34b4; // 7100ce348c b #0x7100ce34b4
+        L_7100ce3490: x12 = (ulong)((x8 << (int)(x13 & 63))); // 7100ce3490 lsl x12, x8, x13
+        x12 = (ulong)((x12 >> (int)(x10 & 63))); // 7100ce3494 lsr x12, x12, x10
+        x12 = (ulong)(unchecked(x9 + (x12 << 2))); // 7100ce3498 add x12, x9, x12, lsl #2
+        _ea = (x12 + 0x0UL); x16 = (uint)(*(ushort*)_ea); // 7100ce349c ldrh w16, [x12]
+        _ea = (x0 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x16); // 7100ce34a0 strh w16, [x0]
+        _ea = (x12 + 0x2UL); x16 = (uint)(*(byte*)_ea); // 7100ce34a4 ldrb w16, [x12, #2]
+        _ea = (x12 + 0x3UL); x12 = (uint)(*(byte*)_ea); // 7100ce34a8 ldrb w12, [x12, #3]
+        x13 = (uint)(unchecked(((uint)x13) + ((uint)x16))); // 7100ce34ac add w13, w13, w16
+        x0 = (ulong)(unchecked(x0 + x12)); // 7100ce34b0 add x0, x0, x12
+        L_7100ce34b4: { ulong _a = x0, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 7100ce34b4 cmp x0, x15
+        if ((!c || z)) goto L_7100ce3490; // 7100ce34b8 b.ls #0x7100ce3490
+        { ulong _a = x0, _b = x11, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 7100ce34bc cmp x0, x11
+        if (c) goto L_7100ce34ec; // 7100ce34c0 b.hs #0x7100ce34ec
+        x8 = (ulong)((x8 << (int)(x13 & 63))); // 7100ce34c4 lsl x8, x8, x13
+        x8 = (ulong)((x8 >> (int)(x10 & 63))); // 7100ce34c8 lsr x8, x8, x10
+        x8 = (ulong)(unchecked(x9 + (x8 << 2))); // 7100ce34cc add x8, x9, x8, lsl #2
+        _ea = (x8 + 0x0UL); x9 = (uint)(*(byte*)_ea); // 7100ce34d0 ldrb w9, [x8]
+        _ea = (x0 + 0x0UL); *(byte*)_ea = (byte)((uint)x9); // 7100ce34d4 strb w9, [x0]
+        _ea = (x8 + 0x3UL); x9 = (uint)(*(byte*)_ea); // 7100ce34d8 ldrb w9, [x8, #3]
+        { uint _a = ((uint)x9), _b = 0x1U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 7100ce34dc cmp w9, #1
+        if (!z) goto L_7100ce3504; // 7100ce34e0 b.ne #0x7100ce3504
+        _ea = (x8 + 0x2UL); x8 = (uint)(*(byte*)_ea); // 7100ce34e4 ldrb w8, [x8, #2]
+        x13 = (uint)(unchecked(((uint)x13) + ((uint)x8))); // 7100ce34e8 add w13, w13, w8
+        L_7100ce34ec: { uint _a = ((uint)x13), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 7100ce34ec cmp w13, #0x40
+        x8 = (ulong)(0xffffffffffffffecUL); // 7100ce34f0 mov x8, #-0x14
+        if (z) { ulong _a = x14, _b = x2, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 7100ce34f4 ccmp x14, x2, #0, eq
+        x3 = (ulong)(!z ? x8 : x1); // 7100ce34f8 csel x3, x8, x1, ne
+        L_7100ce34fc: x0 = (ulong)(x3); // 7100ce34fc mov x0, x3
+        goto Ret; // 7100ce3500 ret 
+        L_7100ce3504: { uint _a = ((uint)x13), _b = 0x3fU, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 7100ce3504 cmp w13, #0x3f
+        if ((c && !z)) goto L_7100ce34ec; // 7100ce3508 b.hi #0x7100ce34ec
+        _ea = (x8 + 0x2UL); x8 = (uint)(*(byte*)_ea); // 7100ce350c ldrb w8, [x8, #2]
+        x9 = (uint)(0x40U); // 7100ce3510 mov w9, #0x40
+        x8 = (uint)(unchecked(((uint)x13) + ((uint)x8))); // 7100ce3514 add w8, w13, w8
+        { uint _a = ((uint)x8), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 7100ce3518 cmp w8, #0x40
+        x13 = (uint)(!c ? ((uint)x8) : ((uint)x9)); // 7100ce351c csel w13, w8, w9, lo
+        goto L_7100ce34ec; // 7100ce3520 b #0x7100ce34ec
     Ret:
-        R[4] = x4; R[8] = x8; R[96] = A64.PackNzcv(n, z, c, v);
+        R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[8] = x8; R[9] = x9; R[10] = x10; R[11] = x11; R[12] = x12; R[13] = x13; R[14] = x14; R[15] = x15; R[16] = x16; R[17] = x17; R[18] = x18; R[96] = A64.PackNzcv(n, z, c, v);
     }
 
     /// <summary>Lifted from 0x7100ce3230 (189 instructions).</summary>
@@ -35887,6 +36207,86 @@ internal sealed unsafe partial class McMachine
         goto Ret; // 7100ef65b4 ret 
     Ret:
         R[0] = x0; R[96] = A64.PackNzcv(n, z, c, v);
+    }
+
+    /// <summary>Lifted from 0x7100f8c320 (69 instructions).</summary>
+    private void F_7100f8c320(ulong* R)
+    {
+        ulong sp, x0, x1, x2, x3, x4, x8, x9, x19, x20, x21, x30;
+        bool n, z, c, v; ulong _ea; ulong _t;
+        sp = R[31]; x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x8 = R[8]; x9 = R[9]; x19 = R[19]; x20 = R[20]; x21 = R[21]; x30 = R[30]; A64.UnpackNzcv(R[96], out n, out z, out c, out v);
+        _ea = 0; _t = 0;
+        if (x2 == 0) goto L_7100f8c42c; // 7100f8c320 cbz x2, #0x7100f8c42c
+        { ulong _a = x2, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 7100f8c324 cmp x2, #8
+        if (c) goto L_7100f8c334; // 7100f8c328 b.hs #0x7100f8c334
+        x0 = (uint)(0x1cU); // 7100f8c32c mov w0, #0x1c
+        goto Ret; // 7100f8c330 ret 
+        L_7100f8c334: sp = (ulong)(unchecked(sp - 0x30UL)); // 7100f8c334 sub sp, sp, #0x30
+        _ea = (sp + 0x10UL); *(ulong*)_ea = (ulong)x30; *(ulong*)(_ea + 8) = (ulong)x21; // 7100f8c338 stp x30, x21, [sp, #0x10]
+        _ea = (sp + 0x20UL); *(ulong*)_ea = (ulong)x20; *(ulong*)(_ea + 8) = (ulong)x19; // 7100f8c33c stp x20, x19, [sp, #0x20]
+        x20 = (ulong)(x0); // 7100f8c340 mov x20, x0
+        x0 = (ulong)((ulong)(Ro + Ro_71041da000)); // 7100f8c344 adrp x0, #0x71041da000
+        x0 = (ulong)(unchecked(x0 + 0xa00UL)); // 7100f8c348 add x0, x0, #0xa00
+        x19 = (ulong)(x1); // 7100f8c34c mov x19, x1
+        x21 = (uint)(0x2U); // 7100f8c350 mov w21, #2
+        x21 = (uint)((((uint)x21) & 0xffffU) | 0x80000000U); // 7100f8c354 movk w21, #0x8000, lsl #16
+        {  } x30 = 0x7100f8c35cUL; // 7100f8c358 bl #0x7102b17380
+        _ea = (x19 + 0x0UL); x8 = (uint)(*(ushort*)_ea); // 7100f8c35c ldrh w8, [x19]
+        x9 = (uint)((((uint)x8) & 0x3U)); // 7100f8c360 and w9, w8, #3
+        x0 = (uint)((((uint)x8) >> 2)); // 7100f8c364 lsr w0, w8, #2
+        { uint _a = ((uint)x9), _b = 0x3U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 7100f8c368 cmp w9, #3
+        _ea = (sp + 0x8UL); *(uint*)_ea = (uint)((uint)x9); *(uint*)(_ea + 4) = (uint)((uint)x0); // 7100f8c36c stp w9, w0, [sp, #8]
+        if (!z) goto L_7100f8c380; // 7100f8c370 b.ne #0x7100f8c380
+        x8 = (uint)(0x5U); // 7100f8c374 mov w8, #5
+        x2 = (ulong)((x21 | x8)); // 7100f8c378 orr x2, x21, x8
+        goto L_7100f8c400; // 7100f8c37c b #0x7100f8c400
+        L_7100f8c380: x30 = 0x7100f8c384UL; R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[8] = x8; R[9] = x9; R[19] = x19; R[20] = x20; R[21] = x21; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v); F_710009a670(R); sp = R[31]; x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x8 = R[8]; x9 = R[9]; x19 = R[19]; x20 = R[20]; x21 = R[21]; x30 = R[30]; A64.UnpackNzcv(R[96], out n, out z, out c, out v); // 7100f8c380 bl #0x710009a670
+        if ((((ulong)((uint)x0) >> 0) & 1) == 0) goto L_7100f8c3fc; // 7100f8c384 tbz w0, #0, #0x7100f8c3fc
+        x3 = (ulong)(unchecked(x19 + 0x2UL)); // 7100f8c388 add x3, x19, #2
+        x0 = (ulong)(sp); // 7100f8c38c mov x0, sp
+        x1 = (ulong)(unchecked(sp + 0x8UL)); // 7100f8c390 add x1, sp, #8
+        x2 = (ulong)(x20); // 7100f8c394 mov x2, x20
+        x4 = (uint)(0x6U); // 7100f8c398 mov w4, #6
+        x30 = 0x7100f8c3a0UL; R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[8] = x8; R[9] = x9; R[19] = x19; R[20] = x20; R[21] = x21; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v); F_7100083030(R); sp = R[31]; x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x8 = R[8]; x9 = R[9]; x19 = R[19]; x20 = R[20]; x21 = R[21]; x30 = R[30]; A64.UnpackNzcv(R[96], out n, out z, out c, out v); // 7100f8c39c bl #0x7100083030
+        x2 = (ulong)(x0); // 7100f8c3a0 mov x2, x0
+        x8 = (ulong)((x0 >> 31)); // 7100f8c3a4 lsr x8, x0, #0x1f
+        if (x8 != 0) goto L_7100f8c3d0; // 7100f8c3a8 cbnz x8, #0x7100f8c3d0
+        x1 = (ulong)(unchecked(x19 + 0x8UL)); // 7100f8c3ac add x1, x19, #8
+        L_7100f8c3b0: if (x2 == 0) goto L_7100f8c418; // 7100f8c3b0 cbz x2, #0x7100f8c418
+        _ea = (sp + 0x0UL); x0 = (ulong)(*(ulong*)_ea); // 7100f8c3b4 ldr x0, [sp]
+        x19 = (ulong)(unchecked(x1 + x2)); // 7100f8c3b8 add x19, x1, x2
+        x30 = 0x7100f8c3c0UL; R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[8] = x8; R[9] = x9; R[19] = x19; R[20] = x20; R[21] = x21; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v); F_71010cb160(R); sp = R[31]; x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x8 = R[8]; x9 = R[9]; x19 = R[19]; x20 = R[20]; x21 = R[21]; x30 = R[30]; A64.UnpackNzcv(R[96], out n, out z, out c, out v); // 7100f8c3bc bl #0x71010cb160
+        x2 = (ulong)(x0); // 7100f8c3c0 mov x2, x0
+        x8 = (ulong)((x0 >> 31)); // 7100f8c3c4 lsr x8, x0, #0x1f
+        x1 = (ulong)(x19); // 7100f8c3c8 mov x1, x19
+        if (x8 == 0) goto L_7100f8c3b0; // 7100f8c3cc cbz x8, #0x7100f8c3b0
+        L_7100f8c3d0: x8 = (ulong)(unchecked(x21 + 0x1UL)); // 7100f8c3d0 add x8, x21, #1
+        { ulong _a = x2, _b = x8, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 7100f8c3d4 cmp x2, x8
+        if ((c && !z)) goto L_7100f8c400; // 7100f8c3d8 b.hi #0x7100f8c400
+        { ulong _a = x2, _b = x21, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 7100f8c3dc cmp x2, x21
+        x8 = (uint)(0x2U); // 7100f8c3e0 mov w8, #2
+        x9 = (uint)(0x1cU); // 7100f8c3e4 mov w9, #0x1c
+        x0 = (uint)(z ? ((uint)x9) : ((uint)x8)); // 7100f8c3e8 csel w0, w9, w8, eq
+        _ea = (sp + 0x20UL); x20 = (ulong)(*(ulong*)_ea); x19 = (ulong)(*(ulong*)(_ea + 8)); // 7100f8c3ec ldp x20, x19, [sp, #0x20]
+        _ea = (sp + 0x10UL); x30 = (ulong)(*(ulong*)_ea); x21 = (ulong)(*(ulong*)(_ea + 8)); // 7100f8c3f0 ldp x30, x21, [sp, #0x10]
+        sp = (ulong)(unchecked(sp + 0x30UL)); // 7100f8c3f4 add sp, sp, #0x30
+        goto Ret; // 7100f8c3f8 ret 
+        L_7100f8c3fc: x2 = (ulong)(unchecked(x21 + 0x6UL)); // 7100f8c3fc add x2, x21, #6
+        L_7100f8c400: x8 = (uint)(0x7ffffffcU); // 7100f8c400 mov w8, #0x7ffffffc
+        x0 = (uint)(unchecked(((uint)x2) + ((uint)x8))); // 7100f8c404 add w0, w2, w8
+        _ea = (sp + 0x20UL); x20 = (ulong)(*(ulong*)_ea); x19 = (ulong)(*(ulong*)(_ea + 8)); // 7100f8c408 ldp x20, x19, [sp, #0x20]
+        _ea = (sp + 0x10UL); x30 = (ulong)(*(ulong*)_ea); x21 = (ulong)(*(ulong*)(_ea + 8)); // 7100f8c40c ldp x30, x21, [sp, #0x10]
+        sp = (ulong)(unchecked(sp + 0x30UL)); // 7100f8c410 add sp, sp, #0x30
+        goto Ret; // 7100f8c414 ret 
+        L_7100f8c418: x0 = (uint)(0U); // 7100f8c418 mov w0, wzr
+        _ea = (sp + 0x20UL); x20 = (ulong)(*(ulong*)_ea); x19 = (ulong)(*(ulong*)(_ea + 8)); // 7100f8c41c ldp x20, x19, [sp, #0x20]
+        _ea = (sp + 0x10UL); x30 = (ulong)(*(ulong*)_ea); x21 = (ulong)(*(ulong*)(_ea + 8)); // 7100f8c420 ldp x30, x21, [sp, #0x10]
+        sp = (ulong)(unchecked(sp + 0x30UL)); // 7100f8c424 add sp, sp, #0x30
+        goto Ret; // 7100f8c428 ret 
+        L_7100f8c42c: x0 = (uint)(0U); // 7100f8c42c mov w0, wzr
+        goto Ret; // 7100f8c430 ret 
+    Ret:
+        R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[8] = x8; R[9] = x9; R[19] = x19; R[20] = x20; R[21] = x21; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v);
     }
 
     /// <summary>Lifted from 0x71010cb160 (80 instructions).</summary>
@@ -37063,29 +37463,2094 @@ internal sealed unsafe partial class McMachine
         R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[8] = x8; R[9] = x9; R[10] = x10; R[11] = x11; R[12] = x12; R[13] = x13; R[14] = x14; R[15] = x15; R[16] = x16; R[17] = x17; R[18] = x18; R[19] = x19; R[20] = x20; R[21] = x21; R[22] = x22; R[23] = x23; R[24] = x24; R[25] = x25; R[26] = x26; R[27] = x27; R[28] = x28; R[29] = x29; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v);
     }
 
-    /// <summary>Lifted from 0x71021cc8d0 (4 instructions).</summary>
+    /// <summary>Lifted from 0x71021cc8d0 (1937 instructions).</summary>
     private void F_71021cc8d0(ulong* R)
     {
-        ulong x4, x8;
+        ulong sp, x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x30;
         bool n, z, c, v; ulong _ea; ulong _t;
-        x4 = R[4]; x8 = R[8]; A64.UnpackNzcv(R[96], out n, out z, out c, out v);
+        sp = R[31]; x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x5 = R[5]; x6 = R[6]; x7 = R[7]; x8 = R[8]; x9 = R[9]; x10 = R[10]; x11 = R[11]; x12 = R[12]; x13 = R[13]; x14 = R[14]; x15 = R[15]; x16 = R[16]; x17 = R[17]; x18 = R[18]; x19 = R[19]; x20 = R[20]; x21 = R[21]; x22 = R[22]; x23 = R[23]; x24 = R[24]; x25 = R[25]; x26 = R[26]; x27 = R[27]; x28 = R[28]; x29 = R[29]; x30 = R[30]; A64.UnpackNzcv(R[96], out n, out z, out c, out v);
         _ea = 0; _t = 0;
-        _ea = (x4 + 0x1UL); x8 = (uint)(*(byte*)_ea); // 71021cc8d0 ldrb w8, [x4, #1]
+        goto L_71021cc8d0; // entry
+        L_71007bfd30: sp = (ulong)(unchecked(sp - 0x80UL)); // 71007bfd30 sub sp, sp, #0x80
+        _ea = (sp + 0x20UL); *(ulong*)_ea = (ulong)x29; *(ulong*)(_ea + 8) = (ulong)x30; // 71007bfd34 stp x29, x30, [sp, #0x20]
+        _ea = (sp + 0x30UL); *(ulong*)_ea = (ulong)x28; *(ulong*)(_ea + 8) = (ulong)x27; // 71007bfd38 stp x28, x27, [sp, #0x30]
+        _ea = (sp + 0x40UL); *(ulong*)_ea = (ulong)x26; *(ulong*)(_ea + 8) = (ulong)x25; // 71007bfd3c stp x26, x25, [sp, #0x40]
+        _ea = (sp + 0x50UL); *(ulong*)_ea = (ulong)x24; *(ulong*)(_ea + 8) = (ulong)x23; // 71007bfd40 stp x24, x23, [sp, #0x50]
+        _ea = (sp + 0x60UL); *(ulong*)_ea = (ulong)x22; *(ulong*)(_ea + 8) = (ulong)x21; // 71007bfd44 stp x22, x21, [sp, #0x60]
+        _ea = (sp + 0x70UL); *(ulong*)_ea = (ulong)x20; *(ulong*)(_ea + 8) = (ulong)x19; // 71007bfd48 stp x20, x19, [sp, #0x70]
+        { ulong _a = x3, _b = 0xaUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007bfd4c cmp x3, #0xa
+        if (!c) goto L_71007c099c; // 71007bfd50 b.lo #0x71007c099c
+        _ea = (x2 + 0x0UL); x10 = (uint)(*(ushort*)_ea); // 71007bfd54 ldrh w10, [x2]
+        x8 = (ulong)(x0); // 71007bfd58 mov x8, x0
+        _ea = (x2 + 0x2UL); x11 = (uint)(*(ushort*)_ea); // 71007bfd5c ldrh w11, [x2, #2]
+        x9 = (ulong)(unchecked(x10 + x11)); // 71007bfd60 add x9, x10, x11
+        _ea = (x2 + 0x4UL); x12 = (uint)(*(ushort*)_ea); // 71007bfd64 ldrh w12, [x2, #4]
+        x9 = (ulong)(unchecked(x9 + x12)); // 71007bfd68 add x9, x9, x12
+        x9 = (ulong)(unchecked(x9 + 0x6UL)); // 71007bfd6c add x9, x9, #6
+        { ulong _a = x3, _b = x9, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x0 = (ulong)(_t); // 71007bfd70 subs x0, x3, x9
+        if (!c) goto L_71007c099c; // 71007bfd74 b.lo #0x71007c099c
+        if (((uint)x10) == 0) goto L_71007c07b4; // 71007bfd78 cbz w10, #0x71007c07b4
+        _ea = (x4 + 0x2UL); x6 = (uint)(*(ushort*)_ea); // 71007bfd7c ldrh w6, [x4, #2]
+        x30 = (ulong)(x1); // 71007bfd80 mov x30, x1
+        x13 = (ulong)(unchecked(x2 + 0x6UL)); // 71007bfd84 add x13, x2, #6
+        { uint _a = ((uint)x10), _b = 0x8U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007bfd88 cmp w10, #8
+        if (!c) goto L_71007c07bc; // 71007bfd8c b.lo #0x71007c07bc
+        x9 = (ulong)(unchecked(x10 + x13)); // 71007bfd90 add x9, x10, x13
+        _ea = (x9 - 0x1UL); x14 = (uint)(*(byte*)_ea); // 71007bfd94 ldurb w14, [x9, #-1]
+        if (((uint)x14) == 0) goto L_71007c07ac; // 71007bfd98 cbz w14, #0x71007c07ac
+        x9 = (ulong)(unchecked(x10 - 0x2UL)); // 71007bfd9c sub x9, x10, #2
+        x14 = (uint)(BitOperations.LeadingZeroCount(((uint)x14))); // 71007bfda0 clz w14, w14
+        x21 = (uint)(unchecked(((uint)x14) - 0x17U)); // 71007bfda4 sub w21, w14, #0x17
+        _ea = (x2 + x9); x3 = (ulong)(*(ulong*)_ea); // 71007bfda8 ldr x3, [x2, x9]
+        L_71007bfdac: if (((uint)x11) == 0) goto L_71007c07b4; // 71007bfdac cbz w11, #0x71007c07b4
+        x10 = (ulong)(unchecked(x13 + x10)); // 71007bfdb0 add x10, x13, x10
+        { uint _a = ((uint)x11), _b = 0x8U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007bfdb4 cmp w11, #8
+        if (!c) goto L_71007c0834; // 71007bfdb8 b.lo #0x71007c0834
+        x13 = (ulong)(unchecked(x11 + x10)); // 71007bfdbc add x13, x11, x10
+        _ea = (x13 - 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007bfdc0 ldurb w13, [x13, #-1]
+        if (((uint)x13) == 0) goto L_71007c07ac; // 71007bfdc4 cbz w13, #0x71007c07ac
+        x18 = (ulong)(unchecked(x11 - 0x8UL)); // 71007bfdc8 sub x18, x11, #8
+        x13 = (uint)(BitOperations.LeadingZeroCount(((uint)x13))); // 71007bfdcc clz w13, w13
+        x22 = (uint)(unchecked(((uint)x13) - 0x17U)); // 71007bfdd0 sub w22, w13, #0x17
+        _ea = (x10 + x18); x17 = (ulong)(*(ulong*)_ea); // 71007bfdd4 ldr x17, [x10, x18]
+        L_71007bfdd8: if (((uint)x12) == 0) goto L_71007c07b4; // 71007bfdd8 cbz w12, #0x71007c07b4
+        x11 = (ulong)(unchecked(x10 + x11)); // 71007bfddc add x11, x10, x11
+        { uint _a = ((uint)x12), _b = 0x8U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007bfde0 cmp w12, #8
+        if (!c) goto L_71007c08ac; // 71007bfde4 b.lo #0x71007c08ac
+        x13 = (ulong)(unchecked(x12 + x11)); // 71007bfde8 add x13, x12, x11
+        _ea = (x13 - 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007bfdec ldurb w13, [x13, #-1]
+        if (((uint)x13) == 0) goto L_71007c07ac; // 71007bfdf0 cbz w13, #0x71007c07ac
+        x16 = (ulong)(unchecked(x12 - 0x8UL)); // 71007bfdf4 sub x16, x12, #8
+        x13 = (uint)(BitOperations.LeadingZeroCount(((uint)x13))); // 71007bfdf8 clz w13, w13
+        x19 = (uint)(unchecked(((uint)x13) - 0x17U)); // 71007bfdfc sub w19, w13, #0x17
+        _ea = (x11 + x16); x15 = (ulong)(*(ulong*)_ea); // 71007bfe00 ldr x15, [x11, x16]
+        L_71007bfe04: if (x0 == 0) goto L_71007c07b4; // 71007bfe04 cbz x0, #0x71007c07b4
+        x12 = (ulong)(unchecked(x11 + x12)); // 71007bfe08 add x12, x11, x12
+        { ulong _a = x0, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x14 = (ulong)(_t); // 71007bfe0c subs x14, x0, #8
+        if (!c) goto L_71007c0924; // 71007bfe10 b.lo #0x71007c0924
+        x13 = (ulong)(unchecked(x0 + x12)); // 71007bfe14 add x13, x0, x12
+        _ea = (x13 - 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007bfe18 ldurb w1, [x13, #-1]
+        if (((uint)x1) == 0) goto L_71007c07ac; // 71007bfe1c cbz w1, #0x71007c07ac
+        { ulong _a = x0, _b = 0x78UL, _r = unchecked(_a + _b); n = (long)_r < 0; z = _r == 0; c = _r < _a; v = ((~(_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007bfe20 cmn x0, #0x78
+        if ((c && !z)) goto L_71007c0618; // 71007bfe24 b.hi #0x71007c0618
+        _ea = (x12 + x14); x13 = (ulong)(*(ulong*)_ea); // 71007bfe28 ldr x13, [x12, x14]
+        x0 = (uint)(BitOperations.LeadingZeroCount(((uint)x1))); // 71007bfe2c clz w0, w1
+        x7 = (uint)(unchecked(((uint)x0) - 0x17U)); // 71007bfe30 sub w7, w0, #0x17
+        L_71007bfe34: x0 = (ulong)(unchecked(x30 + 0x3UL)); // 71007bfe34 add x0, x30, #3
+        { uint _a = ((uint)x21), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007bfe38 cmp w21, #0x40
+        if ((c && !z)) goto L_71007c09a4; // 71007bfe3c b.hi #0x71007c09a4
+        { ulong _a = x9, _b = 0xeUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007bfe40 cmp x9, #0xe
+        if ((n != v)) goto L_71007c06dc; // 71007bfe44 b.lt #0x71007c06dc
+        x1 = (uint)((((uint)x21) >> 3)); // 71007bfe48 lsr w1, w21, #3
+        x5 = (uint)(0U); // 71007bfe4c mov w5, wzr
+        x21 = (uint)((((uint)x21) & 0x7U)); // 71007bfe50 and w21, w21, #7
+        L_71007bfe54: x9 = (ulong)(unchecked(x9 - x1)); // 71007bfe54 sub x9, x9, x1
+        _ea = (x2 + x9); x3 = (ulong)(*(ulong*)_ea); // 71007bfe58 ldr x3, [x2, x9]
+        L_71007bfe5c: x25 = (ulong)(unchecked(x8 + (x0 >> 2))); // 71007bfe5c add x25, x8, x0, lsr #2
+        { uint _a = ((uint)x22), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007bfe60 cmp w22, #0x40
+        if ((c && !z)) goto L_71007c09ac; // 71007bfe64 b.hi #0x71007c09ac
+        { ulong _a = x18, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007bfe68 cmp x18, #8
+        if ((n != v)) goto L_71007c06f8; // 71007bfe6c b.lt #0x71007c06f8
+        x17 = (uint)((((uint)x22) >> 3)); // 71007bfe70 lsr w17, w22, #3
+        x1 = (uint)(0U); // 71007bfe74 mov w1, wzr
+        x22 = (uint)((((uint)x22) & 0x7U)); // 71007bfe78 and w22, w22, #7
+        L_71007bfe7c: x18 = (ulong)(unchecked(x18 - x17)); // 71007bfe7c sub x18, x18, x17
+        _ea = (x10 + x18); x17 = (ulong)(*(ulong*)_ea); // 71007bfe80 ldr x17, [x10, x18]
+        L_71007bfe84: x24 = (ulong)(unchecked(x25 + (x0 >> 2))); // 71007bfe84 add x24, x25, x0, lsr #2
+        x20 = (uint)((((uint)x1) | ((uint)x5))); // 71007bfe88 orr w20, w1, w5
+        { uint _a = ((uint)x19), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007bfe8c cmp w19, #0x40
+        if ((c && !z)) goto L_71007c09b4; // 71007bfe90 b.hi #0x71007c09b4
+        { ulong _a = x16, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007bfe94 cmp x16, #8
+        if ((n != v)) goto L_71007c070c; // 71007bfe98 b.lt #0x71007c070c
+        x15 = (uint)((((uint)x19) >> 3)); // 71007bfe9c lsr w15, w19, #3
+        x5 = (uint)(0U); // 71007bfea0 mov w5, wzr
+        x19 = (uint)((((uint)x19) & 0x7U)); // 71007bfea4 and w19, w19, #7
+        L_71007bfea8: x16 = (ulong)(unchecked(x16 - x15)); // 71007bfea8 sub x16, x16, x15
+        _ea = (x11 + x16); x15 = (ulong)(*(ulong*)_ea); // 71007bfeac ldr x15, [x11, x16]
+        L_71007bfeb0: x26 = (ulong)(unchecked(x24 + (x0 >> 2))); // 71007bfeb0 add x26, x24, x0, lsr #2
+        x1 = (ulong)(unchecked(x8 + x30)); // 71007bfeb4 add x1, x8, x30
+        x20 = (uint)((((uint)x20) | ((uint)x5))); // 71007bfeb8 orr w20, w20, w5
+        { uint _a = ((uint)x7), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007bfebc cmp w7, #0x40
+        if ((c && !z)) goto L_71007c09bc; // 71007bfec0 b.hi #0x71007c09bc
+        { ulong _a = x14, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007bfec4 cmp x14, #8
+        if ((n != v)) goto L_71007c0720; // 71007bfec8 b.lt #0x71007c0720
+        x13 = (uint)((((uint)x7) >> 3)); // 71007bfecc lsr w13, w7, #3
+        x5 = (uint)(0U); // 71007bfed0 mov w5, wzr
+        x7 = (uint)((((uint)x7) & 0x7U)); // 71007bfed4 and w7, w7, #7
+        L_71007bfed8: x14 = (ulong)(unchecked(x14 - x13)); // 71007bfed8 sub x14, x14, x13
+        _ea = (x12 + x14); x13 = (ulong)(*(ulong*)_ea); // 71007bfedc ldr x13, [x12, x14]
+        L_71007bfee0: x6 = (uint)(unchecked(0U - ((uint)x6))); // 71007bfee0 neg w6, w6
+        x4 = (ulong)(unchecked(x4 + 0x4UL)); // 71007bfee4 add x4, x4, #4
+        x5 = (uint)((((uint)x20) | ((uint)x5))); // 71007bfee8 orr w5, w20, w5
+        x20 = (ulong)(unchecked(x1 - 0x3UL)); // 71007bfeec sub x20, x1, #3
+        _ea = (sp + 0x10UL); *(ulong*)_ea = (ulong)x1; *(ulong*)(_ea + 8) = (ulong)x26; // 71007bfef0 stp x1, x26, [sp, #0x10]
+        x6 = (uint)((((uint)x6) & 0x3fU)); // 71007bfef4 and w6, w6, #0x3f
+        if (((uint)x5) != 0) goto L_71007c07a0; // 71007bfef8 cbnz w5, #0x71007c07a0
+        { ulong _a = x26, _b = x20, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007bfefc cmp x26, x20
+        if (c) goto L_71007c07a0; // 71007bff00 b.hs #0x71007c07a0
+        x0 = (ulong)((x0 >> 2)); // 71007bff04 lsr x0, x0, #2
+        _ea = (sp + 0x8UL); *(ulong*)_ea = (ulong)x30; // 71007bff08 str x30, [sp, #8]
+        x26 = (ulong)(unchecked(x0 + (x0 << 1))); // 71007bff0c add x26, x0, x0, lsl #1
+        x27 = (ulong)((x0 << 1)); // 71007bff10 lsl x27, x0, #1
+        L_71007bff14: x5 = (ulong)((x3 << (int)(x21 & 63))); // 71007bff14 lsl x5, x3, x21
+        x28 = (ulong)(x8); // 71007bff18 mov x28, x8
+        x30 = (ulong)(unchecked(x8 + x0)); // 71007bff1c add x30, x8, x0
+        x5 = (ulong)((x5 >> (int)(x6 & 63))); // 71007bff20 lsr x5, x5, x6
+        x5 = (ulong)(unchecked(x4 + (x5 << 1))); // 71007bff24 add x5, x4, x5, lsl #1
+        x29 = (ulong)(unchecked(x8 + x27)); // 71007bff28 add x29, x8, x27
+        x8 = (ulong)(unchecked(x8 + x26)); // 71007bff2c add x8, x8, x26
+        _ea = (x5 + 0x0UL); x1 = (uint)(*(byte*)_ea); // 71007bff30 ldrb w1, [x5]
+        _ea = (x5 + 0x1UL); x5 = (uint)(*(byte*)_ea); // 71007bff34 ldrb w5, [x5, #1]
+        _ea = (x28 + 0x0UL); *(byte*)_ea = (byte)((uint)x1); // 71007bff38 strb w1, [x28]
+        x1 = (ulong)((x17 << (int)(x22 & 63))); // 71007bff3c lsl x1, x17, x22
+        x5 = (uint)(unchecked(((uint)x21) + ((uint)x5))); // 71007bff40 add w5, w21, w5
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007bff44 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007bff48 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x21 = (uint)(*(byte*)_ea); // 71007bff4c ldrb w21, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007bff50 ldrb w1, [x1, #1]
+        _ea = (x30 + 0x0UL); *(byte*)_ea = (byte)((uint)x21); // 71007bff54 strb w21, [x30]
+        x21 = (ulong)((x15 << (int)(x19 & 63))); // 71007bff58 lsl x21, x15, x19
+        x1 = (uint)(unchecked(((uint)x22) + ((uint)x1))); // 71007bff5c add w1, w22, w1
+        x21 = (ulong)((x21 >> (int)(x6 & 63))); // 71007bff60 lsr x21, x21, x6
+        x21 = (ulong)(unchecked(x4 + (x21 << 1))); // 71007bff64 add x21, x4, x21, lsl #1
+        _ea = (x21 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007bff68 ldrb w22, [x21]
+        _ea = (x21 + 0x1UL); x21 = (uint)(*(byte*)_ea); // 71007bff6c ldrb w21, [x21, #1]
+        x19 = (uint)(unchecked(((uint)x19) + ((uint)x21))); // 71007bff70 add w19, w19, w21
+        x21 = (ulong)((x13 << (int)(x7 & 63))); // 71007bff74 lsl x21, x13, x7
+        _ea = (x29 + 0x0UL); *(byte*)_ea = (byte)((uint)x22); // 71007bff78 strb w22, [x29]
+        x21 = (ulong)((x21 >> (int)(x6 & 63))); // 71007bff7c lsr x21, x21, x6
+        x21 = (ulong)(unchecked(x4 + (x21 << 1))); // 71007bff80 add x21, x4, x21, lsl #1
+        _ea = (x21 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007bff84 ldrb w22, [x21]
+        _ea = (x21 + 0x1UL); x21 = (uint)(*(byte*)_ea); // 71007bff88 ldrb w21, [x21, #1]
+        x7 = (uint)(unchecked(((uint)x7) + ((uint)x21))); // 71007bff8c add w7, w7, w21
+        x21 = (ulong)((x3 << (int)(x5 & 63))); // 71007bff90 lsl x21, x3, x5
+        _ea = (x8 + 0x0UL); *(byte*)_ea = (byte)((uint)x22); // 71007bff94 strb w22, [x8]
+        x21 = (ulong)((x21 >> (int)(x6 & 63))); // 71007bff98 lsr x21, x21, x6
+        x21 = (ulong)(unchecked(x4 + (x21 << 1))); // 71007bff9c add x21, x4, x21, lsl #1
+        _ea = (x21 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007bffa0 ldrb w22, [x21]
+        _ea = (x21 + 0x1UL); x21 = (uint)(*(byte*)_ea); // 71007bffa4 ldrb w21, [x21, #1]
+        x5 = (uint)(unchecked(((uint)x5) + ((uint)x21))); // 71007bffa8 add w5, w5, w21
+        x21 = (ulong)((x17 << (int)(x1 & 63))); // 71007bffac lsl x21, x17, x1
+        _ea = (x28 + 0x1UL); *(byte*)_ea = (byte)((uint)x22); // 71007bffb0 strb w22, [x28, #1]
+        x21 = (ulong)((x21 >> (int)(x6 & 63))); // 71007bffb4 lsr x21, x21, x6
+        x21 = (ulong)(unchecked(x4 + (x21 << 1))); // 71007bffb8 add x21, x4, x21, lsl #1
+        _ea = (x21 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007bffbc ldrb w22, [x21]
+        _ea = (x21 + 0x1UL); x21 = (uint)(*(byte*)_ea); // 71007bffc0 ldrb w21, [x21, #1]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x21))); // 71007bffc4 add w1, w1, w21
+        x21 = (ulong)((x15 << (int)(x19 & 63))); // 71007bffc8 lsl x21, x15, x19
+        _ea = (x30 + 0x1UL); *(byte*)_ea = (byte)((uint)x22); // 71007bffcc strb w22, [x30, #1]
+        x21 = (ulong)((x21 >> (int)(x6 & 63))); // 71007bffd0 lsr x21, x21, x6
+        x21 = (ulong)(unchecked(x4 + (x21 << 1))); // 71007bffd4 add x21, x4, x21, lsl #1
+        _ea = (x21 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007bffd8 ldrb w22, [x21]
+        _ea = (x21 + 0x1UL); x21 = (uint)(*(byte*)_ea); // 71007bffdc ldrb w21, [x21, #1]
+        x19 = (uint)(unchecked(((uint)x19) + ((uint)x21))); // 71007bffe0 add w19, w19, w21
+        x21 = (ulong)((x13 << (int)(x7 & 63))); // 71007bffe4 lsl x21, x13, x7
+        _ea = (x29 + 0x1UL); *(byte*)_ea = (byte)((uint)x22); // 71007bffe8 strb w22, [x29, #1]
+        x21 = (ulong)((x21 >> (int)(x6 & 63))); // 71007bffec lsr x21, x21, x6
+        x21 = (ulong)(unchecked(x4 + (x21 << 1))); // 71007bfff0 add x21, x4, x21, lsl #1
+        _ea = (x21 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007bfff4 ldrb w22, [x21]
+        _ea = (x21 + 0x1UL); x21 = (uint)(*(byte*)_ea); // 71007bfff8 ldrb w21, [x21, #1]
+        x7 = (uint)(unchecked(((uint)x7) + ((uint)x21))); // 71007bfffc add w7, w7, w21
+        x21 = (ulong)((x3 << (int)(x5 & 63))); // 71007c0000 lsl x21, x3, x5
+        _ea = (x8 + 0x1UL); *(byte*)_ea = (byte)((uint)x22); // 71007c0004 strb w22, [x8, #1]
+        x21 = (ulong)((x21 >> (int)(x6 & 63))); // 71007c0008 lsr x21, x21, x6
+        x21 = (ulong)(unchecked(x4 + (x21 << 1))); // 71007c000c add x21, x4, x21, lsl #1
+        _ea = (x21 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007c0010 ldrb w22, [x21]
+        _ea = (x21 + 0x1UL); x21 = (uint)(*(byte*)_ea); // 71007c0014 ldrb w21, [x21, #1]
+        x5 = (uint)(unchecked(((uint)x5) + ((uint)x21))); // 71007c0018 add w5, w5, w21
+        x21 = (ulong)((x17 << (int)(x1 & 63))); // 71007c001c lsl x21, x17, x1
+        _ea = (x28 + 0x2UL); *(byte*)_ea = (byte)((uint)x22); // 71007c0020 strb w22, [x28, #2]
+        x21 = (ulong)((x21 >> (int)(x6 & 63))); // 71007c0024 lsr x21, x21, x6
+        x21 = (ulong)(unchecked(x4 + (x21 << 1))); // 71007c0028 add x21, x4, x21, lsl #1
+        _ea = (x21 + 0x0UL); x23 = (uint)(*(byte*)_ea); // 71007c002c ldrb w23, [x21]
+        _ea = (x21 + 0x1UL); x21 = (uint)(*(byte*)_ea); // 71007c0030 ldrb w21, [x21, #1]
+        x22 = (uint)(unchecked(((uint)x1) + ((uint)x21))); // 71007c0034 add w22, w1, w21
+        x1 = (ulong)((x15 << (int)(x19 & 63))); // 71007c0038 lsl x1, x15, x19
+        _ea = (x30 + 0x2UL); *(byte*)_ea = (byte)((uint)x23); // 71007c003c strb w23, [x30, #2]
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c0040 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c0044 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x21 = (uint)(*(byte*)_ea); // 71007c0048 ldrb w21, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c004c ldrb w1, [x1, #1]
+        x19 = (uint)(unchecked(((uint)x19) + ((uint)x1))); // 71007c0050 add w19, w19, w1
+        x1 = (ulong)((x13 << (int)(x7 & 63))); // 71007c0054 lsl x1, x13, x7
+        _ea = (x29 + 0x2UL); *(byte*)_ea = (byte)((uint)x21); // 71007c0058 strb w21, [x29, #2]
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c005c lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c0060 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x21 = (uint)(*(byte*)_ea); // 71007c0064 ldrb w21, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0068 ldrb w1, [x1, #1]
+        x7 = (uint)(unchecked(((uint)x7) + ((uint)x1))); // 71007c006c add w7, w7, w1
+        x1 = (ulong)((x3 << (int)(x5 & 63))); // 71007c0070 lsl x1, x3, x5
+        _ea = (x8 + 0x2UL); *(byte*)_ea = (byte)((uint)x21); // 71007c0074 strb w21, [x8, #2]
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c0078 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c007c add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x23 = (uint)(*(byte*)_ea); // 71007c0080 ldrb w23, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0084 ldrb w1, [x1, #1]
+        x21 = (uint)(unchecked(((uint)x5) + ((uint)x1))); // 71007c0088 add w21, w5, w1
+        x1 = (ulong)((x17 << (int)(x22 & 63))); // 71007c008c lsl x1, x17, x22
+        _ea = (x28 + 0x3UL); *(byte*)_ea = (byte)((uint)x23); // 71007c0090 strb w23, [x28, #3]
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c0094 lsr x1, x1, x6
+        { uint _a = ((uint)x21), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c0098 cmp w21, #0x40
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c009c add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x23 = (uint)(*(byte*)_ea); // 71007c00a0 ldrb w23, [x1]
+        _ea = (x1 + 0x1UL); x5 = (uint)(*(byte*)_ea); // 71007c00a4 ldrb w5, [x1, #1]
+        x1 = (ulong)((x15 << (int)(x19 & 63))); // 71007c00a8 lsl x1, x15, x19
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c00ac lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c00b0 add x1, x4, x1, lsl #1
+        _ea = (x30 + 0x3UL); *(byte*)_ea = (byte)((uint)x23); // 71007c00b4 strb w23, [x30, #3]
+        _ea = (x1 + 0x0UL); x23 = (uint)(*(byte*)_ea); // 71007c00b8 ldrb w23, [x1]
+        _ea = (x1 + 0x1UL); x30 = (uint)(*(byte*)_ea); // 71007c00bc ldrb w30, [x1, #1]
+        x1 = (ulong)((x13 << (int)(x7 & 63))); // 71007c00c0 lsl x1, x13, x7
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c00c4 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c00c8 add x1, x4, x1, lsl #1
+        _ea = (x29 + 0x3UL); *(byte*)_ea = (byte)((uint)x23); // 71007c00cc strb w23, [x29, #3]
+        _ea = (x1 + 0x0UL); x23 = (uint)(*(byte*)_ea); // 71007c00d0 ldrb w23, [x1]
+        _ea = (x1 + 0x1UL); x29 = (uint)(*(byte*)_ea); // 71007c00d4 ldrb w29, [x1, #1]
+        _ea = (x8 + 0x3UL); *(byte*)_ea = (byte)((uint)x23); // 71007c00d8 strb w23, [x8, #3]
+        if ((c && !z)) goto L_71007c00f8; // 71007c00dc b.hi #0x71007c00f8
+        { ulong _a = x9, _b = 0xeUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c00e0 cmp x9, #0xe
+        if ((n != v)) goto L_71007c0178; // 71007c00e4 b.lt #0x71007c0178
+        x3 = (uint)((((uint)x21) >> 3)); // 71007c00e8 lsr w3, w21, #3
+        x21 = (uint)((((uint)x21) & 0x7U)); // 71007c00ec and w21, w21, #7
+        L_71007c00f0: x9 = (ulong)(unchecked(x9 - ((ulong)(uint)((uint)x3)))); // 71007c00f0 sub x9, x9, w3, uxtw
+        _ea = (x2 + x9); x3 = (ulong)(*(ulong*)_ea); // 71007c00f4 ldr x3, [x2, x9]
+        L_71007c00f8: x22 = (uint)(unchecked(((uint)x22) + ((uint)x5))); // 71007c00f8 add w22, w22, w5
+        { uint _a = ((uint)x22), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c00fc cmp w22, #0x40
+        if ((c && !z)) goto L_71007c011c; // 71007c0100 b.hi #0x71007c011c
+        { ulong _a = x18, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0104 cmp x18, #8
+        if ((n != v)) goto L_71007c019c; // 71007c0108 b.lt #0x71007c019c
+        x17 = (uint)((((uint)x22) >> 3)); // 71007c010c lsr w17, w22, #3
+        x22 = (uint)((((uint)x22) & 0x7U)); // 71007c0110 and w22, w22, #7
+        L_71007c0114: x18 = (ulong)(unchecked(x18 - ((ulong)(uint)((uint)x17)))); // 71007c0114 sub x18, x18, w17, uxtw
+        _ea = (x10 + x18); x17 = (ulong)(*(ulong*)_ea); // 71007c0118 ldr x17, [x10, x18]
+        L_71007c011c: x19 = (uint)(unchecked(((uint)x19) + ((uint)x30))); // 71007c011c add w19, w19, w30
+        { uint _a = ((uint)x19), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c0120 cmp w19, #0x40
+        if ((c && !z)) goto L_71007c0140; // 71007c0124 b.hi #0x71007c0140
+        { ulong _a = x16, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0128 cmp x16, #8
+        if ((n != v)) goto L_71007c01b8; // 71007c012c b.lt #0x71007c01b8
+        x15 = (uint)((((uint)x19) >> 3)); // 71007c0130 lsr w15, w19, #3
+        x19 = (uint)((((uint)x19) & 0x7U)); // 71007c0134 and w19, w19, #7
+        L_71007c0138: x16 = (ulong)(unchecked(x16 - ((ulong)(uint)((uint)x15)))); // 71007c0138 sub x16, x16, w15, uxtw
+        _ea = (x11 + x16); x15 = (ulong)(*(ulong*)_ea); // 71007c013c ldr x15, [x11, x16]
+        L_71007c0140: x7 = (uint)(unchecked(((uint)x7) + ((uint)x29))); // 71007c0140 add w7, w7, w29
+        { uint _a = ((uint)x7), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c0144 cmp w7, #0x40
+        if ((c && !z)) goto L_71007c0164; // 71007c0148 b.hi #0x71007c0164
+        { ulong _a = x14, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c014c cmp x14, #8
+        if ((n != v)) goto L_71007c01d4; // 71007c0150 b.lt #0x71007c01d4
+        x13 = (uint)((((uint)x7) >> 3)); // 71007c0154 lsr w13, w7, #3
+        x7 = (uint)((((uint)x7) & 0x7U)); // 71007c0158 and w7, w7, #7
+        L_71007c015c: x14 = (ulong)(unchecked(x14 - ((ulong)(uint)((uint)x13)))); // 71007c015c sub x14, x14, w13, uxtw
+        _ea = (x12 + x14); x13 = (ulong)(*(ulong*)_ea); // 71007c0160 ldr x13, [x12, x14]
+        L_71007c0164: x1 = (ulong)(unchecked(x8 + 0x4UL)); // 71007c0164 add x1, x8, #4
+        x8 = (ulong)(unchecked(x28 + 0x4UL)); // 71007c0168 add x8, x28, #4
+        { ulong _a = x1, _b = x20, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c016c cmp x1, x20
+        if (!c) goto L_71007bff14; // 71007c0170 b.lo #0x71007bff14
+        goto L_71007c01f0; // 71007c0174 b #0x71007c01f0
+        L_71007c0178: { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0178 cmp x9, #6
+        if (z) goto L_71007c00f8; // 71007c017c b.eq #0x71007c00f8
+        x1 = (uint)((((uint)x21) >> 3)); // 71007c0180 lsr w1, w21, #3
+        x23 = (uint)(unchecked(((uint)x9) - 0x6U)); // 71007c0184 sub w23, w9, #6
+        x3 = (ulong)(unchecked(x9 - x1)); // 71007c0188 sub x3, x9, x1
+        { ulong _a = x3, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c018c cmp x3, #6
+        x3 = (uint)((n != v) ? ((uint)x23) : ((uint)x1)); // 71007c0190 csel w3, w23, w1, lt
+        x21 = (uint)(unchecked(((uint)x21) - (((uint)x3) << 3))); // 71007c0194 sub w21, w21, w3, lsl #3
+        goto L_71007c00f0; // 71007c0198 b #0x71007c00f0
+        L_71007c019c: if (x18 == 0) goto L_71007c011c; // 71007c019c cbz x18, #0x71007c011c
+        x17 = (uint)((((uint)x22) >> 3)); // 71007c01a0 lsr w17, w22, #3
+        x1 = (ulong)(unchecked(x18 - x17)); // 71007c01a4 sub x1, x18, x17
+        { ulong _a = x1, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c01a8 cmp x1, #0
+        x17 = (uint)((n != v) ? ((uint)x18) : ((uint)x17)); // 71007c01ac csel w17, w18, w17, lt
+        x22 = (uint)(unchecked(((uint)x22) - (((uint)x17) << 3))); // 71007c01b0 sub w22, w22, w17, lsl #3
+        goto L_71007c0114; // 71007c01b4 b #0x71007c0114
+        L_71007c01b8: if (x16 == 0) goto L_71007c0140; // 71007c01b8 cbz x16, #0x71007c0140
+        x15 = (uint)((((uint)x19) >> 3)); // 71007c01bc lsr w15, w19, #3
+        x1 = (ulong)(unchecked(x16 - x15)); // 71007c01c0 sub x1, x16, x15
+        { ulong _a = x1, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c01c4 cmp x1, #0
+        x15 = (uint)((n != v) ? ((uint)x16) : ((uint)x15)); // 71007c01c8 csel w15, w16, w15, lt
+        x19 = (uint)(unchecked(((uint)x19) - (((uint)x15) << 3))); // 71007c01cc sub w19, w19, w15, lsl #3
+        goto L_71007c0138; // 71007c01d0 b #0x71007c0138
+        L_71007c01d4: if (x14 == 0) goto L_71007c0164; // 71007c01d4 cbz x14, #0x71007c0164
+        x13 = (uint)((((uint)x7) >> 3)); // 71007c01d8 lsr w13, w7, #3
+        x1 = (ulong)(unchecked(x14 - x13)); // 71007c01dc sub x1, x14, x13
+        { ulong _a = x1, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c01e0 cmp x1, #0
+        x13 = (uint)((n != v) ? ((uint)x14) : ((uint)x13)); // 71007c01e4 csel w13, w14, w13, lt
+        x7 = (uint)(unchecked(((uint)x7) - (((uint)x13) << 3))); // 71007c01e8 sub w7, w7, w13, lsl #3
+        goto L_71007c015c; // 71007c01ec b #0x71007c015c
+        L_71007c01f0: _ea = (sp + 0x8UL); x30 = (ulong)(*(ulong*)_ea); // 71007c01f0 ldr x30, [sp, #8]
+        x8 = (ulong)(unchecked(x28 + 0x4UL)); // 71007c01f4 add x8, x28, #4
+        x27 = (ulong)(unchecked(x8 + (x0 << 1))); // 71007c01f8 add x27, x8, x0, lsl #1
+        x28 = (ulong)(unchecked(x8 + x0)); // 71007c01fc add x28, x8, x0
+        x26 = (ulong)(unchecked(x8 + x26)); // 71007c0200 add x26, x8, x26
+        L_71007c0204: x0 = (ulong)(0xffffffffffffffecUL); // 71007c0204 mov x0, #-0x14
+        { ulong _a = x8, _b = x25, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0208 cmp x8, x25
+        if ((c && !z)) goto L_71007c0618; // 71007c020c b.hi #0x71007c0618
+        { ulong _a = x28, _b = x24, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0210 cmp x28, x24
+        if ((c && !z)) goto L_71007c0618; // 71007c0214 b.hi #0x71007c0618
+        _ea = (sp + 0x18UL); x1 = (ulong)(*(ulong*)_ea); // 71007c0218 ldr x1, [sp, #0x18]
+        { ulong _a = x27, _b = x1, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c021c cmp x27, x1
+        if ((c && !z)) goto L_71007c0618; // 71007c0220 b.hi #0x71007c0618
+        { uint _a = ((uint)x21), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c0224 cmp w21, #0x40
+        if ((c && !z)) goto L_71007c02dc; // 71007c0228 b.hi #0x71007c02dc
+        x29 = (ulong)(unchecked(x25 - 0x3UL)); // 71007c022c sub x29, x25, #3
+        L_71007c0230: { ulong _a = x9, _b = 0xeUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0230 cmp x9, #0xe
+        if ((n != v)) goto L_71007c0648; // 71007c0234 b.lt #0x71007c0648
+        x5 = (uint)(0U); // 71007c0238 mov w5, wzr
+        x3 = (uint)((((uint)x21) >> 3)); // 71007c023c lsr w3, w21, #3
+        x21 = (uint)((((uint)x21) & 0x7U)); // 71007c0240 and w21, w21, #7
+        L_71007c0244: x9 = (ulong)(unchecked(x9 - ((ulong)(uint)((uint)x3)))); // 71007c0244 sub x9, x9, w3, uxtw
+        { ulong _a = x8, _b = x29, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0248 cmp x8, x29
+        _ea = (x2 + x9); x3 = (ulong)(*(ulong*)_ea); // 71007c024c ldr x3, [x2, x9]
+        if (c) goto L_71007c02dc; // 71007c0250 b.hs #0x71007c02dc
+        if (((uint)x5) != 0) goto L_71007c02dc; // 71007c0254 cbnz w5, #0x71007c02dc
+        x1 = (ulong)((x3 << (int)(x21 & 63))); // 71007c0258 lsl x1, x3, x21
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c025c lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c0260 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x5 = (uint)(*(byte*)_ea); // 71007c0264 ldrb w5, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0268 ldrb w1, [x1, #1]
+        x1 = (uint)(unchecked(((uint)x21) + ((uint)x1))); // 71007c026c add w1, w21, w1
+        _ea = (x8 + 0x0UL); *(byte*)_ea = (byte)((uint)x5); // 71007c0270 strb w5, [x8]
+        x5 = (ulong)((x3 << (int)(x1 & 63))); // 71007c0274 lsl x5, x3, x1
+        x5 = (ulong)((x5 >> (int)(x6 & 63))); // 71007c0278 lsr x5, x5, x6
+        x5 = (ulong)(unchecked(x4 + (x5 << 1))); // 71007c027c add x5, x4, x5, lsl #1
+        _ea = (x5 + 0x0UL); x21 = (uint)(*(byte*)_ea); // 71007c0280 ldrb w21, [x5]
+        _ea = (x5 + 0x1UL); x5 = (uint)(*(byte*)_ea); // 71007c0284 ldrb w5, [x5, #1]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x5))); // 71007c0288 add w1, w1, w5
+        _ea = (x8 + 0x1UL); *(byte*)_ea = (byte)((uint)x21); // 71007c028c strb w21, [x8, #1]
+        x5 = (ulong)((x3 << (int)(x1 & 63))); // 71007c0290 lsl x5, x3, x1
+        x5 = (ulong)((x5 >> (int)(x6 & 63))); // 71007c0294 lsr x5, x5, x6
+        x5 = (ulong)(unchecked(x4 + (x5 << 1))); // 71007c0298 add x5, x4, x5, lsl #1
+        _ea = (x5 + 0x0UL); x21 = (uint)(*(byte*)_ea); // 71007c029c ldrb w21, [x5]
+        _ea = (x5 + 0x1UL); x5 = (uint)(*(byte*)_ea); // 71007c02a0 ldrb w5, [x5, #1]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x5))); // 71007c02a4 add w1, w1, w5
+        _ea = (x8 + 0x2UL); *(byte*)_ea = (byte)((uint)x21); // 71007c02a8 strb w21, [x8, #2]
+        x5 = (ulong)((x3 << (int)(x1 & 63))); // 71007c02ac lsl x5, x3, x1
+        x5 = (ulong)((x5 >> (int)(x6 & 63))); // 71007c02b0 lsr x5, x5, x6
+        x5 = (ulong)(unchecked(x4 + (x5 << 1))); // 71007c02b4 add x5, x4, x5, lsl #1
+        _ea = (x5 + 0x0UL); x23 = (uint)(*(byte*)_ea); // 71007c02b8 ldrb w23, [x5]
+        _ea = (x5 + 0x1UL); x5 = (uint)(*(byte*)_ea); // 71007c02bc ldrb w5, [x5, #1]
+        x21 = (uint)(unchecked(((uint)x1) + ((uint)x5))); // 71007c02c0 add w21, w1, w5
+        x5 = (ulong)(unchecked(x8 + 0x4UL)); // 71007c02c4 add x5, x8, #4
+        _ea = (x8 + 0x3UL); *(byte*)_ea = (byte)((uint)x23); // 71007c02c8 strb w23, [x8, #3]
+        { uint _a = ((uint)x21), _b = 0x41U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c02cc cmp w21, #0x41
+        x8 = (ulong)(x5); // 71007c02d0 mov x8, x5
+        if (!c) goto L_71007c0230; // 71007c02d4 b.lo #0x71007c0230
+        goto L_71007c02e0; // 71007c02d8 b #0x71007c02e0
+        L_71007c02dc: x5 = (ulong)(x8); // 71007c02dc mov x5, x8
+        L_71007c02e0: { ulong _a = x5, _b = x25, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c02e0 cmp x5, x25
+        if (c) goto L_71007c0638; // 71007c02e4 b.hs #0x71007c0638
+        x8 = (ulong)(unchecked(x25 - x5)); // 71007c02e8 sub x8, x25, x5
+        L_71007c02ec: x1 = (ulong)((x3 << (int)(x21 & 63))); // 71007c02ec lsl x1, x3, x21
+        { ulong _a = x8, _b = 0x1UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x8 = (ulong)(_t); // 71007c02f0 subs x8, x8, #1
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c02f4 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c02f8 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(byte*)_ea); // 71007c02fc ldrb w2, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0300 ldrb w1, [x1, #1]
+        _ea = x5; *(byte*)_ea = (byte)((uint)x2); x5 = (ulong)(x5 + 0x1UL); // 71007c0304 strb w2, [x5], #1
+        x21 = (uint)(unchecked(((uint)x21) + ((uint)x1))); // 71007c0308 add w21, w21, w1
+        if (!z) goto L_71007c02ec; // 71007c030c b.ne #0x71007c02ec
+        L_71007c0310: { uint _a = ((uint)x22), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c0310 cmp w22, #0x40
+        if ((c && !z)) goto L_71007c09c4; // 71007c0314 b.hi #0x71007c09c4
+        x3 = (ulong)(unchecked(x24 - 0x3UL)); // 71007c0318 sub x3, x24, #3
+        x2 = (ulong)(x28); // 71007c031c mov x2, x28
+        L_71007c0320: { ulong _a = x18, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0320 cmp x18, #8
+        if ((n != v)) goto L_71007c0670; // 71007c0324 b.lt #0x71007c0670
+        x5 = (uint)(0U); // 71007c0328 mov w5, wzr
+        x8 = (uint)((((uint)x22) >> 3)); // 71007c032c lsr w8, w22, #3
+        x22 = (uint)((((uint)x22) & 0x7U)); // 71007c0330 and w22, w22, #7
+        L_71007c0334: x18 = (ulong)(unchecked(x18 - ((ulong)(uint)((uint)x8)))); // 71007c0334 sub x18, x18, w8, uxtw
+        { ulong _a = x2, _b = x3, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0338 cmp x2, x3
+        x8 = (ulong)(unchecked(x10 + x18)); // 71007c033c add x8, x10, x18
+        _ea = (x8 + 0x0UL); x17 = (ulong)(*(ulong*)_ea); // 71007c0340 ldr x17, [x8]
+        if (c) goto L_71007c03d0; // 71007c0344 b.hs #0x71007c03d0
+        if (((uint)x5) != 0) goto L_71007c03d0; // 71007c0348 cbnz w5, #0x71007c03d0
+        x1 = (ulong)((x17 << (int)(x22 & 63))); // 71007c034c lsl x1, x17, x22
+        x28 = (ulong)(unchecked(x2 + 0x4UL)); // 71007c0350 add x28, x2, #4
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c0354 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c0358 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x5 = (uint)(*(byte*)_ea); // 71007c035c ldrb w5, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0360 ldrb w1, [x1, #1]
+        x1 = (uint)(unchecked(((uint)x22) + ((uint)x1))); // 71007c0364 add w1, w22, w1
+        _ea = (x2 + 0x0UL); *(byte*)_ea = (byte)((uint)x5); // 71007c0368 strb w5, [x2]
+        x5 = (ulong)((x17 << (int)(x1 & 63))); // 71007c036c lsl x5, x17, x1
+        x5 = (ulong)((x5 >> (int)(x6 & 63))); // 71007c0370 lsr x5, x5, x6
+        x5 = (ulong)(unchecked(x4 + (x5 << 1))); // 71007c0374 add x5, x4, x5, lsl #1
+        _ea = (x5 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007c0378 ldrb w22, [x5]
+        _ea = (x5 + 0x1UL); x5 = (uint)(*(byte*)_ea); // 71007c037c ldrb w5, [x5, #1]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x5))); // 71007c0380 add w1, w1, w5
+        _ea = (x2 + 0x1UL); *(byte*)_ea = (byte)((uint)x22); // 71007c0384 strb w22, [x2, #1]
+        x5 = (ulong)((x17 << (int)(x1 & 63))); // 71007c0388 lsl x5, x17, x1
+        x5 = (ulong)((x5 >> (int)(x6 & 63))); // 71007c038c lsr x5, x5, x6
+        x5 = (ulong)(unchecked(x4 + (x5 << 1))); // 71007c0390 add x5, x4, x5, lsl #1
+        _ea = (x5 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007c0394 ldrb w22, [x5]
+        _ea = (x5 + 0x1UL); x5 = (uint)(*(byte*)_ea); // 71007c0398 ldrb w5, [x5, #1]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x5))); // 71007c039c add w1, w1, w5
+        _ea = (x2 + 0x2UL); *(byte*)_ea = (byte)((uint)x22); // 71007c03a0 strb w22, [x2, #2]
+        x5 = (ulong)((x17 << (int)(x1 & 63))); // 71007c03a4 lsl x5, x17, x1
+        x5 = (ulong)((x5 >> (int)(x6 & 63))); // 71007c03a8 lsr x5, x5, x6
+        x5 = (ulong)(unchecked(x4 + (x5 << 1))); // 71007c03ac add x5, x4, x5, lsl #1
+        _ea = (x5 + 0x0UL); x23 = (uint)(*(byte*)_ea); // 71007c03b0 ldrb w23, [x5]
+        _ea = (x5 + 0x1UL); x5 = (uint)(*(byte*)_ea); // 71007c03b4 ldrb w5, [x5, #1]
+        x22 = (uint)(unchecked(((uint)x1) + ((uint)x5))); // 71007c03b8 add w22, w1, w5
+        _ea = (x2 + 0x3UL); *(byte*)_ea = (byte)((uint)x23); // 71007c03bc strb w23, [x2, #3]
+        x2 = (ulong)(x28); // 71007c03c0 mov x2, x28
+        { uint _a = ((uint)x22), _b = 0x41U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c03c4 cmp w22, #0x41
+        if (!c) goto L_71007c0320; // 71007c03c8 b.lo #0x71007c0320
+        goto L_71007c03d4; // 71007c03cc b #0x71007c03d4
+        L_71007c03d0: x28 = (ulong)(x2); // 71007c03d0 mov x28, x2
+        L_71007c03d4: { ulong _a = x28, _b = x24, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c03d4 cmp x28, x24
+        if (c) goto L_71007c063c; // 71007c03d8 b.hs #0x71007c063c
+        x18 = (ulong)(unchecked(x24 - x28)); // 71007c03dc sub x18, x24, x28
+        L_71007c03e0: x1 = (ulong)((x17 << (int)(x22 & 63))); // 71007c03e0 lsl x1, x17, x22
+        { ulong _a = x18, _b = 0x1UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x18 = (ulong)(_t); // 71007c03e4 subs x18, x18, #1
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c03e8 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c03ec add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(byte*)_ea); // 71007c03f0 ldrb w2, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c03f4 ldrb w1, [x1, #1]
+        _ea = x28; *(byte*)_ea = (byte)((uint)x2); x28 = (ulong)(x28 + 0x1UL); // 71007c03f8 strb w2, [x28], #1
+        x22 = (uint)(unchecked(((uint)x22) + ((uint)x1))); // 71007c03fc add w22, w22, w1
+        if (!z) goto L_71007c03e0; // 71007c0400 b.ne #0x71007c03e0
+        L_71007c0404: { uint _a = ((uint)x19), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c0404 cmp w19, #0x40
+        if ((c && !z)) goto L_71007c09cc; // 71007c0408 b.hi #0x71007c09cc
+        _ea = (sp + 0x18UL); x23 = (ulong)(*(ulong*)_ea); // 71007c040c ldr x23, [sp, #0x18]
+        x18 = (ulong)(x27); // 71007c0410 mov x18, x27
+        x2 = (ulong)(unchecked(x23 - 0x3UL)); // 71007c0414 sub x2, x23, #3
+        L_71007c0418: { ulong _a = x16, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0418 cmp x16, #8
+        if ((n != v)) goto L_71007c0694; // 71007c041c b.lt #0x71007c0694
+        x3 = (uint)(0U); // 71007c0420 mov w3, wzr
+        x15 = (uint)((((uint)x19) >> 3)); // 71007c0424 lsr w15, w19, #3
+        x19 = (uint)((((uint)x19) & 0x7U)); // 71007c0428 and w19, w19, #7
+        L_71007c042c: x16 = (ulong)(unchecked(x16 - ((ulong)(uint)((uint)x15)))); // 71007c042c sub x16, x16, w15, uxtw
+        { ulong _a = x18, _b = x2, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0430 cmp x18, x2
+        x17 = (ulong)(unchecked(x11 + x16)); // 71007c0434 add x17, x11, x16
+        _ea = (x17 + 0x0UL); x15 = (ulong)(*(ulong*)_ea); // 71007c0438 ldr x15, [x17]
+        if (c) goto L_71007c04c8; // 71007c043c b.hs #0x71007c04c8
+        if (((uint)x3) != 0) goto L_71007c04c8; // 71007c0440 cbnz w3, #0x71007c04c8
+        x1 = (ulong)((x15 << (int)(x19 & 63))); // 71007c0444 lsl x1, x15, x19
+        x27 = (ulong)(unchecked(x18 + 0x4UL)); // 71007c0448 add x27, x18, #4
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c044c lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c0450 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x3 = (uint)(*(byte*)_ea); // 71007c0454 ldrb w3, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0458 ldrb w1, [x1, #1]
+        x1 = (uint)(unchecked(((uint)x19) + ((uint)x1))); // 71007c045c add w1, w19, w1
+        _ea = (x18 + 0x0UL); *(byte*)_ea = (byte)((uint)x3); // 71007c0460 strb w3, [x18]
+        x3 = (ulong)((x15 << (int)(x1 & 63))); // 71007c0464 lsl x3, x15, x1
+        x3 = (ulong)((x3 >> (int)(x6 & 63))); // 71007c0468 lsr x3, x3, x6
+        x3 = (ulong)(unchecked(x4 + (x3 << 1))); // 71007c046c add x3, x4, x3, lsl #1
+        _ea = (x3 + 0x0UL); x5 = (uint)(*(byte*)_ea); // 71007c0470 ldrb w5, [x3]
+        _ea = (x3 + 0x1UL); x3 = (uint)(*(byte*)_ea); // 71007c0474 ldrb w3, [x3, #1]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x3))); // 71007c0478 add w1, w1, w3
+        _ea = (x18 + 0x1UL); *(byte*)_ea = (byte)((uint)x5); // 71007c047c strb w5, [x18, #1]
+        x3 = (ulong)((x15 << (int)(x1 & 63))); // 71007c0480 lsl x3, x15, x1
+        x3 = (ulong)((x3 >> (int)(x6 & 63))); // 71007c0484 lsr x3, x3, x6
+        x3 = (ulong)(unchecked(x4 + (x3 << 1))); // 71007c0488 add x3, x4, x3, lsl #1
+        _ea = (x3 + 0x0UL); x5 = (uint)(*(byte*)_ea); // 71007c048c ldrb w5, [x3]
+        _ea = (x3 + 0x1UL); x3 = (uint)(*(byte*)_ea); // 71007c0490 ldrb w3, [x3, #1]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x3))); // 71007c0494 add w1, w1, w3
+        _ea = (x18 + 0x2UL); *(byte*)_ea = (byte)((uint)x5); // 71007c0498 strb w5, [x18, #2]
+        x3 = (ulong)((x15 << (int)(x1 & 63))); // 71007c049c lsl x3, x15, x1
+        x3 = (ulong)((x3 >> (int)(x6 & 63))); // 71007c04a0 lsr x3, x3, x6
+        x3 = (ulong)(unchecked(x4 + (x3 << 1))); // 71007c04a4 add x3, x4, x3, lsl #1
+        _ea = (x3 + 0x0UL); x5 = (uint)(*(byte*)_ea); // 71007c04a8 ldrb w5, [x3]
+        _ea = (x3 + 0x1UL); x3 = (uint)(*(byte*)_ea); // 71007c04ac ldrb w3, [x3, #1]
+        x19 = (uint)(unchecked(((uint)x1) + ((uint)x3))); // 71007c04b0 add w19, w1, w3
+        _ea = (x18 + 0x3UL); *(byte*)_ea = (byte)((uint)x5); // 71007c04b4 strb w5, [x18, #3]
+        x18 = (ulong)(x27); // 71007c04b8 mov x18, x27
+        { uint _a = ((uint)x19), _b = 0x41U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c04bc cmp w19, #0x41
+        if (!c) goto L_71007c0418; // 71007c04c0 b.lo #0x71007c0418
+        goto L_71007c04cc; // 71007c04c4 b #0x71007c04cc
+        L_71007c04c8: x27 = (ulong)(x18); // 71007c04c8 mov x27, x18
+        L_71007c04cc: { ulong _a = x27, _b = x23, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c04cc cmp x27, x23
+        if (c) goto L_71007c0640; // 71007c04d0 b.hs #0x71007c0640
+        x16 = (ulong)(unchecked(x23 - x27)); // 71007c04d4 sub x16, x23, x27
+        L_71007c04d8: x18 = (ulong)((x15 << (int)(x19 & 63))); // 71007c04d8 lsl x18, x15, x19
+        { ulong _a = x16, _b = 0x1UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x16 = (ulong)(_t); // 71007c04dc subs x16, x16, #1
+        x18 = (ulong)((x18 >> (int)(x6 & 63))); // 71007c04e0 lsr x18, x18, x6
+        x18 = (ulong)(unchecked(x4 + (x18 << 1))); // 71007c04e4 add x18, x4, x18, lsl #1
+        _ea = (x18 + 0x0UL); x1 = (uint)(*(byte*)_ea); // 71007c04e8 ldrb w1, [x18]
+        _ea = (x18 + 0x1UL); x18 = (uint)(*(byte*)_ea); // 71007c04ec ldrb w18, [x18, #1]
+        _ea = x27; *(byte*)_ea = (byte)((uint)x1); x27 = (ulong)(x27 + 0x1UL); // 71007c04f0 strb w1, [x27], #1
+        x19 = (uint)(unchecked(((uint)x19) + ((uint)x18))); // 71007c04f4 add w19, w19, w18
+        if (!z) goto L_71007c04d8; // 71007c04f8 b.ne #0x71007c04d8
+        L_71007c04fc: { uint _a = ((uint)x7), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c04fc cmp w7, #0x40
+        if ((c && !z)) goto L_71007c09d8; // 71007c0500 b.hi #0x71007c09d8
+        _ea = (sp + 0x10UL); x3 = (ulong)(*(ulong*)_ea); // 71007c0504 ldr x3, [sp, #0x10]
+        x16 = (ulong)(x26); // 71007c0508 mov x16, x26
+        L_71007c050c: { ulong _a = x14, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c050c cmp x14, #8
+        if ((n != v)) goto L_71007c06b8; // 71007c0510 b.lt #0x71007c06b8
+        x18 = (uint)(0U); // 71007c0514 mov w18, wzr
+        x13 = (uint)((((uint)x7) >> 3)); // 71007c0518 lsr w13, w7, #3
+        x7 = (uint)((((uint)x7) & 0x7U)); // 71007c051c and w7, w7, #7
+        L_71007c0520: x14 = (ulong)(unchecked(x14 - ((ulong)(uint)((uint)x13)))); // 71007c0520 sub x14, x14, w13, uxtw
+        { ulong _a = x16, _b = x20, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0524 cmp x16, x20
+        x15 = (ulong)(unchecked(x12 + x14)); // 71007c0528 add x15, x12, x14
+        _ea = (x15 + 0x0UL); x13 = (ulong)(*(ulong*)_ea); // 71007c052c ldr x13, [x15]
+        if (c) goto L_71007c05bc; // 71007c0530 b.hs #0x71007c05bc
+        if (((uint)x18) != 0) goto L_71007c05bc; // 71007c0534 cbnz w18, #0x71007c05bc
+        x18 = (ulong)((x13 << (int)(x7 & 63))); // 71007c0538 lsl x18, x13, x7
+        x26 = (ulong)(unchecked(x16 + 0x4UL)); // 71007c053c add x26, x16, #4
+        x18 = (ulong)((x18 >> (int)(x6 & 63))); // 71007c0540 lsr x18, x18, x6
+        x18 = (ulong)(unchecked(x4 + (x18 << 1))); // 71007c0544 add x18, x4, x18, lsl #1
+        _ea = (x18 + 0x0UL); x1 = (uint)(*(byte*)_ea); // 71007c0548 ldrb w1, [x18]
+        _ea = (x18 + 0x1UL); x18 = (uint)(*(byte*)_ea); // 71007c054c ldrb w18, [x18, #1]
+        x18 = (uint)(unchecked(((uint)x7) + ((uint)x18))); // 71007c0550 add w18, w7, w18
+        _ea = (x16 + 0x0UL); *(byte*)_ea = (byte)((uint)x1); // 71007c0554 strb w1, [x16]
+        x1 = (ulong)((x13 << (int)(x18 & 63))); // 71007c0558 lsl x1, x13, x18
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c055c lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c0560 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(byte*)_ea); // 71007c0564 ldrb w2, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0568 ldrb w1, [x1, #1]
+        x18 = (uint)(unchecked(((uint)x18) + ((uint)x1))); // 71007c056c add w18, w18, w1
+        _ea = (x16 + 0x1UL); *(byte*)_ea = (byte)((uint)x2); // 71007c0570 strb w2, [x16, #1]
+        x1 = (ulong)((x13 << (int)(x18 & 63))); // 71007c0574 lsl x1, x13, x18
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c0578 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c057c add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(byte*)_ea); // 71007c0580 ldrb w2, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0584 ldrb w1, [x1, #1]
+        x18 = (uint)(unchecked(((uint)x18) + ((uint)x1))); // 71007c0588 add w18, w18, w1
+        _ea = (x16 + 0x2UL); *(byte*)_ea = (byte)((uint)x2); // 71007c058c strb w2, [x16, #2]
+        x1 = (ulong)((x13 << (int)(x18 & 63))); // 71007c0590 lsl x1, x13, x18
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c0594 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c0598 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(byte*)_ea); // 71007c059c ldrb w2, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c05a0 ldrb w1, [x1, #1]
+        x7 = (uint)(unchecked(((uint)x18) + ((uint)x1))); // 71007c05a4 add w7, w18, w1
+        _ea = (x16 + 0x3UL); *(byte*)_ea = (byte)((uint)x2); // 71007c05a8 strb w2, [x16, #3]
+        x16 = (ulong)(x26); // 71007c05ac mov x16, x26
+        { uint _a = ((uint)x7), _b = 0x41U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c05b0 cmp w7, #0x41
+        if (!c) goto L_71007c050c; // 71007c05b4 b.lo #0x71007c050c
+        goto L_71007c05c0; // 71007c05b8 b #0x71007c05c0
+        L_71007c05bc: x26 = (ulong)(x16); // 71007c05bc mov x26, x16
+        L_71007c05c0: { ulong _a = x26, _b = x3, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c05c0 cmp x26, x3
+        if (c) goto L_71007c0644; // 71007c05c4 b.hs #0x71007c0644
+        x14 = (ulong)(unchecked(x3 - x26)); // 71007c05c8 sub x14, x3, x26
+        L_71007c05cc: x16 = (ulong)((x13 << (int)(x7 & 63))); // 71007c05cc lsl x16, x13, x7
+        { ulong _a = x14, _b = 0x1UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x14 = (ulong)(_t); // 71007c05d0 subs x14, x14, #1
+        x16 = (ulong)((x16 >> (int)(x6 & 63))); // 71007c05d4 lsr x16, x16, x6
+        x16 = (ulong)(unchecked(x4 + (x16 << 1))); // 71007c05d8 add x16, x4, x16, lsl #1
+        _ea = (x16 + 0x0UL); x18 = (uint)(*(byte*)_ea); // 71007c05dc ldrb w18, [x16]
+        _ea = (x16 + 0x1UL); x16 = (uint)(*(byte*)_ea); // 71007c05e0 ldrb w16, [x16, #1]
+        _ea = x26; *(byte*)_ea = (byte)((uint)x18); x26 = (ulong)(x26 + 0x1UL); // 71007c05e4 strb w18, [x26], #1
+        x7 = (uint)(unchecked(((uint)x7) + ((uint)x16))); // 71007c05e8 add w7, w7, w16
+        if (!z) goto L_71007c05cc; // 71007c05ec b.ne #0x71007c05cc
+        L_71007c05f0: { uint _a = ((uint)x7), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c05f0 cmp w7, #0x40
+        if (z) { ulong _a = x15, _b = x12, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c05f4 ccmp x15, x12, #0, eq
+        x12 = (uint)(0x40U); // 71007c05f8 mov w12, #0x40
+        if (z) { uint _a = ((uint)x19), _b = ((uint)x12), _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c05fc ccmp w19, w12, #0, eq
+        if (z) { ulong _a = x17, _b = x11, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c0600 ccmp x17, x11, #0, eq
+        if (z) { uint _a = ((uint)x22), _b = ((uint)x12), _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c0604 ccmp w22, w12, #0, eq
+        if (z) { ulong _a = x8, _b = x10, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c0608 ccmp x8, x10, #0, eq
+        if (z) { uint _a = ((uint)x21), _b = ((uint)x12), _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c060c ccmp w21, w12, #0, eq
+        if (z) { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c0610 ccmp x9, #6, #0, eq
+        x0 = (ulong)(z ? x30 : x0); // 71007c0614 csel x0, x30, x0, eq
+        L_71007c0618: _ea = (sp + 0x70UL); x20 = (ulong)(*(ulong*)_ea); x19 = (ulong)(*(ulong*)(_ea + 8)); // 71007c0618 ldp x20, x19, [sp, #0x70]
+        _ea = (sp + 0x60UL); x22 = (ulong)(*(ulong*)_ea); x21 = (ulong)(*(ulong*)(_ea + 8)); // 71007c061c ldp x22, x21, [sp, #0x60]
+        _ea = (sp + 0x50UL); x24 = (ulong)(*(ulong*)_ea); x23 = (ulong)(*(ulong*)(_ea + 8)); // 71007c0620 ldp x24, x23, [sp, #0x50]
+        _ea = (sp + 0x40UL); x26 = (ulong)(*(ulong*)_ea); x25 = (ulong)(*(ulong*)(_ea + 8)); // 71007c0624 ldp x26, x25, [sp, #0x40]
+        _ea = (sp + 0x30UL); x28 = (ulong)(*(ulong*)_ea); x27 = (ulong)(*(ulong*)(_ea + 8)); // 71007c0628 ldp x28, x27, [sp, #0x30]
+        _ea = (sp + 0x20UL); x29 = (ulong)(*(ulong*)_ea); x30 = (ulong)(*(ulong*)(_ea + 8)); // 71007c062c ldp x29, x30, [sp, #0x20]
+        sp = (ulong)(unchecked(sp + 0x80UL)); // 71007c0630 add sp, sp, #0x80
+        goto Ret; // 71007c0634 ret 
+        L_71007c0638: goto L_71007c0310; // 71007c0638 b #0x71007c0310
+        L_71007c063c: goto L_71007c0404; // 71007c063c b #0x71007c0404
+        L_71007c0640: goto L_71007c04fc; // 71007c0640 b #0x71007c04fc
+        L_71007c0644: goto L_71007c05f0; // 71007c0644 b #0x71007c05f0
+        L_71007c0648: { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0648 cmp x9, #6
+        if (z) goto L_71007c02dc; // 71007c064c b.eq #0x71007c02dc
+        x1 = (uint)((((uint)x21) >> 3)); // 71007c0650 lsr w1, w21, #3
+        x23 = (uint)(unchecked(((uint)x9) - 0x6U)); // 71007c0654 sub w23, w9, #6
+        x3 = (ulong)(unchecked(x9 - x1)); // 71007c0658 sub x3, x9, x1
+        { ulong _a = x3, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c065c cmp x3, #6
+        x3 = (uint)((n != v) ? ((uint)x23) : ((uint)x1)); // 71007c0660 csel w3, w23, w1, lt
+        x5 = (uint)((n != v) ? 1U : 0U); // 71007c0664 cset w5, lt
+        x21 = (uint)(unchecked(((uint)x21) - (((uint)x3) << 3))); // 71007c0668 sub w21, w21, w3, lsl #3
+        goto L_71007c0244; // 71007c066c b #0x71007c0244
+        L_71007c0670: x8 = (ulong)(unchecked(x10 + x18)); // 71007c0670 add x8, x10, x18
+        if (x18 == 0) goto L_71007c03d0; // 71007c0674 cbz x18, #0x71007c03d0
+        x17 = (uint)((((uint)x22) >> 3)); // 71007c0678 lsr w17, w22, #3
+        x8 = (ulong)(unchecked(x8 - x17)); // 71007c067c sub x8, x8, x17
+        { ulong _a = x8, _b = x10, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0680 cmp x8, x10
+        x8 = (uint)(!c ? ((uint)x18) : ((uint)x17)); // 71007c0684 csel w8, w18, w17, lo
+        x5 = (uint)(!c ? 1U : 0U); // 71007c0688 cset w5, lo
+        x22 = (uint)(unchecked(((uint)x22) - (((uint)x8) << 3))); // 71007c068c sub w22, w22, w8, lsl #3
+        goto L_71007c0334; // 71007c0690 b #0x71007c0334
+        L_71007c0694: x17 = (ulong)(unchecked(x11 + x16)); // 71007c0694 add x17, x11, x16
+        if (x16 == 0) goto L_71007c04c8; // 71007c0698 cbz x16, #0x71007c04c8
+        x15 = (uint)((((uint)x19) >> 3)); // 71007c069c lsr w15, w19, #3
+        x17 = (ulong)(unchecked(x17 - x15)); // 71007c06a0 sub x17, x17, x15
+        { ulong _a = x17, _b = x11, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c06a4 cmp x17, x11
+        x15 = (uint)(!c ? ((uint)x16) : ((uint)x15)); // 71007c06a8 csel w15, w16, w15, lo
+        x3 = (uint)(!c ? 1U : 0U); // 71007c06ac cset w3, lo
+        x19 = (uint)(unchecked(((uint)x19) - (((uint)x15) << 3))); // 71007c06b0 sub w19, w19, w15, lsl #3
+        goto L_71007c042c; // 71007c06b4 b #0x71007c042c
+        L_71007c06b8: x15 = (ulong)(unchecked(x12 + x14)); // 71007c06b8 add x15, x12, x14
+        if (x14 == 0) goto L_71007c05bc; // 71007c06bc cbz x14, #0x71007c05bc
+        x13 = (uint)((((uint)x7) >> 3)); // 71007c06c0 lsr w13, w7, #3
+        x15 = (ulong)(unchecked(x15 - x13)); // 71007c06c4 sub x15, x15, x13
+        { ulong _a = x15, _b = x12, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c06c8 cmp x15, x12
+        x13 = (uint)(!c ? ((uint)x14) : ((uint)x13)); // 71007c06cc csel w13, w14, w13, lo
+        x18 = (uint)(!c ? 1U : 0U); // 71007c06d0 cset w18, lo
+        x7 = (uint)(unchecked(((uint)x7) - (((uint)x13) << 3))); // 71007c06d4 sub w7, w7, w13, lsl #3
+        goto L_71007c0520; // 71007c06d8 b #0x71007c0520
+        L_71007c06dc: { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c06dc cmp x9, #6
+        if (!z) goto L_71007c0734; // 71007c06e0 b.ne #0x71007c0734
+        { uint _a = ((uint)x21), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c06e4 cmp w21, #0x40
+        x9 = (uint)(0x1U); // 71007c06e8 mov w9, #1
+        x5 = (uint)(c ? unchecked(((uint)x9) + 1) : ((uint)x9)); // 71007c06ec cinc w5, w9, hs
+        x9 = (uint)(0x6U); // 71007c06f0 mov w9, #6
+        goto L_71007bfe5c; // 71007c06f4 b #0x71007bfe5c
+        L_71007c06f8: if (x18 != 0) goto L_71007c0754; // 71007c06f8 cbnz x18, #0x71007c0754
+        { uint _a = ((uint)x22), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c06fc cmp w22, #0x40
+        x1 = (uint)(0x1U); // 71007c0700 mov w1, #1
+        x1 = (uint)(c ? unchecked(((uint)x1) + 1) : ((uint)x1)); // 71007c0704 cinc w1, w1, hs
+        goto L_71007bfe84; // 71007c0708 b #0x71007bfe84
+        L_71007c070c: if (x16 != 0) goto L_71007c076c; // 71007c070c cbnz x16, #0x71007c076c
+        { uint _a = ((uint)x19), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c0710 cmp w19, #0x40
+        x1 = (uint)(0x1U); // 71007c0714 mov w1, #1
+        x5 = (uint)(c ? unchecked(((uint)x1) + 1) : ((uint)x1)); // 71007c0718 cinc w5, w1, hs
+        goto L_71007bfeb0; // 71007c071c b #0x71007bfeb0
+        L_71007c0720: if (x14 != 0) goto L_71007c0784; // 71007c0720 cbnz x14, #0x71007c0784
+        { uint _a = ((uint)x7), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c0724 cmp w7, #0x40
+        x5 = (uint)(0x1U); // 71007c0728 mov w5, #1
+        x5 = (uint)(c ? unchecked(((uint)x5) + 1) : ((uint)x5)); // 71007c072c cinc w5, w5, hs
+        goto L_71007bfee0; // 71007c0730 b #0x71007bfee0
+        L_71007c0734: x1 = (uint)((((uint)x21) >> 3)); // 71007c0734 lsr w1, w21, #3
+        x20 = (uint)(unchecked(((uint)x9) - 0x6U)); // 71007c0738 sub w20, w9, #6
+        x3 = (ulong)(unchecked(x9 - x1)); // 71007c073c sub x3, x9, x1
+        { ulong _a = x3, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0740 cmp x3, #6
+        x1 = (uint)((n != v) ? ((uint)x20) : ((uint)x1)); // 71007c0744 csel w1, w20, w1, lt
+        x5 = (uint)((n != v) ? 1U : 0U); // 71007c0748 cset w5, lt
+        x21 = (uint)(unchecked(((uint)x21) - (((uint)x1) << 3))); // 71007c074c sub w21, w21, w1, lsl #3
+        goto L_71007bfe54; // 71007c0750 b #0x71007bfe54
+        L_71007c0754: x17 = (uint)((((uint)x22) >> 3)); // 71007c0754 lsr w17, w22, #3
+        { ulong _a = x18, _b = x17, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0758 cmp x18, x17
+        x17 = (uint)((n != v) ? ((uint)x18) : ((uint)x17)); // 71007c075c csel w17, w18, w17, lt
+        x1 = (uint)((n != v) ? 1U : 0U); // 71007c0760 cset w1, lt
+        x22 = (uint)(unchecked(((uint)x22) - (((uint)x17) << 3))); // 71007c0764 sub w22, w22, w17, lsl #3
+        goto L_71007bfe7c; // 71007c0768 b #0x71007bfe7c
+        L_71007c076c: x15 = (uint)((((uint)x19) >> 3)); // 71007c076c lsr w15, w19, #3
+        { ulong _a = x16, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0770 cmp x16, x15
+        x15 = (uint)((n != v) ? ((uint)x16) : ((uint)x15)); // 71007c0774 csel w15, w16, w15, lt
+        x5 = (uint)((n != v) ? 1U : 0U); // 71007c0778 cset w5, lt
+        x19 = (uint)(unchecked(((uint)x19) - (((uint)x15) << 3))); // 71007c077c sub w19, w19, w15, lsl #3
+        goto L_71007bfea8; // 71007c0780 b #0x71007bfea8
+        L_71007c0784: x13 = (uint)((((uint)x7) >> 3)); // 71007c0784 lsr w13, w7, #3
+        x5 = (ulong)(unchecked(x14 - x13)); // 71007c0788 sub x5, x14, x13
+        { ulong _a = x5, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c078c cmp x5, #0
+        x5 = (ulong)((x5 >> 63)); // 71007c0790 lsr x5, x5, #0x3f
+        x13 = (uint)((n != v) ? ((uint)x14) : ((uint)x13)); // 71007c0794 csel w13, w14, w13, lt
+        x7 = (uint)(unchecked(((uint)x7) - (((uint)x13) << 3))); // 71007c0798 sub w7, w7, w13, lsl #3
+        goto L_71007bfed8; // 71007c079c b #0x71007bfed8
+        L_71007c07a0: x27 = (ulong)(x24); // 71007c07a0 mov x27, x24
+        x28 = (ulong)(x25); // 71007c07a4 mov x28, x25
+        goto L_71007c0204; // 71007c07a8 b #0x71007c0204
+        L_71007c07ac: x0 = (ulong)(0xffffffffffffffffUL); // 71007c07ac mov x0, #-1
+        goto L_71007c0618; // 71007c07b0 b #0x71007c0618
+        L_71007c07b4: x0 = (ulong)(0xffffffffffffffb8UL); // 71007c07b4 mov x0, #-0x48
+        goto L_71007c0618; // 71007c07b8 b #0x71007c0618
+        L_71007c07bc: _ea = (x13 + 0x0UL); x3 = (uint)(*(byte*)_ea); // 71007c07bc ldrb w3, [x13]
+        x9 = (uint)(unchecked(((uint)x10) - 0x2U)); // 71007c07c0 sub w9, w10, #2
+        { uint _a = ((uint)x9), _b = 0x5U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c07c4 cmp w9, #5
+        if ((c && !z)) goto L_71007c0814; // 71007c07c8 b.hi #0x71007c0814
+        x14 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c07cc adrp x14, #0x7103842000
+        x14 = (ulong)(unchecked(x14 + 0x38eUL)); // 71007c07d0 add x14, x14, #0x38e
+        x15 = (ulong)(0x71007c07e4UL); // 71007c07d4 adr x15, #0x71007c07e4
+        _ea = (x14 + x9); x16 = (uint)(*(byte*)_ea); // 71007c07d8 ldrb w16, [x14, x9]
+        x15 = (ulong)(unchecked(x15 + (x16 << 2))); // 71007c07dc add x15, x15, x16, lsl #2
+        switch (x15) { case 0x71007c07e4UL: goto L_71007c07e4; case 0x71007c07ecUL: goto L_71007c07ec; case 0x71007c07f4UL: goto L_71007c07f4; case 0x71007c07fcUL: goto L_71007c07fc; case 0x71007c0804UL: goto L_71007c0804; case 0x71007c080cUL: goto L_71007c080c; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c07e0 (corrupt stream; the exe would run garbage)"); } // 71007c07e0 br x15
+        L_71007c07e4: _ea = (x2 + 0xcUL); x9 = (uint)(*(byte*)_ea); // 71007c07e4 ldrb w9, [x2, #0xc]
+        x3 = (ulong)((x3 & 0xff00ffffffffffffUL) | ((x9 & 0xffUL) << 48)); // 71007c07e8 bfi x3, x9, #0x30, #8
+        L_71007c07ec: _ea = (x2 + 0xbUL); x9 = (uint)(*(byte*)_ea); // 71007c07ec ldrb w9, [x2, #0xb]
+        x3 = (ulong)(unchecked(x3 + (x9 << 40))); // 71007c07f0 add x3, x3, x9, lsl #40
+        L_71007c07f4: _ea = (x2 + 0xaUL); x9 = (uint)(*(byte*)_ea); // 71007c07f4 ldrb w9, [x2, #0xa]
+        x3 = (ulong)(unchecked(x3 + (x9 << 32))); // 71007c07f8 add x3, x3, x9, lsl #32
+        L_71007c07fc: _ea = (x2 + 0x9UL); x9 = (uint)(*(byte*)_ea); // 71007c07fc ldrb w9, [x2, #9]
+        x3 = (ulong)(unchecked(x3 + (x9 << 24))); // 71007c0800 add x3, x3, x9, lsl #24
+        L_71007c0804: _ea = (x2 + 0x8UL); x9 = (uint)(*(byte*)_ea); // 71007c0804 ldrb w9, [x2, #8]
+        x3 = (ulong)(unchecked(x3 + (x9 << 16))); // 71007c0808 add x3, x3, x9, lsl #16
+        L_71007c080c: _ea = (x2 + 0x7UL); x9 = (uint)(*(byte*)_ea); // 71007c080c ldrb w9, [x2, #7]
+        x3 = (ulong)(unchecked(x3 + (x9 << 8))); // 71007c0810 add x3, x3, x9, lsl #8
+        L_71007c0814: x9 = (ulong)(unchecked(x10 + x13)); // 71007c0814 add x9, x10, x13
+        _ea = (x9 - 0x1UL); x9 = (uint)(*(byte*)_ea); // 71007c0818 ldurb w9, [x9, #-1]
+        if (((uint)x9) == 0) goto L_71007c099c; // 71007c081c cbz w9, #0x71007c099c
+        x9 = (uint)(BitOperations.LeadingZeroCount(((uint)x9))); // 71007c0820 clz w9, w9
+        x9 = (uint)(unchecked(((uint)x9) - (((uint)x10) << 3))); // 71007c0824 sub w9, w9, w10, lsl #3
+        x21 = (uint)(unchecked(((uint)x9) + 0x29U)); // 71007c0828 add w21, w9, #0x29
+        x9 = (uint)(0x6U); // 71007c082c mov w9, #6
+        goto L_71007bfdac; // 71007c0830 b #0x71007bfdac
+        L_71007c0834: _ea = (x10 + 0x0UL); x17 = (uint)(*(byte*)_ea); // 71007c0834 ldrb w17, [x10]
+        x13 = (uint)(unchecked(((uint)x11) - 0x2U)); // 71007c0838 sub w13, w11, #2
+        { uint _a = ((uint)x13), _b = 0x5U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c083c cmp w13, #5
+        if ((c && !z)) goto L_71007c088c; // 71007c0840 b.hi #0x71007c088c
+        x14 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c0844 adrp x14, #0x7103842000
+        x14 = (ulong)(unchecked(x14 + 0x394UL)); // 71007c0848 add x14, x14, #0x394
+        x15 = (ulong)(0x71007c085cUL); // 71007c084c adr x15, #0x71007c085c
+        _ea = (x14 + x13); x16 = (uint)(*(byte*)_ea); // 71007c0850 ldrb w16, [x14, x13]
+        x15 = (ulong)(unchecked(x15 + (x16 << 2))); // 71007c0854 add x15, x15, x16, lsl #2
+        switch (x15) { case 0x71007c085cUL: goto L_71007c085c; case 0x71007c0864UL: goto L_71007c0864; case 0x71007c086cUL: goto L_71007c086c; case 0x71007c0874UL: goto L_71007c0874; case 0x71007c087cUL: goto L_71007c087c; case 0x71007c0884UL: goto L_71007c0884; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c0858 (corrupt stream; the exe would run garbage)"); } // 71007c0858 br x15
+        L_71007c085c: _ea = (x10 + 0x6UL); x13 = (uint)(*(byte*)_ea); // 71007c085c ldrb w13, [x10, #6]
+        x17 = (ulong)((x17 & 0xff00ffffffffffffUL) | ((x13 & 0xffUL) << 48)); // 71007c0860 bfi x17, x13, #0x30, #8
+        L_71007c0864: _ea = (x10 + 0x5UL); x13 = (uint)(*(byte*)_ea); // 71007c0864 ldrb w13, [x10, #5]
+        x17 = (ulong)(unchecked(x17 + (x13 << 40))); // 71007c0868 add x17, x17, x13, lsl #40
+        L_71007c086c: _ea = (x10 + 0x4UL); x13 = (uint)(*(byte*)_ea); // 71007c086c ldrb w13, [x10, #4]
+        x17 = (ulong)(unchecked(x17 + (x13 << 32))); // 71007c0870 add x17, x17, x13, lsl #32
+        L_71007c0874: _ea = (x10 + 0x3UL); x13 = (uint)(*(byte*)_ea); // 71007c0874 ldrb w13, [x10, #3]
+        x17 = (ulong)(unchecked(x17 + (x13 << 24))); // 71007c0878 add x17, x17, x13, lsl #24
+        L_71007c087c: _ea = (x10 + 0x2UL); x13 = (uint)(*(byte*)_ea); // 71007c087c ldrb w13, [x10, #2]
+        x17 = (ulong)(unchecked(x17 + (x13 << 16))); // 71007c0880 add x17, x17, x13, lsl #16
+        L_71007c0884: _ea = (x10 + 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c0884 ldrb w13, [x10, #1]
+        x17 = (ulong)(unchecked(x17 + (x13 << 8))); // 71007c0888 add x17, x17, x13, lsl #8
+        L_71007c088c: x13 = (ulong)(unchecked(x11 + x10)); // 71007c088c add x13, x11, x10
+        _ea = (x13 - 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c0890 ldurb w13, [x13, #-1]
+        if (((uint)x13) == 0) goto L_71007c099c; // 71007c0894 cbz w13, #0x71007c099c
+        x13 = (uint)(BitOperations.LeadingZeroCount(((uint)x13))); // 71007c0898 clz w13, w13
+        x18 = (ulong)(0UL); // 71007c089c mov x18, xzr
+        x13 = (uint)(unchecked(((uint)x13) - (((uint)x11) << 3))); // 71007c08a0 sub w13, w13, w11, lsl #3
+        x22 = (uint)(unchecked(((uint)x13) + 0x29U)); // 71007c08a4 add w22, w13, #0x29
+        goto L_71007bfdd8; // 71007c08a8 b #0x71007bfdd8
+        L_71007c08ac: _ea = (x11 + 0x0UL); x15 = (uint)(*(byte*)_ea); // 71007c08ac ldrb w15, [x11]
+        x13 = (uint)(unchecked(((uint)x12) - 0x2U)); // 71007c08b0 sub w13, w12, #2
+        { uint _a = ((uint)x13), _b = 0x5U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c08b4 cmp w13, #5
+        if ((c && !z)) goto L_71007c0904; // 71007c08b8 b.hi #0x71007c0904
+        x14 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c08bc adrp x14, #0x7103842000
+        x14 = (ulong)(unchecked(x14 + 0x39aUL)); // 71007c08c0 add x14, x14, #0x39a
+        x16 = (ulong)(0x71007c08d4UL); // 71007c08c4 adr x16, #0x71007c08d4
+        _ea = (x14 + x13); x1 = (uint)(*(byte*)_ea); // 71007c08c8 ldrb w1, [x14, x13]
+        x16 = (ulong)(unchecked(x16 + (x1 << 2))); // 71007c08cc add x16, x16, x1, lsl #2
+        switch (x16) { case 0x71007c08d4UL: goto L_71007c08d4; case 0x71007c08dcUL: goto L_71007c08dc; case 0x71007c08e4UL: goto L_71007c08e4; case 0x71007c08ecUL: goto L_71007c08ec; case 0x71007c08f4UL: goto L_71007c08f4; case 0x71007c08fcUL: goto L_71007c08fc; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c08d0 (corrupt stream; the exe would run garbage)"); } // 71007c08d0 br x16
+        L_71007c08d4: _ea = (x11 + 0x6UL); x13 = (uint)(*(byte*)_ea); // 71007c08d4 ldrb w13, [x11, #6]
+        x15 = (ulong)((x15 & 0xff00ffffffffffffUL) | ((x13 & 0xffUL) << 48)); // 71007c08d8 bfi x15, x13, #0x30, #8
+        L_71007c08dc: _ea = (x11 + 0x5UL); x13 = (uint)(*(byte*)_ea); // 71007c08dc ldrb w13, [x11, #5]
+        x15 = (ulong)(unchecked(x15 + (x13 << 40))); // 71007c08e0 add x15, x15, x13, lsl #40
+        L_71007c08e4: _ea = (x11 + 0x4UL); x13 = (uint)(*(byte*)_ea); // 71007c08e4 ldrb w13, [x11, #4]
+        x15 = (ulong)(unchecked(x15 + (x13 << 32))); // 71007c08e8 add x15, x15, x13, lsl #32
+        L_71007c08ec: _ea = (x11 + 0x3UL); x13 = (uint)(*(byte*)_ea); // 71007c08ec ldrb w13, [x11, #3]
+        x15 = (ulong)(unchecked(x15 + (x13 << 24))); // 71007c08f0 add x15, x15, x13, lsl #24
+        L_71007c08f4: _ea = (x11 + 0x2UL); x13 = (uint)(*(byte*)_ea); // 71007c08f4 ldrb w13, [x11, #2]
+        x15 = (ulong)(unchecked(x15 + (x13 << 16))); // 71007c08f8 add x15, x15, x13, lsl #16
+        L_71007c08fc: _ea = (x11 + 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c08fc ldrb w13, [x11, #1]
+        x15 = (ulong)(unchecked(x15 + (x13 << 8))); // 71007c0900 add x15, x15, x13, lsl #8
+        L_71007c0904: x13 = (ulong)(unchecked(x12 + x11)); // 71007c0904 add x13, x12, x11
+        _ea = (x13 - 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c0908 ldurb w13, [x13, #-1]
+        if (((uint)x13) == 0) goto L_71007c099c; // 71007c090c cbz w13, #0x71007c099c
+        x13 = (uint)(BitOperations.LeadingZeroCount(((uint)x13))); // 71007c0910 clz w13, w13
+        x16 = (ulong)(0UL); // 71007c0914 mov x16, xzr
+        x13 = (uint)(unchecked(((uint)x13) - (((uint)x12) << 3))); // 71007c0918 sub w13, w13, w12, lsl #3
+        x19 = (uint)(unchecked(((uint)x13) + 0x29U)); // 71007c091c add w19, w13, #0x29
+        goto L_71007bfe04; // 71007c0920 b #0x71007bfe04
+        L_71007c0924: _ea = (x12 + 0x0UL); x13 = (uint)(*(byte*)_ea); // 71007c0924 ldrb w13, [x12]
+        x14 = (ulong)(unchecked(x0 - 0x2UL)); // 71007c0928 sub x14, x0, #2
+        { ulong _a = x14, _b = 0x5UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c092c cmp x14, #5
+        if ((c && !z)) goto L_71007c097c; // 71007c0930 b.hi #0x71007c097c
+        x1 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c0934 adrp x1, #0x7103842000
+        x1 = (ulong)(unchecked(x1 + 0x3a0UL)); // 71007c0938 add x1, x1, #0x3a0
+        x5 = (ulong)(0x71007c094cUL); // 71007c093c adr x5, #0x71007c094c
+        _ea = (x1 + x14); x7 = (uint)(*(byte*)_ea); // 71007c0940 ldrb w7, [x1, x14]
+        x5 = (ulong)(unchecked(x5 + (x7 << 2))); // 71007c0944 add x5, x5, x7, lsl #2
+        switch (x5) { case 0x71007c094cUL: goto L_71007c094c; case 0x71007c0954UL: goto L_71007c0954; case 0x71007c095cUL: goto L_71007c095c; case 0x71007c0964UL: goto L_71007c0964; case 0x71007c096cUL: goto L_71007c096c; case 0x71007c0974UL: goto L_71007c0974; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c0948 (corrupt stream; the exe would run garbage)"); } // 71007c0948 br x5
+        L_71007c094c: _ea = (x12 + 0x6UL); x14 = (uint)(*(byte*)_ea); // 71007c094c ldrb w14, [x12, #6]
+        x13 = (ulong)((x13 & 0xff00ffffffffffffUL) | ((x14 & 0xffUL) << 48)); // 71007c0950 bfi x13, x14, #0x30, #8
+        L_71007c0954: _ea = (x12 + 0x5UL); x14 = (uint)(*(byte*)_ea); // 71007c0954 ldrb w14, [x12, #5]
+        x13 = (ulong)(unchecked(x13 + (x14 << 40))); // 71007c0958 add x13, x13, x14, lsl #40
+        L_71007c095c: _ea = (x12 + 0x4UL); x14 = (uint)(*(byte*)_ea); // 71007c095c ldrb w14, [x12, #4]
+        x13 = (ulong)(unchecked(x13 + (x14 << 32))); // 71007c0960 add x13, x13, x14, lsl #32
+        L_71007c0964: _ea = (x12 + 0x3UL); x14 = (uint)(*(byte*)_ea); // 71007c0964 ldrb w14, [x12, #3]
+        x13 = (ulong)(unchecked(x13 + (x14 << 24))); // 71007c0968 add x13, x13, x14, lsl #24
+        L_71007c096c: _ea = (x12 + 0x2UL); x14 = (uint)(*(byte*)_ea); // 71007c096c ldrb w14, [x12, #2]
+        x13 = (ulong)(unchecked(x13 + (x14 << 16))); // 71007c0970 add x13, x13, x14, lsl #16
+        L_71007c0974: _ea = (x12 + 0x1UL); x14 = (uint)(*(byte*)_ea); // 71007c0974 ldrb w14, [x12, #1]
+        x13 = (ulong)(unchecked(x13 + (x14 << 8))); // 71007c0978 add x13, x13, x14, lsl #8
+        L_71007c097c: x14 = (ulong)(unchecked(x0 + x12)); // 71007c097c add x14, x0, x12
+        _ea = (x14 - 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0980 ldurb w1, [x14, #-1]
+        if (((uint)x1) == 0) goto L_71007c099c; // 71007c0984 cbz w1, #0x71007c099c
+        x1 = (uint)(BitOperations.LeadingZeroCount(((uint)x1))); // 71007c0988 clz w1, w1
+        x14 = (ulong)(0UL); // 71007c098c mov x14, xzr
+        x0 = (uint)(unchecked(((uint)x1) - (((uint)x0) << 3))); // 71007c0990 sub w0, w1, w0, lsl #3
+        x7 = (uint)(unchecked(((uint)x0) + 0x29U)); // 71007c0994 add w7, w0, #0x29
+        goto L_71007bfe34; // 71007c0998 b #0x71007bfe34
+        L_71007c099c: x0 = (ulong)(0xffffffffffffffecUL); // 71007c099c mov x0, #-0x14
+        goto L_71007c0618; // 71007c09a0 b #0x71007c0618
+        L_71007c09a4: x5 = (uint)(0x3U); // 71007c09a4 mov w5, #3
+        goto L_71007bfe5c; // 71007c09a8 b #0x71007bfe5c
+        L_71007c09ac: x1 = (uint)(0x3U); // 71007c09ac mov w1, #3
+        goto L_71007bfe84; // 71007c09b0 b #0x71007bfe84
+        L_71007c09b4: x5 = (uint)(0x3U); // 71007c09b4 mov w5, #3
+        goto L_71007bfeb0; // 71007c09b8 b #0x71007bfeb0
+        L_71007c09bc: x5 = (uint)(0x3U); // 71007c09bc mov w5, #3
+        goto L_71007bfee0; // 71007c09c0 b #0x71007bfee0
+        L_71007c09c4: x8 = (ulong)(unchecked(x10 + x18)); // 71007c09c4 add x8, x10, x18
+        goto L_71007c03d4; // 71007c09c8 b #0x71007c03d4
+        L_71007c09cc: _ea = (sp + 0x18UL); x23 = (ulong)(*(ulong*)_ea); // 71007c09cc ldr x23, [sp, #0x18]
+        x17 = (ulong)(unchecked(x11 + x16)); // 71007c09d0 add x17, x11, x16
+        goto L_71007c04cc; // 71007c09d4 b #0x71007c04cc
+        L_71007c09d8: _ea = (sp + 0x10UL); x3 = (ulong)(*(ulong*)_ea); // 71007c09d8 ldr x3, [sp, #0x10]
+        x15 = (ulong)(unchecked(x12 + x14)); // 71007c09dc add x15, x12, x14
+        goto L_71007c05c0; // 71007c09e0 b #0x71007c05c0
+        L_71007c1d60: sp = (ulong)(unchecked(sp - 0x90UL)); // 71007c1d60 sub sp, sp, #0x90
+        _ea = (sp + 0x30UL); *(ulong*)_ea = (ulong)x29; *(ulong*)(_ea + 8) = (ulong)x30; // 71007c1d64 stp x29, x30, [sp, #0x30]
+        _ea = (sp + 0x40UL); *(ulong*)_ea = (ulong)x28; *(ulong*)(_ea + 8) = (ulong)x27; // 71007c1d68 stp x28, x27, [sp, #0x40]
+        _ea = (sp + 0x50UL); *(ulong*)_ea = (ulong)x26; *(ulong*)(_ea + 8) = (ulong)x25; // 71007c1d6c stp x26, x25, [sp, #0x50]
+        _ea = (sp + 0x60UL); *(ulong*)_ea = (ulong)x24; *(ulong*)(_ea + 8) = (ulong)x23; // 71007c1d70 stp x24, x23, [sp, #0x60]
+        _ea = (sp + 0x70UL); *(ulong*)_ea = (ulong)x22; *(ulong*)(_ea + 8) = (ulong)x21; // 71007c1d74 stp x22, x21, [sp, #0x70]
+        _ea = (sp + 0x80UL); *(ulong*)_ea = (ulong)x20; *(ulong*)(_ea + 8) = (ulong)x19; // 71007c1d78 stp x20, x19, [sp, #0x80]
+        { ulong _a = x3, _b = 0xaUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1d7c cmp x3, #0xa
+        if (!c) goto L_71007c278c; // 71007c1d80 b.lo #0x71007c278c
+        _ea = (x2 + 0x0UL); x10 = (uint)(*(ushort*)_ea); // 71007c1d84 ldrh w10, [x2]
+        x8 = (ulong)(x0); // 71007c1d88 mov x8, x0
+        _ea = (x2 + 0x2UL); x11 = (uint)(*(ushort*)_ea); // 71007c1d8c ldrh w11, [x2, #2]
+        x9 = (ulong)(unchecked(x10 + x11)); // 71007c1d90 add x9, x10, x11
+        _ea = (x2 + 0x4UL); x12 = (uint)(*(ushort*)_ea); // 71007c1d94 ldrh w12, [x2, #4]
+        x9 = (ulong)(unchecked(x9 + x12)); // 71007c1d98 add x9, x9, x12
+        x9 = (ulong)(unchecked(x9 + 0x6UL)); // 71007c1d9c add x9, x9, #6
+        { ulong _a = x3, _b = x9, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x0 = (ulong)(_t); // 71007c1da0 subs x0, x3, x9
+        if (!c) goto L_71007c278c; // 71007c1da4 b.lo #0x71007c278c
+        if (((uint)x10) == 0) goto L_71007c259c; // 71007c1da8 cbz w10, #0x71007c259c
+        _ea = (x4 + 0x2UL); x18 = (uint)(*(ushort*)_ea); // 71007c1dac ldrh w18, [x4, #2]
+        x13 = (ulong)(unchecked(x2 + 0x6UL)); // 71007c1db0 add x13, x2, #6
+        { uint _a = ((uint)x10), _b = 0x8U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c1db4 cmp w10, #8
+        if (!c) goto L_71007c25a4; // 71007c1db8 b.lo #0x71007c25a4
+        x9 = (ulong)(unchecked(x10 + x13)); // 71007c1dbc add x9, x10, x13
+        _ea = (x9 - 0x1UL); x14 = (uint)(*(byte*)_ea); // 71007c1dc0 ldurb w14, [x9, #-1]
+        if (((uint)x14) == 0) goto L_71007c2564; // 71007c1dc4 cbz w14, #0x71007c2564
+        x9 = (ulong)(unchecked(x10 - 0x2UL)); // 71007c1dc8 sub x9, x10, #2
+        x14 = (uint)(BitOperations.LeadingZeroCount(((uint)x14))); // 71007c1dcc clz w14, w14
+        x25 = (uint)(unchecked(((uint)x14) - 0x17U)); // 71007c1dd0 sub w25, w14, #0x17
+        _ea = (x2 + x9); x22 = (ulong)(*(ulong*)_ea); // 71007c1dd4 ldr x22, [x2, x9]
+        L_71007c1dd8: if (((uint)x11) == 0) goto L_71007c259c; // 71007c1dd8 cbz w11, #0x71007c259c
+        x10 = (ulong)(unchecked(x13 + x10)); // 71007c1ddc add x10, x13, x10
+        { uint _a = ((uint)x11), _b = 0x8U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c1de0 cmp w11, #8
+        if (!c) goto L_71007c261c; // 71007c1de4 b.lo #0x71007c261c
+        x13 = (ulong)(unchecked(x11 + x10)); // 71007c1de8 add x13, x11, x10
+        _ea = (x13 - 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c1dec ldurb w13, [x13, #-1]
+        if (((uint)x13) == 0) goto L_71007c2564; // 71007c1df0 cbz w13, #0x71007c2564
+        x7 = (ulong)(unchecked(x11 - 0x8UL)); // 71007c1df4 sub x7, x11, #8
+        x13 = (uint)(BitOperations.LeadingZeroCount(((uint)x13))); // 71007c1df8 clz w13, w13
+        x24 = (uint)(unchecked(((uint)x13) - 0x17U)); // 71007c1dfc sub w24, w13, #0x17
+        _ea = (x10 + x7); x5 = (ulong)(*(ulong*)_ea); // 71007c1e00 ldr x5, [x10, x7]
+        L_71007c1e04: if (((uint)x12) == 0) goto L_71007c259c; // 71007c1e04 cbz w12, #0x71007c259c
+        x11 = (ulong)(unchecked(x10 + x11)); // 71007c1e08 add x11, x10, x11
+        { uint _a = ((uint)x12), _b = 0x8U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c1e0c cmp w12, #8
+        if (!c) goto L_71007c2694; // 71007c1e10 b.lo #0x71007c2694
+        x13 = (ulong)(unchecked(x12 + x11)); // 71007c1e14 add x13, x12, x11
+        _ea = (x13 - 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c1e18 ldurb w13, [x13, #-1]
+        if (((uint)x13) == 0) goto L_71007c2564; // 71007c1e1c cbz w13, #0x71007c2564
+        x3 = (ulong)(unchecked(x12 - 0x8UL)); // 71007c1e20 sub x3, x12, #8
+        x13 = (uint)(BitOperations.LeadingZeroCount(((uint)x13))); // 71007c1e24 clz w13, w13
+        x20 = (uint)(unchecked(((uint)x13) - 0x17U)); // 71007c1e28 sub w20, w13, #0x17
+        _ea = (x11 + x3); x16 = (ulong)(*(ulong*)_ea); // 71007c1e2c ldr x16, [x11, x3]
+        L_71007c1e30: if (x0 == 0) goto L_71007c259c; // 71007c1e30 cbz x0, #0x71007c259c
+        x12 = (ulong)(unchecked(x11 + x12)); // 71007c1e34 add x12, x11, x12
+        { ulong _a = x0, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x14 = (ulong)(_t); // 71007c1e38 subs x14, x0, #8
+        if (!c) goto L_71007c270c; // 71007c1e3c b.lo #0x71007c270c
+        x13 = (ulong)(unchecked(x0 + x12)); // 71007c1e40 add x13, x0, x12
+        _ea = (x13 - 0x1UL); x15 = (uint)(*(byte*)_ea); // 71007c1e44 ldurb w15, [x13, #-1]
+        if (((uint)x15) == 0) goto L_71007c2564; // 71007c1e48 cbz w15, #0x71007c2564
+        { ulong _a = x0, _b = 0x78UL, _r = unchecked(_a + _b); n = (long)_r < 0; z = _r == 0; c = _r < _a; v = ((~(_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1e4c cmn x0, #0x78
+        if ((c && !z)) goto L_71007c2e80; // 71007c1e50 b.hi #0x71007c2e80
+        _ea = (x12 + x14); x13 = (ulong)(*(ulong*)_ea); // 71007c1e54 ldr x13, [x12, x14]
+        x15 = (uint)(BitOperations.LeadingZeroCount(((uint)x15))); // 71007c1e58 clz w15, w15
+        x6 = (uint)(unchecked(((uint)x15) - 0x17U)); // 71007c1e5c sub w6, w15, #0x17
+        L_71007c1e60: x17 = (ulong)(unchecked(x1 + 0x3UL)); // 71007c1e60 add x17, x1, #3
+        { uint _a = ((uint)x25), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c1e64 cmp w25, #0x40
+        if ((c && !z)) goto L_71007c2ec0; // 71007c1e68 b.hi #0x71007c2ec0
+        { ulong _a = x9, _b = 0xeUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1e6c cmp x9, #0xe
+        if ((n != v)) goto L_71007c2300; // 71007c1e70 b.lt #0x71007c2300
+        x0 = (uint)((((uint)x25) >> 3)); // 71007c1e74 lsr w0, w25, #3
+        x15 = (uint)(0U); // 71007c1e78 mov w15, wzr
+        x25 = (uint)((((uint)x25) & 0x7U)); // 71007c1e7c and w25, w25, #7
+        L_71007c1e80: x9 = (ulong)(unchecked(x9 - x0)); // 71007c1e80 sub x9, x9, x0
+        _ea = (x2 + x9); x22 = (ulong)(*(ulong*)_ea); // 71007c1e84 ldr x22, [x2, x9]
+        L_71007c1e88: x0 = (ulong)(unchecked(x8 + (x17 >> 2))); // 71007c1e88 add x0, x8, x17, lsr #2
+        { uint _a = ((uint)x24), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c1e8c cmp w24, #0x40
+        _ea = (sp + 0x28UL); *(ulong*)_ea = (ulong)x0; // 71007c1e90 str x0, [sp, #0x28]
+        if ((c && !z)) goto L_71007c2ec8; // 71007c1e94 b.hi #0x71007c2ec8
+        { ulong _a = x7, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1e98 cmp x7, #8
+        if ((n != v)) goto L_71007c231c; // 71007c1e9c b.lt #0x71007c231c
+        x5 = (uint)((((uint)x24) >> 3)); // 71007c1ea0 lsr w5, w24, #3
+        x0 = (uint)(0U); // 71007c1ea4 mov w0, wzr
+        x24 = (uint)((((uint)x24) & 0x7U)); // 71007c1ea8 and w24, w24, #7
+        L_71007c1eac: x7 = (ulong)(unchecked(x7 - x5)); // 71007c1eac sub x7, x7, x5
+        _ea = (x10 + x7); x5 = (ulong)(*(ulong*)_ea); // 71007c1eb0 ldr x5, [x10, x7]
+        L_71007c1eb4: _ea = (sp + 0x28UL); x19 = (ulong)(*(ulong*)_ea); // 71007c1eb4 ldr x19, [sp, #0x28]
+        { uint _a = ((uint)x20), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c1eb8 cmp w20, #0x40
+        x26 = (ulong)(unchecked(x19 + (x17 >> 2))); // 71007c1ebc add x26, x19, x17, lsr #2
+        if ((c && !z)) goto L_71007c2ed0; // 71007c1ec0 b.hi #0x71007c2ed0
+        { ulong _a = x3, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1ec4 cmp x3, #8
+        if ((n != v)) goto L_71007c2330; // 71007c1ec8 b.lt #0x71007c2330
+        x16 = (uint)((((uint)x20) >> 3)); // 71007c1ecc lsr w16, w20, #3
+        x21 = (uint)(0U); // 71007c1ed0 mov w21, wzr
+        x20 = (uint)((((uint)x20) & 0x7U)); // 71007c1ed4 and w20, w20, #7
+        L_71007c1ed8: x3 = (ulong)(unchecked(x3 - x16)); // 71007c1ed8 sub x3, x3, x16
+        _ea = (x11 + x3); x16 = (ulong)(*(ulong*)_ea); // 71007c1edc ldr x16, [x11, x3]
+        L_71007c1ee0: x27 = (ulong)(unchecked(x26 + (x17 >> 2))); // 71007c1ee0 add x27, x26, x17, lsr #2
+        x23 = (ulong)(unchecked(x8 + x1)); // 71007c1ee4 add x23, x8, x1
+        { uint _a = ((uint)x6), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c1ee8 cmp w6, #0x40
+        if ((c && !z)) goto L_71007c2ed8; // 71007c1eec b.hi #0x71007c2ed8
+        { ulong _a = x14, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1ef0 cmp x14, #8
+        if ((n != v)) goto L_71007c2344; // 71007c1ef4 b.lt #0x71007c2344
+        x13 = (uint)((((uint)x6) >> 3)); // 71007c1ef8 lsr w13, w6, #3
+        x19 = (uint)(0U); // 71007c1efc mov w19, wzr
+        x6 = (uint)((((uint)x6) & 0x7U)); // 71007c1f00 and w6, w6, #7
+        L_71007c1f04: x14 = (ulong)(unchecked(x14 - x13)); // 71007c1f04 sub x14, x14, x13
+        _ea = (x12 + x14); x13 = (ulong)(*(ulong*)_ea); // 71007c1f08 ldr x13, [x12, x14]
+        L_71007c1f0c: x17 = (ulong)(unchecked(x4 + 0x4UL)); // 71007c1f0c add x17, x4, #4
+        x4 = (ulong)(unchecked(x23 - 0x7UL)); // 71007c1f10 sub x4, x23, #7
+        _ea = (sp + 0x8UL); *(ulong*)_ea = (ulong)x23; // 71007c1f14 str x23, [sp, #8]
+        x18 = (uint)(unchecked(0U - ((uint)x18))); // 71007c1f18 neg w18, w18
+        x18 = (uint)((((uint)x18) & 0x3fU)); // 71007c1f1c and w18, w18, #0x3f
+        _ea = (sp + 0x20UL); *(ulong*)_ea = (ulong)x26; // 71007c1f20 str x26, [sp, #0x20]
+        { ulong _a = x27, _b = x4, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1f24 cmp x27, x4
+        _ea = (sp + 0x10UL); *(ulong*)_ea = (ulong)x27; *(ulong*)(_ea + 8) = (ulong)x1; // 71007c1f28 stp x27, x1, [sp, #0x10]
+        if (c) goto L_71007c23c4; // 71007c1f2c b.hs #0x71007c23c4
+        x15 = (uint)((((uint)x0) | ((uint)x15))); // 71007c1f30 orr w15, w0, w15
+        x15 = (uint)((((uint)x15) | ((uint)x21))); // 71007c1f34 orr w15, w15, w21
+        x15 = (uint)((((uint)x15) | ((uint)x19))); // 71007c1f38 orr w15, w15, w19
+        if (((uint)x15) != 0) goto L_71007c23c4; // 71007c1f3c cbnz w15, #0x71007c23c4
+        _ea = (sp + 0x28UL); x28 = (ulong)(*(ulong*)_ea); // 71007c1f40 ldr x28, [sp, #0x28]
+        x21 = (ulong)(x27); // 71007c1f44 mov x21, x27
+        L_71007c1f48: x15 = (ulong)((x22 << (int)(x25 & 63))); // 71007c1f48 lsl x15, x22, x25
+        x19 = (ulong)((x16 << (int)(x20 & 63))); // 71007c1f4c lsl x19, x16, x20
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c1f50 lsr x15, x15, x18
+        x19 = (ulong)((x19 >> (int)(x18 & 63))); // 71007c1f54 lsr x19, x19, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c1f58 add x15, x17, x15, lsl #2
+        x19 = (ulong)(unchecked(x17 + (x19 << 2))); // 71007c1f5c add x19, x17, x19, lsl #2
+        _ea = (x15 + 0x0UL); x0 = (uint)(*(ushort*)_ea); // 71007c1f60 ldrh w0, [x15]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x0); // 71007c1f64 strh w0, [x8]
+        _ea = (x15 + 0x2UL); x0 = (uint)(*(byte*)_ea); // 71007c1f68 ldrb w0, [x15, #2]
+        _ea = (x15 + 0x3UL); x15 = (uint)(*(byte*)_ea); // 71007c1f6c ldrb w15, [x15, #3]
+        x8 = (ulong)(unchecked(x8 + x15)); // 71007c1f70 add x8, x8, x15
+        x15 = (ulong)((x5 << (int)(x24 & 63))); // 71007c1f74 lsl x15, x5, x24
+        x0 = (uint)(unchecked(((uint)x25) + ((uint)x0))); // 71007c1f78 add w0, w25, w0
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c1f7c lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c1f80 add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c1f84 ldrh w1, [x15]
+        _ea = (x28 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c1f88 strh w1, [x28]
+        _ea = (x19 + 0x0UL); x23 = (uint)(*(ushort*)_ea); // 71007c1f8c ldrh w23, [x19]
+        _ea = (x15 + 0x2UL); x1 = (uint)(*(byte*)_ea); // 71007c1f90 ldrb w1, [x15, #2]
+        _ea = (x15 + 0x3UL); x15 = (uint)(*(byte*)_ea); // 71007c1f94 ldrb w15, [x15, #3]
+        _ea = (x26 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x23); // 71007c1f98 strh w23, [x26]
+        x1 = (uint)(unchecked(((uint)x24) + ((uint)x1))); // 71007c1f9c add w1, w24, w1
+        x15 = (ulong)(unchecked(x28 + x15)); // 71007c1fa0 add x15, x28, x15
+        _ea = (x19 + 0x2UL); x23 = (uint)(*(byte*)_ea); // 71007c1fa4 ldrb w23, [x19, #2]
+        _ea = (x19 + 0x3UL); x19 = (uint)(*(byte*)_ea); // 71007c1fa8 ldrb w19, [x19, #3]
+        x20 = (uint)(unchecked(((uint)x20) + ((uint)x23))); // 71007c1fac add w20, w20, w23
+        x23 = (ulong)((x13 << (int)(x6 & 63))); // 71007c1fb0 lsl x23, x13, x6
+        x19 = (ulong)(unchecked(x26 + x19)); // 71007c1fb4 add x19, x26, x19
+        x23 = (ulong)((x23 >> (int)(x18 & 63))); // 71007c1fb8 lsr x23, x23, x18
+        x23 = (ulong)(unchecked(x17 + (x23 << 2))); // 71007c1fbc add x23, x17, x23, lsl #2
+        _ea = (x23 + 0x0UL); x24 = (uint)(*(ushort*)_ea); // 71007c1fc0 ldrh w24, [x23]
+        _ea = (x21 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x24); // 71007c1fc4 strh w24, [x21]
+        _ea = (x23 + 0x2UL); x24 = (uint)(*(byte*)_ea); // 71007c1fc8 ldrb w24, [x23, #2]
+        _ea = (x23 + 0x3UL); x23 = (uint)(*(byte*)_ea); // 71007c1fcc ldrb w23, [x23, #3]
+        x21 = (ulong)(unchecked(x21 + x23)); // 71007c1fd0 add x21, x21, x23
+        x23 = (ulong)((x22 << (int)(x0 & 63))); // 71007c1fd4 lsl x23, x22, x0
+        x6 = (uint)(unchecked(((uint)x6) + ((uint)x24))); // 71007c1fd8 add w6, w6, w24
+        x23 = (ulong)((x23 >> (int)(x18 & 63))); // 71007c1fdc lsr x23, x23, x18
+        x23 = (ulong)(unchecked(x17 + (x23 << 2))); // 71007c1fe0 add x23, x17, x23, lsl #2
+        _ea = (x23 + 0x0UL); x24 = (uint)(*(ushort*)_ea); // 71007c1fe4 ldrh w24, [x23]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x24); // 71007c1fe8 strh w24, [x8]
+        _ea = (x23 + 0x2UL); x24 = (uint)(*(byte*)_ea); // 71007c1fec ldrb w24, [x23, #2]
+        _ea = (x23 + 0x3UL); x23 = (uint)(*(byte*)_ea); // 71007c1ff0 ldrb w23, [x23, #3]
+        x8 = (ulong)(unchecked(x8 + x23)); // 71007c1ff4 add x8, x8, x23
+        x23 = (ulong)((x5 << (int)(x1 & 63))); // 71007c1ff8 lsl x23, x5, x1
+        x0 = (uint)(unchecked(((uint)x0) + ((uint)x24))); // 71007c1ffc add w0, w0, w24
+        x23 = (ulong)((x23 >> (int)(x18 & 63))); // 71007c2000 lsr x23, x23, x18
+        x23 = (ulong)(unchecked(x17 + (x23 << 2))); // 71007c2004 add x23, x17, x23, lsl #2
+        _ea = (x23 + 0x0UL); x24 = (uint)(*(ushort*)_ea); // 71007c2008 ldrh w24, [x23]
+        _ea = (x15 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x24); // 71007c200c strh w24, [x15]
+        _ea = (x23 + 0x2UL); x24 = (uint)(*(byte*)_ea); // 71007c2010 ldrb w24, [x23, #2]
+        _ea = (x23 + 0x3UL); x23 = (uint)(*(byte*)_ea); // 71007c2014 ldrb w23, [x23, #3]
+        x15 = (ulong)(unchecked(x15 + x23)); // 71007c2018 add x15, x15, x23
+        x23 = (ulong)((x16 << (int)(x20 & 63))); // 71007c201c lsl x23, x16, x20
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x24))); // 71007c2020 add w1, w1, w24
+        x23 = (ulong)((x23 >> (int)(x18 & 63))); // 71007c2024 lsr x23, x23, x18
+        x23 = (ulong)(unchecked(x17 + (x23 << 2))); // 71007c2028 add x23, x17, x23, lsl #2
+        _ea = (x23 + 0x0UL); x24 = (uint)(*(ushort*)_ea); // 71007c202c ldrh w24, [x23]
+        _ea = (x19 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x24); // 71007c2030 strh w24, [x19]
+        _ea = (x23 + 0x2UL); x24 = (uint)(*(byte*)_ea); // 71007c2034 ldrb w24, [x23, #2]
+        _ea = (x23 + 0x3UL); x23 = (uint)(*(byte*)_ea); // 71007c2038 ldrb w23, [x23, #3]
+        x19 = (ulong)(unchecked(x19 + x23)); // 71007c203c add x19, x19, x23
+        x23 = (ulong)((x13 << (int)(x6 & 63))); // 71007c2040 lsl x23, x13, x6
+        x20 = (uint)(unchecked(((uint)x20) + ((uint)x24))); // 71007c2044 add w20, w20, w24
+        x23 = (ulong)((x23 >> (int)(x18 & 63))); // 71007c2048 lsr x23, x23, x18
+        x23 = (ulong)(unchecked(x17 + (x23 << 2))); // 71007c204c add x23, x17, x23, lsl #2
+        _ea = (x23 + 0x0UL); x24 = (uint)(*(ushort*)_ea); // 71007c2050 ldrh w24, [x23]
+        _ea = (x21 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x24); // 71007c2054 strh w24, [x21]
+        _ea = (x23 + 0x2UL); x24 = (uint)(*(byte*)_ea); // 71007c2058 ldrb w24, [x23, #2]
+        _ea = (x23 + 0x3UL); x23 = (uint)(*(byte*)_ea); // 71007c205c ldrb w23, [x23, #3]
+        x23 = (ulong)(unchecked(x21 + x23)); // 71007c2060 add x23, x21, x23
+        x21 = (ulong)((x22 << (int)(x0 & 63))); // 71007c2064 lsl x21, x22, x0
+        x6 = (uint)(unchecked(((uint)x6) + ((uint)x24))); // 71007c2068 add w6, w6, w24
+        x21 = (ulong)((x21 >> (int)(x18 & 63))); // 71007c206c lsr x21, x21, x18
+        x21 = (ulong)(unchecked(x17 + (x21 << 2))); // 71007c2070 add x21, x17, x21, lsl #2
+        _ea = (x21 + 0x0UL); x24 = (uint)(*(ushort*)_ea); // 71007c2074 ldrh w24, [x21]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x24); // 71007c2078 strh w24, [x8]
+        _ea = (x21 + 0x2UL); x24 = (uint)(*(byte*)_ea); // 71007c207c ldrb w24, [x21, #2]
+        x24 = (uint)(unchecked(((uint)x0) + ((uint)x24))); // 71007c2080 add w24, w0, w24
+        _ea = (x21 + 0x3UL); x0 = (uint)(*(byte*)_ea); // 71007c2084 ldrb w0, [x21, #3]
+        x8 = (ulong)(unchecked(x8 + x0)); // 71007c2088 add x8, x8, x0
+        x0 = (ulong)((x5 << (int)(x1 & 63))); // 71007c208c lsl x0, x5, x1
+        x0 = (ulong)((x0 >> (int)(x18 & 63))); // 71007c2090 lsr x0, x0, x18
+        x21 = (ulong)(unchecked(x17 + (x0 << 2))); // 71007c2094 add x21, x17, x0, lsl #2
+        _ea = (x21 + 0x0UL); x0 = (uint)(*(ushort*)_ea); // 71007c2098 ldrh w0, [x21]
+        _ea = (x15 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x0); // 71007c209c strh w0, [x15]
+        _ea = (x21 + 0x2UL); x0 = (uint)(*(byte*)_ea); // 71007c20a0 ldrb w0, [x21, #2]
+        x0 = (uint)(unchecked(((uint)x1) + ((uint)x0))); // 71007c20a4 add w0, w1, w0
+        _ea = (x21 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c20a8 ldrb w1, [x21, #3]
+        x21 = (ulong)(unchecked(x15 + x1)); // 71007c20ac add x21, x15, x1
+        x15 = (ulong)((x16 << (int)(x20 & 63))); // 71007c20b0 lsl x15, x16, x20
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c20b4 lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c20b8 add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c20bc ldrh w1, [x15]
+        _ea = (x19 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c20c0 strh w1, [x19]
+        _ea = (x15 + 0x2UL); x1 = (uint)(*(byte*)_ea); // 71007c20c4 ldrb w1, [x15, #2]
+        _ea = (x15 + 0x3UL); x15 = (uint)(*(byte*)_ea); // 71007c20c8 ldrb w15, [x15, #3]
+        x26 = (ulong)(unchecked(x19 + x15)); // 71007c20cc add x26, x19, x15
+        x15 = (ulong)((x13 << (int)(x6 & 63))); // 71007c20d0 lsl x15, x13, x6
+        x20 = (uint)(unchecked(((uint)x20) + ((uint)x1))); // 71007c20d4 add w20, w20, w1
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c20d8 lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c20dc add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c20e0 ldrh w1, [x15]
+        _ea = (x23 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c20e4 strh w1, [x23]
+        _ea = (x15 + 0x2UL); x1 = (uint)(*(byte*)_ea); // 71007c20e8 ldrb w1, [x15, #2]
+        _ea = (x15 + 0x3UL); x15 = (uint)(*(byte*)_ea); // 71007c20ec ldrb w15, [x15, #3]
+        x29 = (ulong)(unchecked(x23 + x15)); // 71007c20f0 add x29, x23, x15
+        x15 = (ulong)((x22 << (int)(x24 & 63))); // 71007c20f4 lsl x15, x22, x24
+        x6 = (uint)(unchecked(((uint)x6) + ((uint)x1))); // 71007c20f8 add w6, w6, w1
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c20fc lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c2100 add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c2104 ldrh w1, [x15]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c2108 strh w1, [x8]
+        _ea = (x15 + 0x2UL); x1 = (uint)(*(byte*)_ea); // 71007c210c ldrb w1, [x15, #2]
+        _ea = (x15 + 0x3UL); x28 = (uint)(*(byte*)_ea); // 71007c2110 ldrb w28, [x15, #3]
+        x15 = (ulong)((x5 << (int)(x0 & 63))); // 71007c2114 lsl x15, x5, x0
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c2118 lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c211c add x15, x17, x15, lsl #2
+        x25 = (uint)(unchecked(((uint)x24) + ((uint)x1))); // 71007c2120 add w25, w24, w1
+        _ea = (x15 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c2124 ldrh w1, [x15]
+        { uint _a = ((uint)x25), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2128 cmp w25, #0x40
+        _ea = (x21 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c212c strh w1, [x21]
+        _ea = (x15 + 0x2UL); x19 = (uint)(*(byte*)_ea); // 71007c2130 ldrb w19, [x15, #2]
+        _ea = (x15 + 0x3UL); x30 = (uint)(*(byte*)_ea); // 71007c2134 ldrb w30, [x15, #3]
+        x15 = (ulong)((x16 << (int)(x20 & 63))); // 71007c2138 lsl x15, x16, x20
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c213c lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c2140 add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c2144 ldrh w1, [x15]
+        _ea = (x26 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c2148 strh w1, [x26]
+        x1 = (ulong)((x13 << (int)(x6 & 63))); // 71007c214c lsl x1, x13, x6
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2150 lsr x1, x1, x18
+        _ea = (x15 + 0x2UL); x27 = (uint)(*(byte*)_ea); // 71007c2154 ldrb w27, [x15, #2]
+        _ea = (x15 + 0x3UL); x15 = (uint)(*(byte*)_ea); // 71007c2158 ldrb w15, [x15, #3]
+        x23 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c215c add x23, x17, x1, lsl #2
+        _ea = (x23 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c2160 ldrh w1, [x23]
+        _ea = (x29 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c2164 strh w1, [x29]
+        if ((c && !z)) goto L_71007c2794; // 71007c2168 b.hi #0x71007c2794
+        { ulong _a = x9, _b = 0xeUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c216c cmp x9, #0xe
+        if ((n != v)) goto L_71007c2234; // 71007c2170 b.lt #0x71007c2234
+        x22 = (uint)((((uint)x25) >> 3)); // 71007c2174 lsr w22, w25, #3
+        x1 = (uint)(0U); // 71007c2178 mov w1, wzr
+        x25 = (uint)((((uint)x25) & 0x7U)); // 71007c217c and w25, w25, #7
+        L_71007c2180: x9 = (ulong)(unchecked(x9 - x22)); // 71007c2180 sub x9, x9, x22
+        _ea = (x2 + x9); x22 = (ulong)(*(ulong*)_ea); // 71007c2184 ldr x22, [x2, x9]
+        L_71007c2188: x24 = (uint)(unchecked(((uint)x0) + ((uint)x19))); // 71007c2188 add w24, w0, w19
+        _ea = (x23 + 0x2UL); x0 = (uint)(*(byte*)_ea); // 71007c218c ldrb w0, [x23, #2]
+        { uint _a = ((uint)x24), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2190 cmp w24, #0x40
+        _ea = (x23 + 0x3UL); x19 = (uint)(*(byte*)_ea); // 71007c2194 ldrb w19, [x23, #3]
+        if ((c && !z)) goto L_71007c279c; // 71007c2198 b.hi #0x71007c279c
+        { ulong _a = x7, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c219c cmp x7, #8
+        if ((n != v)) goto L_71007c2250; // 71007c21a0 b.lt #0x71007c2250
+        x5 = (uint)((((uint)x24) >> 3)); // 71007c21a4 lsr w5, w24, #3
+        x23 = (uint)(0U); // 71007c21a8 mov w23, wzr
+        x24 = (uint)((((uint)x24) & 0x7U)); // 71007c21ac and w24, w24, #7
+        L_71007c21b0: x7 = (ulong)(unchecked(x7 - x5)); // 71007c21b0 sub x7, x7, x5
+        _ea = (x10 + x7); x5 = (ulong)(*(ulong*)_ea); // 71007c21b4 ldr x5, [x10, x7]
+        L_71007c21b8: x20 = (uint)(unchecked(((uint)x20) + ((uint)x27))); // 71007c21b8 add w20, w20, w27
+        { uint _a = ((uint)x20), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c21bc cmp w20, #0x40
+        if ((c && !z)) goto L_71007c27a4; // 71007c21c0 b.hi #0x71007c27a4
+        { ulong _a = x3, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c21c4 cmp x3, #8
+        if ((n != v)) goto L_71007c2264; // 71007c21c8 b.lt #0x71007c2264
+        x16 = (uint)((((uint)x20) >> 3)); // 71007c21cc lsr w16, w20, #3
+        x27 = (uint)(0U); // 71007c21d0 mov w27, wzr
+        x20 = (uint)((((uint)x20) & 0x7U)); // 71007c21d4 and w20, w20, #7
+        L_71007c21d8: x3 = (ulong)(unchecked(x3 - x16)); // 71007c21d8 sub x3, x3, x16
+        _ea = (x11 + x3); x16 = (ulong)(*(ulong*)_ea); // 71007c21dc ldr x16, [x11, x3]
+        L_71007c21e0: x6 = (uint)(unchecked(((uint)x6) + ((uint)x0))); // 71007c21e0 add w6, w6, w0
+        { uint _a = ((uint)x6), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c21e4 cmp w6, #0x40
+        if ((c && !z)) goto L_71007c27ac; // 71007c21e8 b.hi #0x71007c27ac
+        { ulong _a = x14, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c21ec cmp x14, #8
+        if ((n != v)) goto L_71007c2278; // 71007c21f0 b.lt #0x71007c2278
+        x13 = (uint)((((uint)x6) >> 3)); // 71007c21f4 lsr w13, w6, #3
+        x0 = (uint)(0U); // 71007c21f8 mov w0, wzr
+        x6 = (uint)((((uint)x6) & 0x7U)); // 71007c21fc and w6, w6, #7
+        L_71007c2200: x14 = (ulong)(unchecked(x14 - x13)); // 71007c2200 sub x14, x14, x13
+        _ea = (x12 + x14); x13 = (ulong)(*(ulong*)_ea); // 71007c2204 ldr x13, [x12, x14]
+        L_71007c2208: x8 = (ulong)(unchecked(x8 + x28)); // 71007c2208 add x8, x8, x28
+        x28 = (ulong)(unchecked(x21 + x30)); // 71007c220c add x28, x21, x30
+        x21 = (ulong)(unchecked(x29 + x19)); // 71007c2210 add x21, x29, x19
+        x26 = (ulong)(unchecked(x26 + x15)); // 71007c2214 add x26, x26, x15
+        { ulong _a = x21, _b = x4, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2218 cmp x21, x4
+        if (c) goto L_71007c23cc; // 71007c221c b.hs #0x71007c23cc
+        x15 = (uint)((((uint)x23) | ((uint)x1))); // 71007c2220 orr w15, w23, w1
+        x15 = (uint)((((uint)x15) | ((uint)x27))); // 71007c2224 orr w15, w15, w27
+        x15 = (uint)((((uint)x15) | ((uint)x0))); // 71007c2228 orr w15, w15, w0
+        if (((uint)x15) == 0) goto L_71007c1f48; // 71007c222c cbz w15, #0x71007c1f48
+        goto L_71007c23cc; // 71007c2230 b #0x71007c23cc
+        L_71007c2234: { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2234 cmp x9, #6
+        if (!z) goto L_71007c228c; // 71007c2238 b.ne #0x71007c228c
+        { uint _a = ((uint)x25), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c223c cmp w25, #0x40
+        x9 = (uint)(0x1U); // 71007c2240 mov w9, #1
+        x1 = (uint)(c ? unchecked(((uint)x9) + 1) : ((uint)x9)); // 71007c2244 cinc w1, w9, hs
+        x9 = (uint)(0x6U); // 71007c2248 mov w9, #6
+        goto L_71007c2188; // 71007c224c b #0x71007c2188
+        L_71007c2250: if (x7 != 0) goto L_71007c22ac; // 71007c2250 cbnz x7, #0x71007c22ac
+        { uint _a = ((uint)x24), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2254 cmp w24, #0x40
+        x23 = (uint)(0x1U); // 71007c2258 mov w23, #1
+        x23 = (uint)(c ? unchecked(((uint)x23) + 1) : ((uint)x23)); // 71007c225c cinc w23, w23, hs
+        goto L_71007c21b8; // 71007c2260 b #0x71007c21b8
+        L_71007c2264: if (x3 != 0) goto L_71007c22c8; // 71007c2264 cbnz x3, #0x71007c22c8
+        { uint _a = ((uint)x20), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2268 cmp w20, #0x40
+        x27 = (uint)(0x1U); // 71007c226c mov w27, #1
+        x27 = (uint)(c ? unchecked(((uint)x27) + 1) : ((uint)x27)); // 71007c2270 cinc w27, w27, hs
+        goto L_71007c21e0; // 71007c2274 b #0x71007c21e0
+        L_71007c2278: if (x14 != 0) goto L_71007c22e4; // 71007c2278 cbnz x14, #0x71007c22e4
+        { uint _a = ((uint)x6), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c227c cmp w6, #0x40
+        x0 = (uint)(0x1U); // 71007c2280 mov w0, #1
+        x0 = (uint)(c ? unchecked(((uint)x0) + 1) : ((uint)x0)); // 71007c2284 cinc w0, w0, hs
+        goto L_71007c2208; // 71007c2288 b #0x71007c2208
+        L_71007c228c: x22 = (uint)((((uint)x25) >> 3)); // 71007c228c lsr w22, w25, #3
+        x24 = (uint)(unchecked(((uint)x9) - 0x6U)); // 71007c2290 sub w24, w9, #6
+        x1 = (ulong)(unchecked(x9 - x22)); // 71007c2294 sub x1, x9, x22
+        { ulong _a = x1, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2298 cmp x1, #6
+        x22 = (uint)((n != v) ? ((uint)x24) : ((uint)x22)); // 71007c229c csel w22, w24, w22, lt
+        x1 = (uint)((n != v) ? 1U : 0U); // 71007c22a0 cset w1, lt
+        x25 = (uint)(unchecked(((uint)x25) - (((uint)x22) << 3))); // 71007c22a4 sub w25, w25, w22, lsl #3
+        goto L_71007c2180; // 71007c22a8 b #0x71007c2180
+        L_71007c22ac: x5 = (uint)((((uint)x24) >> 3)); // 71007c22ac lsr w5, w24, #3
+        x23 = (ulong)(unchecked(x7 - x5)); // 71007c22b0 sub x23, x7, x5
+        { ulong _a = x23, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c22b4 cmp x23, #0
+        x23 = (ulong)((x23 >> 63)); // 71007c22b8 lsr x23, x23, #0x3f
+        x5 = (uint)((n != v) ? ((uint)x7) : ((uint)x5)); // 71007c22bc csel w5, w7, w5, lt
+        x24 = (uint)(unchecked(((uint)x24) - (((uint)x5) << 3))); // 71007c22c0 sub w24, w24, w5, lsl #3
+        goto L_71007c21b0; // 71007c22c4 b #0x71007c21b0
+        L_71007c22c8: x16 = (uint)((((uint)x20) >> 3)); // 71007c22c8 lsr w16, w20, #3
+        x27 = (ulong)(unchecked(x3 - x16)); // 71007c22cc sub x27, x3, x16
+        { ulong _a = x27, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c22d0 cmp x27, #0
+        x27 = (ulong)((x27 >> 63)); // 71007c22d4 lsr x27, x27, #0x3f
+        x16 = (uint)((n != v) ? ((uint)x3) : ((uint)x16)); // 71007c22d8 csel w16, w3, w16, lt
+        x20 = (uint)(unchecked(((uint)x20) - (((uint)x16) << 3))); // 71007c22dc sub w20, w20, w16, lsl #3
+        goto L_71007c21d8; // 71007c22e0 b #0x71007c21d8
+        L_71007c22e4: x13 = (uint)((((uint)x6) >> 3)); // 71007c22e4 lsr w13, w6, #3
+        x0 = (ulong)(unchecked(x14 - x13)); // 71007c22e8 sub x0, x14, x13
+        { ulong _a = x0, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c22ec cmp x0, #0
+        x0 = (ulong)((x0 >> 63)); // 71007c22f0 lsr x0, x0, #0x3f
+        x13 = (uint)((n != v) ? ((uint)x14) : ((uint)x13)); // 71007c22f4 csel w13, w14, w13, lt
+        x6 = (uint)(unchecked(((uint)x6) - (((uint)x13) << 3))); // 71007c22f8 sub w6, w6, w13, lsl #3
+        goto L_71007c2200; // 71007c22fc b #0x71007c2200
+        L_71007c2300: { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2300 cmp x9, #6
+        if (!z) goto L_71007c2358; // 71007c2304 b.ne #0x71007c2358
+        { uint _a = ((uint)x25), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2308 cmp w25, #0x40
+        x9 = (uint)(0x1U); // 71007c230c mov w9, #1
+        x15 = (uint)(c ? unchecked(((uint)x9) + 1) : ((uint)x9)); // 71007c2310 cinc w15, w9, hs
+        x9 = (uint)(0x6U); // 71007c2314 mov w9, #6
+        goto L_71007c1e88; // 71007c2318 b #0x71007c1e88
+        L_71007c231c: if (x7 != 0) goto L_71007c2378; // 71007c231c cbnz x7, #0x71007c2378
+        { uint _a = ((uint)x24), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2320 cmp w24, #0x40
+        x0 = (uint)(0x1U); // 71007c2324 mov w0, #1
+        x0 = (uint)(c ? unchecked(((uint)x0) + 1) : ((uint)x0)); // 71007c2328 cinc w0, w0, hs
+        goto L_71007c1eb4; // 71007c232c b #0x71007c1eb4
+        L_71007c2330: if (x3 != 0) goto L_71007c2390; // 71007c2330 cbnz x3, #0x71007c2390
+        { uint _a = ((uint)x20), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2334 cmp w20, #0x40
+        x19 = (uint)(0x1U); // 71007c2338 mov w19, #1
+        x21 = (uint)(c ? unchecked(((uint)x19) + 1) : ((uint)x19)); // 71007c233c cinc w21, w19, hs
+        goto L_71007c1ee0; // 71007c2340 b #0x71007c1ee0
+        L_71007c2344: if (x14 != 0) goto L_71007c23a8; // 71007c2344 cbnz x14, #0x71007c23a8
+        { uint _a = ((uint)x6), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2348 cmp w6, #0x40
+        x17 = (uint)(0x1U); // 71007c234c mov w17, #1
+        x19 = (uint)(c ? unchecked(((uint)x17) + 1) : ((uint)x17)); // 71007c2350 cinc w19, w17, hs
+        goto L_71007c1f0c; // 71007c2354 b #0x71007c1f0c
+        L_71007c2358: x0 = (uint)((((uint)x25) >> 3)); // 71007c2358 lsr w0, w25, #3
+        x19 = (uint)(unchecked(((uint)x9) - 0x6U)); // 71007c235c sub w19, w9, #6
+        x15 = (ulong)(unchecked(x9 - x0)); // 71007c2360 sub x15, x9, x0
+        { ulong _a = x15, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2364 cmp x15, #6
+        x0 = (uint)((n != v) ? ((uint)x19) : ((uint)x0)); // 71007c2368 csel w0, w19, w0, lt
+        x15 = (uint)((n != v) ? 1U : 0U); // 71007c236c cset w15, lt
+        x25 = (uint)(unchecked(((uint)x25) - (((uint)x0) << 3))); // 71007c2370 sub w25, w25, w0, lsl #3
+        goto L_71007c1e80; // 71007c2374 b #0x71007c1e80
+        L_71007c2378: x5 = (uint)((((uint)x24) >> 3)); // 71007c2378 lsr w5, w24, #3
+        { ulong _a = x7, _b = x5, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c237c cmp x7, x5
+        x5 = (uint)((n != v) ? ((uint)x7) : ((uint)x5)); // 71007c2380 csel w5, w7, w5, lt
+        x0 = (uint)((n != v) ? 1U : 0U); // 71007c2384 cset w0, lt
+        x24 = (uint)(unchecked(((uint)x24) - (((uint)x5) << 3))); // 71007c2388 sub w24, w24, w5, lsl #3
+        goto L_71007c1eac; // 71007c238c b #0x71007c1eac
+        L_71007c2390: x16 = (uint)((((uint)x20) >> 3)); // 71007c2390 lsr w16, w20, #3
+        { ulong _a = x3, _b = x16, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2394 cmp x3, x16
+        x16 = (uint)((n != v) ? ((uint)x3) : ((uint)x16)); // 71007c2398 csel w16, w3, w16, lt
+        x21 = (uint)((n != v) ? 1U : 0U); // 71007c239c cset w21, lt
+        x20 = (uint)(unchecked(((uint)x20) - (((uint)x16) << 3))); // 71007c23a0 sub w20, w20, w16, lsl #3
+        goto L_71007c1ed8; // 71007c23a4 b #0x71007c1ed8
+        L_71007c23a8: x13 = (uint)((((uint)x6) >> 3)); // 71007c23a8 lsr w13, w6, #3
+        x17 = (ulong)(unchecked(x14 - x13)); // 71007c23ac sub x17, x14, x13
+        { ulong _a = x17, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c23b0 cmp x17, #0
+        x19 = (ulong)((x17 >> 63)); // 71007c23b4 lsr x19, x17, #0x3f
+        x13 = (uint)((n != v) ? ((uint)x14) : ((uint)x13)); // 71007c23b8 csel w13, w14, w13, lt
+        x6 = (uint)(unchecked(((uint)x6) - (((uint)x13) << 3))); // 71007c23bc sub w6, w6, w13, lsl #3
+        goto L_71007c1f04; // 71007c23c0 b #0x71007c1f04
+        L_71007c23c4: _ea = (sp + 0x28UL); x28 = (ulong)(*(ulong*)_ea); // 71007c23c4 ldr x28, [sp, #0x28]
+        x21 = (ulong)(x27); // 71007c23c8 mov x21, x27
+        L_71007c23cc: _ea = (sp + 0x28UL); x15 = (ulong)(*(ulong*)_ea); // 71007c23cc ldr x15, [sp, #0x28]
+        x0 = (ulong)(0xffffffffffffffecUL); // 71007c23d0 mov x0, #-0x14
+        { ulong _a = x8, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c23d4 cmp x8, x15
+        if ((c && !z)) goto L_71007c2e80; // 71007c23d8 b.hi #0x71007c2e80
+        _ea = (sp + 0x20UL); x30 = (ulong)(*(ulong*)_ea); // 71007c23dc ldr x30, [sp, #0x20]
+        { ulong _a = x28, _b = x30, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c23e0 cmp x28, x30
+        if ((c && !z)) goto L_71007c2e80; // 71007c23e4 b.hi #0x71007c2e80
+        _ea = (sp + 0x10UL); x29 = (ulong)(*(ulong*)_ea); x27 = (ulong)(*(ulong*)(_ea + 8)); // 71007c23e8 ldp x29, x27, [sp, #0x10]
+        { ulong _a = x26, _b = x29, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c23ec cmp x26, x29
+        if ((c && !z)) goto L_71007c2e80; // 71007c23f0 b.hi #0x71007c2e80
+        { uint _a = ((uint)x25), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c23f4 cmp w25, #0x40
+        if ((c && !z)) goto L_71007c27b4; // 71007c23f8 b.hi #0x71007c27b4
+        _ea = (sp + 0x28UL); x15 = (ulong)(*(ulong*)_ea); // 71007c23fc ldr x15, [sp, #0x28]
+        x15 = (ulong)(unchecked(x15 - 0x7UL)); // 71007c2400 sub x15, x15, #7
+        L_71007c2404: { ulong _a = x9, _b = 0xeUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2404 cmp x9, #0xe
+        if ((n != v)) goto L_71007c24c8; // 71007c2408 b.lt #0x71007c24c8
+        x1 = (uint)(0U); // 71007c240c mov w1, wzr
+        x19 = (uint)((((uint)x25) >> 3)); // 71007c2410 lsr w19, w25, #3
+        x25 = (uint)((((uint)x25) & 0x7U)); // 71007c2414 and w25, w25, #7
+        L_71007c2418: x9 = (ulong)(unchecked(x9 - ((ulong)(uint)((uint)x19)))); // 71007c2418 sub x9, x9, w19, uxtw
+        { ulong _a = x8, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c241c cmp x8, x15
+        _ea = (x2 + x9); x22 = (ulong)(*(ulong*)_ea); // 71007c2420 ldr x22, [x2, x9]
+        if (c) goto L_71007c24e0; // 71007c2424 b.hs #0x71007c24e0
+        if (((uint)x1) != 0) goto L_71007c24e0; // 71007c2428 cbnz w1, #0x71007c24e0
+        x1 = (ulong)((x22 << (int)(x25 & 63))); // 71007c242c lsl x1, x22, x25
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2430 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2434 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x19 = (uint)(*(ushort*)_ea); // 71007c2438 ldrh w19, [x1]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x19); // 71007c243c strh w19, [x8]
+        _ea = (x1 + 0x2UL); x19 = (uint)(*(byte*)_ea); // 71007c2440 ldrb w19, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2444 ldrb w1, [x1, #3]
+        x19 = (uint)(unchecked(((uint)x25) + ((uint)x19))); // 71007c2448 add w19, w25, w19
+        x8 = (ulong)(unchecked(x8 + x1)); // 71007c244c add x8, x8, x1
+        x1 = (ulong)((x22 << (int)(x19 & 63))); // 71007c2450 lsl x1, x22, x19
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2454 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2458 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x23 = (uint)(*(ushort*)_ea); // 71007c245c ldrh w23, [x1]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x23); // 71007c2460 strh w23, [x8]
+        _ea = (x1 + 0x2UL); x23 = (uint)(*(byte*)_ea); // 71007c2464 ldrb w23, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2468 ldrb w1, [x1, #3]
+        x19 = (uint)(unchecked(((uint)x19) + ((uint)x23))); // 71007c246c add w19, w19, w23
+        x8 = (ulong)(unchecked(x8 + x1)); // 71007c2470 add x8, x8, x1
+        x1 = (ulong)((x22 << (int)(x19 & 63))); // 71007c2474 lsl x1, x22, x19
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2478 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c247c add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x23 = (uint)(*(ushort*)_ea); // 71007c2480 ldrh w23, [x1]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x23); // 71007c2484 strh w23, [x8]
+        _ea = (x1 + 0x2UL); x23 = (uint)(*(byte*)_ea); // 71007c2488 ldrb w23, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c248c ldrb w1, [x1, #3]
+        x19 = (uint)(unchecked(((uint)x19) + ((uint)x23))); // 71007c2490 add w19, w19, w23
+        x8 = (ulong)(unchecked(x8 + x1)); // 71007c2494 add x8, x8, x1
+        x1 = (ulong)((x22 << (int)(x19 & 63))); // 71007c2498 lsl x1, x22, x19
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c249c lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c24a0 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x23 = (uint)(*(ushort*)_ea); // 71007c24a4 ldrh w23, [x1]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x23); // 71007c24a8 strh w23, [x8]
+        _ea = (x1 + 0x2UL); x23 = (uint)(*(byte*)_ea); // 71007c24ac ldrb w23, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c24b0 ldrb w1, [x1, #3]
+        x25 = (uint)(unchecked(((uint)x19) + ((uint)x23))); // 71007c24b4 add w25, w19, w23
+        x8 = (ulong)(unchecked(x8 + x1)); // 71007c24b8 add x8, x8, x1
+        { uint _a = ((uint)x25), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c24bc cmp w25, #0x40
+        if ((!c || z)) goto L_71007c2404; // 71007c24c0 b.ls #0x71007c2404
+        goto L_71007c27b4; // 71007c24c4 b #0x71007c27b4
+        L_71007c24c8: { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c24c8 cmp x9, #6
+        if (!z) goto L_71007c251c; // 71007c24cc b.ne #0x71007c251c
+        _ea = (sp + 0x28UL); x9 = (ulong)(*(ulong*)_ea); // 71007c24d0 ldr x9, [sp, #0x28]
+        x15 = (ulong)(unchecked(x9 - 0x2UL)); // 71007c24d4 sub x15, x9, #2
+        x9 = (uint)(0x6U); // 71007c24d8 mov w9, #6
+        goto L_71007c24f0; // 71007c24dc b #0x71007c24f0
+        L_71007c24e0: _ea = (sp + 0x28UL); x15 = (ulong)(*(ulong*)_ea); // 71007c24e0 ldr x15, [sp, #0x28]
+        { uint _a = ((uint)x25), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c24e4 cmp w25, #0x40
+        x15 = (ulong)(unchecked(x15 - 0x2UL)); // 71007c24e8 sub x15, x15, #2
+        if ((c && !z)) goto L_71007c2518; // 71007c24ec b.hi #0x71007c2518
+        L_71007c24f0: { ulong _a = x9, _b = 0xeUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c24f0 cmp x9, #0xe
+        if ((n != v)) goto L_71007c253c; // 71007c24f4 b.lt #0x71007c253c
+        x1 = (uint)(0U); // 71007c24f8 mov w1, wzr
+        x19 = (uint)((((uint)x25) >> 3)); // 71007c24fc lsr w19, w25, #3
+        x25 = (uint)((((uint)x25) & 0x7U)); // 71007c2500 and w25, w25, #7
+        L_71007c2504: x9 = (ulong)(unchecked(x9 - ((ulong)(uint)((uint)x19)))); // 71007c2504 sub x9, x9, w19, uxtw
+        { ulong _a = x8, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2508 cmp x8, x15
+        _ea = (x2 + x9); x22 = (ulong)(*(ulong*)_ea); // 71007c250c ldr x22, [x2, x9]
+        if ((c && !z)) goto L_71007c2518; // 71007c2510 b.hi #0x71007c2518
+        if (((uint)x1) == 0) goto L_71007c256c; // 71007c2514 cbz w1, #0x71007c256c
+        L_71007c2518: goto L_71007c27e4; // 71007c2518 b #0x71007c27e4
+        L_71007c251c: x19 = (uint)((((uint)x25) >> 3)); // 71007c251c lsr w19, w25, #3
+        x22 = (uint)(unchecked(((uint)x9) - 0x6U)); // 71007c2520 sub w22, w9, #6
+        x1 = (ulong)(unchecked(x9 - x19)); // 71007c2524 sub x1, x9, x19
+        { ulong _a = x1, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2528 cmp x1, #6
+        x19 = (uint)((n != v) ? ((uint)x22) : ((uint)x19)); // 71007c252c csel w19, w22, w19, lt
+        x1 = (uint)((n != v) ? 1U : 0U); // 71007c2530 cset w1, lt
+        x25 = (uint)(unchecked(((uint)x25) - (((uint)x19) << 3))); // 71007c2534 sub w25, w25, w19, lsl #3
+        goto L_71007c2418; // 71007c2538 b #0x71007c2418
+        L_71007c253c: { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c253c cmp x9, #6
+        if (z) goto L_71007c27e4; // 71007c2540 b.eq #0x71007c27e4
+        x19 = (uint)((((uint)x25) >> 3)); // 71007c2544 lsr w19, w25, #3
+        x22 = (uint)(unchecked(((uint)x9) - 0x6U)); // 71007c2548 sub w22, w9, #6
+        x1 = (ulong)(unchecked(x9 - x19)); // 71007c254c sub x1, x9, x19
+        { ulong _a = x1, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2550 cmp x1, #6
+        x19 = (uint)((n != v) ? ((uint)x22) : ((uint)x19)); // 71007c2554 csel w19, w22, w19, lt
+        x1 = (uint)((n != v) ? 1U : 0U); // 71007c2558 cset w1, lt
+        x25 = (uint)(unchecked(((uint)x25) - (((uint)x19) << 3))); // 71007c255c sub w25, w25, w19, lsl #3
+        goto L_71007c2504; // 71007c2560 b #0x71007c2504
+        L_71007c2564: x0 = (ulong)(0xffffffffffffffffUL); // 71007c2564 mov x0, #-1
+        goto L_71007c2e80; // 71007c2568 b #0x71007c2e80
+        L_71007c256c: x1 = (ulong)((x22 << (int)(x25 & 63))); // 71007c256c lsl x1, x22, x25
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2570 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2574 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x19 = (uint)(*(ushort*)_ea); // 71007c2578 ldrh w19, [x1]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x19); // 71007c257c strh w19, [x8]
+        _ea = (x1 + 0x2UL); x19 = (uint)(*(byte*)_ea); // 71007c2580 ldrb w19, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2584 ldrb w1, [x1, #3]
+        x25 = (uint)(unchecked(((uint)x25) + ((uint)x19))); // 71007c2588 add w25, w25, w19
+        x8 = (ulong)(unchecked(x8 + x1)); // 71007c258c add x8, x8, x1
+        { uint _a = ((uint)x25), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2590 cmp w25, #0x40
+        if ((!c || z)) goto L_71007c24f0; // 71007c2594 b.ls #0x71007c24f0
+        goto L_71007c27e4; // 71007c2598 b #0x71007c27e4
+        L_71007c259c: x0 = (ulong)(0xffffffffffffffb8UL); // 71007c259c mov x0, #-0x48
+        goto L_71007c2e80; // 71007c25a0 b #0x71007c2e80
+        L_71007c25a4: _ea = (x13 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007c25a4 ldrb w22, [x13]
+        x9 = (uint)(unchecked(((uint)x10) - 0x2U)); // 71007c25a8 sub w9, w10, #2
+        { uint _a = ((uint)x9), _b = 0x5U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c25ac cmp w9, #5
+        if ((c && !z)) goto L_71007c25fc; // 71007c25b0 b.hi #0x71007c25fc
+        x14 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c25b4 adrp x14, #0x7103842000
+        x14 = (ulong)(unchecked(x14 + 0x3acUL)); // 71007c25b8 add x14, x14, #0x3ac
+        x15 = (ulong)(0x71007c25ccUL); // 71007c25bc adr x15, #0x71007c25cc
+        _ea = (x14 + x9); x16 = (uint)(*(byte*)_ea); // 71007c25c0 ldrb w16, [x14, x9]
+        x15 = (ulong)(unchecked(x15 + (x16 << 2))); // 71007c25c4 add x15, x15, x16, lsl #2
+        switch (x15) { case 0x71007c25ccUL: goto L_71007c25cc; case 0x71007c25d4UL: goto L_71007c25d4; case 0x71007c25dcUL: goto L_71007c25dc; case 0x71007c25e4UL: goto L_71007c25e4; case 0x71007c25ecUL: goto L_71007c25ec; case 0x71007c25f4UL: goto L_71007c25f4; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c25c8 (corrupt stream; the exe would run garbage)"); } // 71007c25c8 br x15
+        L_71007c25cc: _ea = (x2 + 0xcUL); x9 = (uint)(*(byte*)_ea); // 71007c25cc ldrb w9, [x2, #0xc]
+        x22 = (ulong)((x22 & 0xff00ffffffffffffUL) | ((x9 & 0xffUL) << 48)); // 71007c25d0 bfi x22, x9, #0x30, #8
+        L_71007c25d4: _ea = (x2 + 0xbUL); x9 = (uint)(*(byte*)_ea); // 71007c25d4 ldrb w9, [x2, #0xb]
+        x22 = (ulong)(unchecked(x22 + (x9 << 40))); // 71007c25d8 add x22, x22, x9, lsl #40
+        L_71007c25dc: _ea = (x2 + 0xaUL); x9 = (uint)(*(byte*)_ea); // 71007c25dc ldrb w9, [x2, #0xa]
+        x22 = (ulong)(unchecked(x22 + (x9 << 32))); // 71007c25e0 add x22, x22, x9, lsl #32
+        L_71007c25e4: _ea = (x2 + 0x9UL); x9 = (uint)(*(byte*)_ea); // 71007c25e4 ldrb w9, [x2, #9]
+        x22 = (ulong)(unchecked(x22 + (x9 << 24))); // 71007c25e8 add x22, x22, x9, lsl #24
+        L_71007c25ec: _ea = (x2 + 0x8UL); x9 = (uint)(*(byte*)_ea); // 71007c25ec ldrb w9, [x2, #8]
+        x22 = (ulong)(unchecked(x22 + (x9 << 16))); // 71007c25f0 add x22, x22, x9, lsl #16
+        L_71007c25f4: _ea = (x2 + 0x7UL); x9 = (uint)(*(byte*)_ea); // 71007c25f4 ldrb w9, [x2, #7]
+        x22 = (ulong)(unchecked(x22 + (x9 << 8))); // 71007c25f8 add x22, x22, x9, lsl #8
+        L_71007c25fc: x9 = (ulong)(unchecked(x10 + x13)); // 71007c25fc add x9, x10, x13
+        _ea = (x9 - 0x1UL); x9 = (uint)(*(byte*)_ea); // 71007c2600 ldurb w9, [x9, #-1]
+        if (((uint)x9) == 0) goto L_71007c278c; // 71007c2604 cbz w9, #0x71007c278c
+        x9 = (uint)(BitOperations.LeadingZeroCount(((uint)x9))); // 71007c2608 clz w9, w9
+        x9 = (uint)(unchecked(((uint)x9) - (((uint)x10) << 3))); // 71007c260c sub w9, w9, w10, lsl #3
+        x25 = (uint)(unchecked(((uint)x9) + 0x29U)); // 71007c2610 add w25, w9, #0x29
+        x9 = (uint)(0x6U); // 71007c2614 mov w9, #6
+        goto L_71007c1dd8; // 71007c2618 b #0x71007c1dd8
+        L_71007c261c: _ea = (x10 + 0x0UL); x5 = (uint)(*(byte*)_ea); // 71007c261c ldrb w5, [x10]
+        x13 = (uint)(unchecked(((uint)x11) - 0x2U)); // 71007c2620 sub w13, w11, #2
+        { uint _a = ((uint)x13), _b = 0x5U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2624 cmp w13, #5
+        if ((c && !z)) goto L_71007c2674; // 71007c2628 b.hi #0x71007c2674
+        x14 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c262c adrp x14, #0x7103842000
+        x14 = (ulong)(unchecked(x14 + 0x3b2UL)); // 71007c2630 add x14, x14, #0x3b2
+        x15 = (ulong)(0x71007c2644UL); // 71007c2634 adr x15, #0x71007c2644
+        _ea = (x14 + x13); x16 = (uint)(*(byte*)_ea); // 71007c2638 ldrb w16, [x14, x13]
+        x15 = (ulong)(unchecked(x15 + (x16 << 2))); // 71007c263c add x15, x15, x16, lsl #2
+        switch (x15) { case 0x71007c2644UL: goto L_71007c2644; case 0x71007c264cUL: goto L_71007c264c; case 0x71007c2654UL: goto L_71007c2654; case 0x71007c265cUL: goto L_71007c265c; case 0x71007c2664UL: goto L_71007c2664; case 0x71007c266cUL: goto L_71007c266c; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c2640 (corrupt stream; the exe would run garbage)"); } // 71007c2640 br x15
+        L_71007c2644: _ea = (x10 + 0x6UL); x13 = (uint)(*(byte*)_ea); // 71007c2644 ldrb w13, [x10, #6]
+        x5 = (ulong)((x5 & 0xff00ffffffffffffUL) | ((x13 & 0xffUL) << 48)); // 71007c2648 bfi x5, x13, #0x30, #8
+        L_71007c264c: _ea = (x10 + 0x5UL); x13 = (uint)(*(byte*)_ea); // 71007c264c ldrb w13, [x10, #5]
+        x5 = (ulong)(unchecked(x5 + (x13 << 40))); // 71007c2650 add x5, x5, x13, lsl #40
+        L_71007c2654: _ea = (x10 + 0x4UL); x13 = (uint)(*(byte*)_ea); // 71007c2654 ldrb w13, [x10, #4]
+        x5 = (ulong)(unchecked(x5 + (x13 << 32))); // 71007c2658 add x5, x5, x13, lsl #32
+        L_71007c265c: _ea = (x10 + 0x3UL); x13 = (uint)(*(byte*)_ea); // 71007c265c ldrb w13, [x10, #3]
+        x5 = (ulong)(unchecked(x5 + (x13 << 24))); // 71007c2660 add x5, x5, x13, lsl #24
+        L_71007c2664: _ea = (x10 + 0x2UL); x13 = (uint)(*(byte*)_ea); // 71007c2664 ldrb w13, [x10, #2]
+        x5 = (ulong)(unchecked(x5 + (x13 << 16))); // 71007c2668 add x5, x5, x13, lsl #16
+        L_71007c266c: _ea = (x10 + 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c266c ldrb w13, [x10, #1]
+        x5 = (ulong)(unchecked(x5 + (x13 << 8))); // 71007c2670 add x5, x5, x13, lsl #8
+        L_71007c2674: x13 = (ulong)(unchecked(x11 + x10)); // 71007c2674 add x13, x11, x10
+        _ea = (x13 - 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c2678 ldurb w13, [x13, #-1]
+        if (((uint)x13) == 0) goto L_71007c278c; // 71007c267c cbz w13, #0x71007c278c
+        x13 = (uint)(BitOperations.LeadingZeroCount(((uint)x13))); // 71007c2680 clz w13, w13
+        x7 = (ulong)(0UL); // 71007c2684 mov x7, xzr
+        x13 = (uint)(unchecked(((uint)x13) - (((uint)x11) << 3))); // 71007c2688 sub w13, w13, w11, lsl #3
+        x24 = (uint)(unchecked(((uint)x13) + 0x29U)); // 71007c268c add w24, w13, #0x29
+        goto L_71007c1e04; // 71007c2690 b #0x71007c1e04
+        L_71007c2694: _ea = (x11 + 0x0UL); x16 = (uint)(*(byte*)_ea); // 71007c2694 ldrb w16, [x11]
+        x13 = (uint)(unchecked(((uint)x12) - 0x2U)); // 71007c2698 sub w13, w12, #2
+        { uint _a = ((uint)x13), _b = 0x5U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c269c cmp w13, #5
+        if ((c && !z)) goto L_71007c26ec; // 71007c26a0 b.hi #0x71007c26ec
+        x14 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c26a4 adrp x14, #0x7103842000
+        x14 = (ulong)(unchecked(x14 + 0x3b8UL)); // 71007c26a8 add x14, x14, #0x3b8
+        x15 = (ulong)(0x71007c26bcUL); // 71007c26ac adr x15, #0x71007c26bc
+        _ea = (x14 + x13); x17 = (uint)(*(byte*)_ea); // 71007c26b0 ldrb w17, [x14, x13]
+        x15 = (ulong)(unchecked(x15 + (x17 << 2))); // 71007c26b4 add x15, x15, x17, lsl #2
+        switch (x15) { case 0x71007c26bcUL: goto L_71007c26bc; case 0x71007c26c4UL: goto L_71007c26c4; case 0x71007c26ccUL: goto L_71007c26cc; case 0x71007c26d4UL: goto L_71007c26d4; case 0x71007c26dcUL: goto L_71007c26dc; case 0x71007c26e4UL: goto L_71007c26e4; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c26b8 (corrupt stream; the exe would run garbage)"); } // 71007c26b8 br x15
+        L_71007c26bc: _ea = (x11 + 0x6UL); x13 = (uint)(*(byte*)_ea); // 71007c26bc ldrb w13, [x11, #6]
+        x16 = (ulong)((x16 & 0xff00ffffffffffffUL) | ((x13 & 0xffUL) << 48)); // 71007c26c0 bfi x16, x13, #0x30, #8
+        L_71007c26c4: _ea = (x11 + 0x5UL); x13 = (uint)(*(byte*)_ea); // 71007c26c4 ldrb w13, [x11, #5]
+        x16 = (ulong)(unchecked(x16 + (x13 << 40))); // 71007c26c8 add x16, x16, x13, lsl #40
+        L_71007c26cc: _ea = (x11 + 0x4UL); x13 = (uint)(*(byte*)_ea); // 71007c26cc ldrb w13, [x11, #4]
+        x16 = (ulong)(unchecked(x16 + (x13 << 32))); // 71007c26d0 add x16, x16, x13, lsl #32
+        L_71007c26d4: _ea = (x11 + 0x3UL); x13 = (uint)(*(byte*)_ea); // 71007c26d4 ldrb w13, [x11, #3]
+        x16 = (ulong)(unchecked(x16 + (x13 << 24))); // 71007c26d8 add x16, x16, x13, lsl #24
+        L_71007c26dc: _ea = (x11 + 0x2UL); x13 = (uint)(*(byte*)_ea); // 71007c26dc ldrb w13, [x11, #2]
+        x16 = (ulong)(unchecked(x16 + (x13 << 16))); // 71007c26e0 add x16, x16, x13, lsl #16
+        L_71007c26e4: _ea = (x11 + 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c26e4 ldrb w13, [x11, #1]
+        x16 = (ulong)(unchecked(x16 + (x13 << 8))); // 71007c26e8 add x16, x16, x13, lsl #8
+        L_71007c26ec: x13 = (ulong)(unchecked(x12 + x11)); // 71007c26ec add x13, x12, x11
+        _ea = (x13 - 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c26f0 ldurb w13, [x13, #-1]
+        if (((uint)x13) == 0) goto L_71007c278c; // 71007c26f4 cbz w13, #0x71007c278c
+        x13 = (uint)(BitOperations.LeadingZeroCount(((uint)x13))); // 71007c26f8 clz w13, w13
+        x3 = (ulong)(0UL); // 71007c26fc mov x3, xzr
+        x13 = (uint)(unchecked(((uint)x13) - (((uint)x12) << 3))); // 71007c2700 sub w13, w13, w12, lsl #3
+        x20 = (uint)(unchecked(((uint)x13) + 0x29U)); // 71007c2704 add w20, w13, #0x29
+        goto L_71007c1e30; // 71007c2708 b #0x71007c1e30
+        L_71007c270c: _ea = (x12 + 0x0UL); x13 = (uint)(*(byte*)_ea); // 71007c270c ldrb w13, [x12]
+        x14 = (ulong)(unchecked(x0 - 0x2UL)); // 71007c2710 sub x14, x0, #2
+        x19 = (ulong)(x1); // 71007c2714 mov x19, x1
+        { ulong _a = x14, _b = 0x5UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2718 cmp x14, #5
+        if ((c && !z)) goto L_71007c2768; // 71007c271c b.hi #0x71007c2768
+        x15 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c2720 adrp x15, #0x7103842000
+        x15 = (ulong)(unchecked(x15 + 0x3beUL)); // 71007c2724 add x15, x15, #0x3be
+        x17 = (ulong)(0x71007c2738UL); // 71007c2728 adr x17, #0x71007c2738
+        _ea = (x15 + x14); x1 = (uint)(*(byte*)_ea); // 71007c272c ldrb w1, [x15, x14]
+        x17 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2730 add x17, x17, x1, lsl #2
+        switch (x17) { case 0x71007c2738UL: goto L_71007c2738; case 0x71007c2740UL: goto L_71007c2740; case 0x71007c2748UL: goto L_71007c2748; case 0x71007c2750UL: goto L_71007c2750; case 0x71007c2758UL: goto L_71007c2758; case 0x71007c2760UL: goto L_71007c2760; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c2734 (corrupt stream; the exe would run garbage)"); } // 71007c2734 br x17
+        L_71007c2738: _ea = (x12 + 0x6UL); x14 = (uint)(*(byte*)_ea); // 71007c2738 ldrb w14, [x12, #6]
+        x13 = (ulong)((x13 & 0xff00ffffffffffffUL) | ((x14 & 0xffUL) << 48)); // 71007c273c bfi x13, x14, #0x30, #8
+        L_71007c2740: _ea = (x12 + 0x5UL); x14 = (uint)(*(byte*)_ea); // 71007c2740 ldrb w14, [x12, #5]
+        x13 = (ulong)(unchecked(x13 + (x14 << 40))); // 71007c2744 add x13, x13, x14, lsl #40
+        L_71007c2748: _ea = (x12 + 0x4UL); x14 = (uint)(*(byte*)_ea); // 71007c2748 ldrb w14, [x12, #4]
+        x13 = (ulong)(unchecked(x13 + (x14 << 32))); // 71007c274c add x13, x13, x14, lsl #32
+        L_71007c2750: _ea = (x12 + 0x3UL); x14 = (uint)(*(byte*)_ea); // 71007c2750 ldrb w14, [x12, #3]
+        x13 = (ulong)(unchecked(x13 + (x14 << 24))); // 71007c2754 add x13, x13, x14, lsl #24
+        L_71007c2758: _ea = (x12 + 0x2UL); x14 = (uint)(*(byte*)_ea); // 71007c2758 ldrb w14, [x12, #2]
+        x13 = (ulong)(unchecked(x13 + (x14 << 16))); // 71007c275c add x13, x13, x14, lsl #16
+        L_71007c2760: _ea = (x12 + 0x1UL); x14 = (uint)(*(byte*)_ea); // 71007c2760 ldrb w14, [x12, #1]
+        x13 = (ulong)(unchecked(x13 + (x14 << 8))); // 71007c2764 add x13, x13, x14, lsl #8
+        L_71007c2768: x14 = (ulong)(unchecked(x0 + x12)); // 71007c2768 add x14, x0, x12
+        _ea = (x14 - 0x1UL); x15 = (uint)(*(byte*)_ea); // 71007c276c ldurb w15, [x14, #-1]
+        if (((uint)x15) == 0) goto L_71007c278c; // 71007c2770 cbz w15, #0x71007c278c
+        x15 = (uint)(BitOperations.LeadingZeroCount(((uint)x15))); // 71007c2774 clz w15, w15
+        x14 = (ulong)(0UL); // 71007c2778 mov x14, xzr
+        x15 = (uint)(unchecked(((uint)x15) - (((uint)x0) << 3))); // 71007c277c sub w15, w15, w0, lsl #3
+        x1 = (ulong)(x19); // 71007c2780 mov x1, x19
+        x6 = (uint)(unchecked(((uint)x15) + 0x29U)); // 71007c2784 add w6, w15, #0x29
+        goto L_71007c1e60; // 71007c2788 b #0x71007c1e60
+        L_71007c278c: x0 = (ulong)(0xffffffffffffffecUL); // 71007c278c mov x0, #-0x14
+        goto L_71007c2e80; // 71007c2790 b #0x71007c2e80
+        L_71007c2794: x1 = (uint)(0x3U); // 71007c2794 mov w1, #3
+        goto L_71007c2188; // 71007c2798 b #0x71007c2188
+        L_71007c279c: x23 = (uint)(0x3U); // 71007c279c mov w23, #3
+        goto L_71007c21b8; // 71007c27a0 b #0x71007c21b8
+        L_71007c27a4: x27 = (uint)(0x3U); // 71007c27a4 mov w27, #3
+        goto L_71007c21e0; // 71007c27a8 b #0x71007c21e0
+        L_71007c27ac: x0 = (uint)(0x3U); // 71007c27ac mov w0, #3
+        goto L_71007c2208; // 71007c27b0 b #0x71007c2208
+        L_71007c27b4: _ea = (sp + 0x28UL); x15 = (ulong)(*(ulong*)_ea); // 71007c27b4 ldr x15, [sp, #0x28]
+        x15 = (ulong)(unchecked(x15 - 0x2UL)); // 71007c27b8 sub x15, x15, #2
+        goto L_71007c27e4; // 71007c27bc b #0x71007c27e4
+        L_71007c27c0: x1 = (ulong)((x22 << (int)(x25 & 63))); // 71007c27c0 lsl x1, x22, x25
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c27c4 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c27c8 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(ushort*)_ea); // 71007c27cc ldrh w2, [x1]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x2); // 71007c27d0 strh w2, [x8]
+        _ea = (x1 + 0x2UL); x2 = (uint)(*(byte*)_ea); // 71007c27d4 ldrb w2, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c27d8 ldrb w1, [x1, #3]
+        x25 = (uint)(unchecked(((uint)x25) + ((uint)x2))); // 71007c27dc add w25, w25, w2
+        x8 = (ulong)(unchecked(x8 + x1)); // 71007c27e0 add x8, x8, x1
+        L_71007c27e4: { ulong _a = x8, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c27e4 cmp x8, x15
+        if ((!c || z)) goto L_71007c27c0; // 71007c27e8 b.ls #0x71007c27c0
+        _ea = (sp + 0x28UL); x15 = (ulong)(*(ulong*)_ea); // 71007c27ec ldr x15, [sp, #0x28]
+        { ulong _a = x8, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c27f0 cmp x8, x15
+        if (c) goto L_71007c2820; // 71007c27f4 b.hs #0x71007c2820
+        x15 = (ulong)((x22 << (int)(x25 & 63))); // 71007c27f8 lsl x15, x22, x25
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c27fc lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c2800 add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x1 = (uint)(*(byte*)_ea); // 71007c2804 ldrb w1, [x15]
+        _ea = (x8 + 0x0UL); *(byte*)_ea = (byte)((uint)x1); // 71007c2808 strb w1, [x8]
+        _ea = (x15 + 0x3UL); x8 = (uint)(*(byte*)_ea); // 71007c280c ldrb w8, [x15, #3]
+        { uint _a = ((uint)x8), _b = 0x1U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2810 cmp w8, #1
+        if (!z) goto L_71007c295c; // 71007c2814 b.ne #0x71007c295c
+        _ea = (x15 + 0x2UL); x8 = (uint)(*(byte*)_ea); // 71007c2818 ldrb w8, [x15, #2]
+        x25 = (uint)(unchecked(((uint)x25) + ((uint)x8))); // 71007c281c add w25, w25, w8
+        L_71007c2820: { uint _a = ((uint)x24), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2820 cmp w24, #0x40
+        if ((c && !z)) goto L_71007c29cc; // 71007c2824 b.hi #0x71007c29cc
+        x15 = (ulong)(unchecked(x30 - 0x7UL)); // 71007c2828 sub x15, x30, #7
+        L_71007c282c: { ulong _a = x7, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c282c cmp x7, #8
+        if ((n != v)) goto L_71007c28f4; // 71007c2830 b.lt #0x71007c28f4
+        x1 = (uint)(0U); // 71007c2834 mov w1, wzr
+        x8 = (uint)((((uint)x24) >> 3)); // 71007c2838 lsr w8, w24, #3
+        x24 = (uint)((((uint)x24) & 0x7U)); // 71007c283c and w24, w24, #7
+        L_71007c2840: x7 = (ulong)(unchecked(x7 - ((ulong)(uint)((uint)x8)))); // 71007c2840 sub x7, x7, w8, uxtw
+        { ulong _a = x28, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2844 cmp x28, x15
+        x8 = (ulong)(unchecked(x10 + x7)); // 71007c2848 add x8, x10, x7
+        _ea = (x8 + 0x0UL); x5 = (ulong)(*(ulong*)_ea); // 71007c284c ldr x5, [x8]
+        if (c) goto L_71007c2904; // 71007c2850 b.hs #0x71007c2904
+        if (((uint)x1) != 0) goto L_71007c2904; // 71007c2854 cbnz w1, #0x71007c2904
+        x8 = (ulong)((x5 << (int)(x24 & 63))); // 71007c2858 lsl x8, x5, x24
+        x8 = (ulong)((x8 >> (int)(x18 & 63))); // 71007c285c lsr x8, x8, x18
+        x8 = (ulong)(unchecked(x17 + (x8 << 2))); // 71007c2860 add x8, x17, x8, lsl #2
+        _ea = (x8 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c2864 ldrh w1, [x8]
+        _ea = (x28 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c2868 strh w1, [x28]
+        _ea = (x8 + 0x2UL); x1 = (uint)(*(byte*)_ea); // 71007c286c ldrb w1, [x8, #2]
+        _ea = (x8 + 0x3UL); x8 = (uint)(*(byte*)_ea); // 71007c2870 ldrb w8, [x8, #3]
+        x1 = (uint)(unchecked(((uint)x24) + ((uint)x1))); // 71007c2874 add w1, w24, w1
+        x8 = (ulong)(unchecked(x28 + x8)); // 71007c2878 add x8, x28, x8
+        x2 = (ulong)((x5 << (int)(x1 & 63))); // 71007c287c lsl x2, x5, x1
+        x2 = (ulong)((x2 >> (int)(x18 & 63))); // 71007c2880 lsr x2, x2, x18
+        x2 = (ulong)(unchecked(x17 + (x2 << 2))); // 71007c2884 add x2, x17, x2, lsl #2
+        _ea = (x2 + 0x0UL); x19 = (uint)(*(ushort*)_ea); // 71007c2888 ldrh w19, [x2]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x19); // 71007c288c strh w19, [x8]
+        _ea = (x2 + 0x2UL); x19 = (uint)(*(byte*)_ea); // 71007c2890 ldrb w19, [x2, #2]
+        _ea = (x2 + 0x3UL); x2 = (uint)(*(byte*)_ea); // 71007c2894 ldrb w2, [x2, #3]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x19))); // 71007c2898 add w1, w1, w19
+        x8 = (ulong)(unchecked(x8 + x2)); // 71007c289c add x8, x8, x2
+        x2 = (ulong)((x5 << (int)(x1 & 63))); // 71007c28a0 lsl x2, x5, x1
+        x2 = (ulong)((x2 >> (int)(x18 & 63))); // 71007c28a4 lsr x2, x2, x18
+        x2 = (ulong)(unchecked(x17 + (x2 << 2))); // 71007c28a8 add x2, x17, x2, lsl #2
+        _ea = (x2 + 0x0UL); x19 = (uint)(*(ushort*)_ea); // 71007c28ac ldrh w19, [x2]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x19); // 71007c28b0 strh w19, [x8]
+        _ea = (x2 + 0x2UL); x19 = (uint)(*(byte*)_ea); // 71007c28b4 ldrb w19, [x2, #2]
+        _ea = (x2 + 0x3UL); x2 = (uint)(*(byte*)_ea); // 71007c28b8 ldrb w2, [x2, #3]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x19))); // 71007c28bc add w1, w1, w19
+        x8 = (ulong)(unchecked(x8 + x2)); // 71007c28c0 add x8, x8, x2
+        x2 = (ulong)((x5 << (int)(x1 & 63))); // 71007c28c4 lsl x2, x5, x1
+        x2 = (ulong)((x2 >> (int)(x18 & 63))); // 71007c28c8 lsr x2, x2, x18
+        x2 = (ulong)(unchecked(x17 + (x2 << 2))); // 71007c28cc add x2, x17, x2, lsl #2
+        _ea = (x2 + 0x0UL); x19 = (uint)(*(ushort*)_ea); // 71007c28d0 ldrh w19, [x2]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x19); // 71007c28d4 strh w19, [x8]
+        _ea = (x2 + 0x2UL); x19 = (uint)(*(byte*)_ea); // 71007c28d8 ldrb w19, [x2, #2]
+        x24 = (uint)(unchecked(((uint)x1) + ((uint)x19))); // 71007c28dc add w24, w1, w19
+        _ea = (x2 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c28e0 ldrb w1, [x2, #3]
+        { uint _a = ((uint)x24), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c28e4 cmp w24, #0x40
+        x28 = (ulong)(unchecked(x8 + x1)); // 71007c28e8 add x28, x8, x1
+        if ((!c || z)) goto L_71007c282c; // 71007c28ec b.ls #0x71007c282c
+        goto L_71007c29cc; // 71007c28f0 b #0x71007c29cc
+        L_71007c28f4: if (x7 != 0) goto L_71007c2940; // 71007c28f4 cbnz x7, #0x71007c2940
+        x15 = (ulong)(unchecked(x30 - 0x2UL)); // 71007c28f8 sub x15, x30, #2
+        x8 = (ulong)(x10); // 71007c28fc mov x8, x10
+        goto L_71007c2910; // 71007c2900 b #0x71007c2910
+        L_71007c2904: x15 = (ulong)(unchecked(x30 - 0x2UL)); // 71007c2904 sub x15, x30, #2
+        { uint _a = ((uint)x24), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2908 cmp w24, #0x40
+        if ((c && !z)) goto L_71007c293c; // 71007c290c b.hi #0x71007c293c
+        L_71007c2910: { ulong _a = x7, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2910 cmp x7, #8
+        if ((n != v)) goto L_71007c297c; // 71007c2914 b.lt #0x71007c297c
+        x1 = (uint)(0U); // 71007c2918 mov w1, wzr
+        x8 = (uint)((((uint)x24) >> 3)); // 71007c291c lsr w8, w24, #3
+        x24 = (uint)((((uint)x24) & 0x7U)); // 71007c2920 and w24, w24, #7
+        L_71007c2924: x7 = (ulong)(unchecked(x7 - ((ulong)(uint)((uint)x8)))); // 71007c2924 sub x7, x7, w8, uxtw
+        { ulong _a = x28, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2928 cmp x28, x15
+        x8 = (ulong)(unchecked(x10 + x7)); // 71007c292c add x8, x10, x7
+        _ea = (x8 + 0x0UL); x5 = (ulong)(*(ulong*)_ea); // 71007c2930 ldr x5, [x8]
+        if ((c && !z)) goto L_71007c293c; // 71007c2934 b.hi #0x71007c293c
+        if (((uint)x1) == 0) goto L_71007c299c; // 71007c2938 cbz w1, #0x71007c299c
+        L_71007c293c: goto L_71007c29fc; // 71007c293c b #0x71007c29fc
+        L_71007c2940: x8 = (uint)((((uint)x24) >> 3)); // 71007c2940 lsr w8, w24, #3
+        x1 = (ulong)(unchecked(x7 - x8)); // 71007c2944 sub x1, x7, x8
+        { ulong _a = x1, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2948 cmp x1, #0
+        x1 = (ulong)((x1 >> 63)); // 71007c294c lsr x1, x1, #0x3f
+        x8 = (uint)((n != v) ? ((uint)x7) : ((uint)x8)); // 71007c2950 csel w8, w7, w8, lt
+        x24 = (uint)(unchecked(((uint)x24) - (((uint)x8) << 3))); // 71007c2954 sub w24, w24, w8, lsl #3
+        goto L_71007c2840; // 71007c2958 b #0x71007c2840
+        L_71007c295c: { uint _a = ((uint)x25), _b = 0x3fU, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c295c cmp w25, #0x3f
+        if ((c && !z)) goto L_71007c2820; // 71007c2960 b.hi #0x71007c2820
+        _ea = (x15 + 0x2UL); x8 = (uint)(*(byte*)_ea); // 71007c2964 ldrb w8, [x15, #2]
+        x15 = (uint)(0x40U); // 71007c2968 mov w15, #0x40
+        x8 = (uint)(unchecked(((uint)x25) + ((uint)x8))); // 71007c296c add w8, w25, w8
+        { uint _a = ((uint)x8), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2970 cmp w8, #0x40
+        x25 = (uint)(!c ? ((uint)x8) : ((uint)x15)); // 71007c2974 csel w25, w8, w15, lo
+        goto L_71007c2820; // 71007c2978 b #0x71007c2820
+        L_71007c297c: if (x7 == 0) goto L_71007c29fc; // 71007c297c cbz x7, #0x71007c29fc
+        x2 = (uint)((((uint)x24) >> 3)); // 71007c2980 lsr w2, w24, #3
+        x8 = (ulong)(unchecked(x8 - x2)); // 71007c2984 sub x8, x8, x2
+        { ulong _a = x8, _b = x10, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2988 cmp x8, x10
+        x8 = (uint)(!c ? ((uint)x7) : ((uint)x2)); // 71007c298c csel w8, w7, w2, lo
+        x1 = (uint)(!c ? 1U : 0U); // 71007c2990 cset w1, lo
+        x24 = (uint)(unchecked(((uint)x24) - (((uint)x8) << 3))); // 71007c2994 sub w24, w24, w8, lsl #3
+        goto L_71007c2924; // 71007c2998 b #0x71007c2924
+        L_71007c299c: x1 = (ulong)((x5 << (int)(x24 & 63))); // 71007c299c lsl x1, x5, x24
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c29a0 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c29a4 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(ushort*)_ea); // 71007c29a8 ldrh w2, [x1]
+        _ea = (x28 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x2); // 71007c29ac strh w2, [x28]
+        _ea = (x1 + 0x2UL); x2 = (uint)(*(byte*)_ea); // 71007c29b0 ldrb w2, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c29b4 ldrb w1, [x1, #3]
+        x24 = (uint)(unchecked(((uint)x24) + ((uint)x2))); // 71007c29b8 add w24, w24, w2
+        x28 = (ulong)(unchecked(x28 + x1)); // 71007c29bc add x28, x28, x1
+        { uint _a = ((uint)x24), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c29c0 cmp w24, #0x40
+        if ((!c || z)) goto L_71007c2910; // 71007c29c4 b.ls #0x71007c2910
+        goto L_71007c29fc; // 71007c29c8 b #0x71007c29fc
+        L_71007c29cc: x15 = (ulong)(unchecked(x30 - 0x2UL)); // 71007c29cc sub x15, x30, #2
+        x8 = (ulong)(unchecked(x10 + x7)); // 71007c29d0 add x8, x10, x7
+        goto L_71007c29fc; // 71007c29d4 b #0x71007c29fc
+        L_71007c29d8: x1 = (ulong)((x5 << (int)(x24 & 63))); // 71007c29d8 lsl x1, x5, x24
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c29dc lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c29e0 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(ushort*)_ea); // 71007c29e4 ldrh w2, [x1]
+        _ea = (x28 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x2); // 71007c29e8 strh w2, [x28]
+        _ea = (x1 + 0x2UL); x2 = (uint)(*(byte*)_ea); // 71007c29ec ldrb w2, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c29f0 ldrb w1, [x1, #3]
+        x24 = (uint)(unchecked(((uint)x24) + ((uint)x2))); // 71007c29f4 add w24, w24, w2
+        x28 = (ulong)(unchecked(x28 + x1)); // 71007c29f8 add x28, x28, x1
+        L_71007c29fc: { ulong _a = x28, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c29fc cmp x28, x15
+        if ((!c || z)) goto L_71007c29d8; // 71007c2a00 b.ls #0x71007c29d8
+        { ulong _a = x28, _b = x30, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2a04 cmp x28, x30
+        if (c) goto L_71007c2a34; // 71007c2a08 b.hs #0x71007c2a34
+        x15 = (ulong)((x5 << (int)(x24 & 63))); // 71007c2a0c lsl x15, x5, x24
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c2a10 lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c2a14 add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x1 = (uint)(*(byte*)_ea); // 71007c2a18 ldrb w1, [x15]
+        _ea = (x28 + 0x0UL); *(byte*)_ea = (byte)((uint)x1); // 71007c2a1c strb w1, [x28]
+        _ea = (x15 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2a20 ldrb w1, [x15, #3]
+        { uint _a = ((uint)x1), _b = 0x1U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2a24 cmp w1, #1
+        if (!z) goto L_71007c2b70; // 71007c2a28 b.ne #0x71007c2b70
+        _ea = (x15 + 0x2UL); x15 = (uint)(*(byte*)_ea); // 71007c2a2c ldrb w15, [x15, #2]
+        x24 = (uint)(unchecked(((uint)x24) + ((uint)x15))); // 71007c2a30 add w24, w24, w15
+        L_71007c2a34: { uint _a = ((uint)x20), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2a34 cmp w20, #0x40
+        if ((c && !z)) goto L_71007c2be0; // 71007c2a38 b.hi #0x71007c2be0
+        x15 = (ulong)(unchecked(x29 - 0x7UL)); // 71007c2a3c sub x15, x29, #7
+        L_71007c2a40: { ulong _a = x3, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2a40 cmp x3, #8
+        if ((n != v)) goto L_71007c2b08; // 71007c2a44 b.lt #0x71007c2b08
+        x1 = (uint)(0U); // 71007c2a48 mov w1, wzr
+        x16 = (uint)((((uint)x20) >> 3)); // 71007c2a4c lsr w16, w20, #3
+        x20 = (uint)((((uint)x20) & 0x7U)); // 71007c2a50 and w20, w20, #7
+        L_71007c2a54: x3 = (ulong)(unchecked(x3 - ((ulong)(uint)((uint)x16)))); // 71007c2a54 sub x3, x3, w16, uxtw
+        { ulong _a = x26, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2a58 cmp x26, x15
+        x2 = (ulong)(unchecked(x11 + x3)); // 71007c2a5c add x2, x11, x3
+        _ea = (x2 + 0x0UL); x16 = (ulong)(*(ulong*)_ea); // 71007c2a60 ldr x16, [x2]
+        if (c) goto L_71007c2b18; // 71007c2a64 b.hs #0x71007c2b18
+        if (((uint)x1) != 0) goto L_71007c2b18; // 71007c2a68 cbnz w1, #0x71007c2b18
+        x1 = (ulong)((x16 << (int)(x20 & 63))); // 71007c2a6c lsl x1, x16, x20
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2a70 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2a74 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(ushort*)_ea); // 71007c2a78 ldrh w2, [x1]
+        _ea = (x26 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x2); // 71007c2a7c strh w2, [x26]
+        _ea = (x1 + 0x2UL); x2 = (uint)(*(byte*)_ea); // 71007c2a80 ldrb w2, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2a84 ldrb w1, [x1, #3]
+        x2 = (uint)(unchecked(((uint)x20) + ((uint)x2))); // 71007c2a88 add w2, w20, w2
+        x1 = (ulong)(unchecked(x26 + x1)); // 71007c2a8c add x1, x26, x1
+        x5 = (ulong)((x16 << (int)(x2 & 63))); // 71007c2a90 lsl x5, x16, x2
+        x5 = (ulong)((x5 >> (int)(x18 & 63))); // 71007c2a94 lsr x5, x5, x18
+        x5 = (ulong)(unchecked(x17 + (x5 << 2))); // 71007c2a98 add x5, x17, x5, lsl #2
+        _ea = (x5 + 0x0UL); x7 = (uint)(*(ushort*)_ea); // 71007c2a9c ldrh w7, [x5]
+        _ea = (x1 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x7); // 71007c2aa0 strh w7, [x1]
+        _ea = (x5 + 0x2UL); x7 = (uint)(*(byte*)_ea); // 71007c2aa4 ldrb w7, [x5, #2]
+        _ea = (x5 + 0x3UL); x5 = (uint)(*(byte*)_ea); // 71007c2aa8 ldrb w5, [x5, #3]
+        x2 = (uint)(unchecked(((uint)x2) + ((uint)x7))); // 71007c2aac add w2, w2, w7
+        x1 = (ulong)(unchecked(x1 + x5)); // 71007c2ab0 add x1, x1, x5
+        x5 = (ulong)((x16 << (int)(x2 & 63))); // 71007c2ab4 lsl x5, x16, x2
+        x5 = (ulong)((x5 >> (int)(x18 & 63))); // 71007c2ab8 lsr x5, x5, x18
+        x5 = (ulong)(unchecked(x17 + (x5 << 2))); // 71007c2abc add x5, x17, x5, lsl #2
+        _ea = (x5 + 0x0UL); x7 = (uint)(*(ushort*)_ea); // 71007c2ac0 ldrh w7, [x5]
+        _ea = (x1 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x7); // 71007c2ac4 strh w7, [x1]
+        _ea = (x5 + 0x2UL); x7 = (uint)(*(byte*)_ea); // 71007c2ac8 ldrb w7, [x5, #2]
+        _ea = (x5 + 0x3UL); x5 = (uint)(*(byte*)_ea); // 71007c2acc ldrb w5, [x5, #3]
+        x2 = (uint)(unchecked(((uint)x2) + ((uint)x7))); // 71007c2ad0 add w2, w2, w7
+        x1 = (ulong)(unchecked(x1 + x5)); // 71007c2ad4 add x1, x1, x5
+        x5 = (ulong)((x16 << (int)(x2 & 63))); // 71007c2ad8 lsl x5, x16, x2
+        x5 = (ulong)((x5 >> (int)(x18 & 63))); // 71007c2adc lsr x5, x5, x18
+        x5 = (ulong)(unchecked(x17 + (x5 << 2))); // 71007c2ae0 add x5, x17, x5, lsl #2
+        _ea = (x5 + 0x0UL); x7 = (uint)(*(ushort*)_ea); // 71007c2ae4 ldrh w7, [x5]
+        _ea = (x1 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x7); // 71007c2ae8 strh w7, [x1]
+        _ea = (x5 + 0x2UL); x7 = (uint)(*(byte*)_ea); // 71007c2aec ldrb w7, [x5, #2]
+        x20 = (uint)(unchecked(((uint)x2) + ((uint)x7))); // 71007c2af0 add w20, w2, w7
+        _ea = (x5 + 0x3UL); x2 = (uint)(*(byte*)_ea); // 71007c2af4 ldrb w2, [x5, #3]
+        { uint _a = ((uint)x20), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2af8 cmp w20, #0x40
+        x26 = (ulong)(unchecked(x1 + x2)); // 71007c2afc add x26, x1, x2
+        if ((!c || z)) goto L_71007c2a40; // 71007c2b00 b.ls #0x71007c2a40
+        goto L_71007c2be0; // 71007c2b04 b #0x71007c2be0
+        L_71007c2b08: if (x3 != 0) goto L_71007c2b54; // 71007c2b08 cbnz x3, #0x71007c2b54
+        x15 = (ulong)(unchecked(x29 - 0x2UL)); // 71007c2b0c sub x15, x29, #2
+        x2 = (ulong)(x11); // 71007c2b10 mov x2, x11
+        goto L_71007c2b24; // 71007c2b14 b #0x71007c2b24
+        L_71007c2b18: x15 = (ulong)(unchecked(x29 - 0x2UL)); // 71007c2b18 sub x15, x29, #2
+        { uint _a = ((uint)x20), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2b1c cmp w20, #0x40
+        if ((c && !z)) goto L_71007c2b50; // 71007c2b20 b.hi #0x71007c2b50
+        L_71007c2b24: { ulong _a = x3, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2b24 cmp x3, #8
+        if ((n != v)) goto L_71007c2b90; // 71007c2b28 b.lt #0x71007c2b90
+        x1 = (uint)(0U); // 71007c2b2c mov w1, wzr
+        x16 = (uint)((((uint)x20) >> 3)); // 71007c2b30 lsr w16, w20, #3
+        x20 = (uint)((((uint)x20) & 0x7U)); // 71007c2b34 and w20, w20, #7
+        L_71007c2b38: x3 = (ulong)(unchecked(x3 - ((ulong)(uint)((uint)x16)))); // 71007c2b38 sub x3, x3, w16, uxtw
+        { ulong _a = x26, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2b3c cmp x26, x15
+        x2 = (ulong)(unchecked(x11 + x3)); // 71007c2b40 add x2, x11, x3
+        _ea = (x2 + 0x0UL); x16 = (ulong)(*(ulong*)_ea); // 71007c2b44 ldr x16, [x2]
+        if ((c && !z)) goto L_71007c2b50; // 71007c2b48 b.hi #0x71007c2b50
+        if (((uint)x1) == 0) goto L_71007c2bb0; // 71007c2b4c cbz w1, #0x71007c2bb0
+        L_71007c2b50: goto L_71007c2c10; // 71007c2b50 b #0x71007c2c10
+        L_71007c2b54: x16 = (uint)((((uint)x20) >> 3)); // 71007c2b54 lsr w16, w20, #3
+        x1 = (ulong)(unchecked(x3 - x16)); // 71007c2b58 sub x1, x3, x16
+        { ulong _a = x1, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2b5c cmp x1, #0
+        x1 = (ulong)((x1 >> 63)); // 71007c2b60 lsr x1, x1, #0x3f
+        x16 = (uint)((n != v) ? ((uint)x3) : ((uint)x16)); // 71007c2b64 csel w16, w3, w16, lt
+        x20 = (uint)(unchecked(((uint)x20) - (((uint)x16) << 3))); // 71007c2b68 sub w20, w20, w16, lsl #3
+        goto L_71007c2a54; // 71007c2b6c b #0x71007c2a54
+        L_71007c2b70: { uint _a = ((uint)x24), _b = 0x3fU, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2b70 cmp w24, #0x3f
+        if ((c && !z)) goto L_71007c2a34; // 71007c2b74 b.hi #0x71007c2a34
+        _ea = (x15 + 0x2UL); x15 = (uint)(*(byte*)_ea); // 71007c2b78 ldrb w15, [x15, #2]
+        x1 = (uint)(0x40U); // 71007c2b7c mov w1, #0x40
+        x15 = (uint)(unchecked(((uint)x24) + ((uint)x15))); // 71007c2b80 add w15, w24, w15
+        { uint _a = ((uint)x15), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2b84 cmp w15, #0x40
+        x24 = (uint)(!c ? ((uint)x15) : ((uint)x1)); // 71007c2b88 csel w24, w15, w1, lo
+        goto L_71007c2a34; // 71007c2b8c b #0x71007c2a34
+        L_71007c2b90: if (x3 == 0) goto L_71007c2c10; // 71007c2b90 cbz x3, #0x71007c2c10
+        x16 = (uint)((((uint)x20) >> 3)); // 71007c2b94 lsr w16, w20, #3
+        x1 = (ulong)(unchecked(x2 - x16)); // 71007c2b98 sub x1, x2, x16
+        { ulong _a = x1, _b = x11, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2b9c cmp x1, x11
+        x16 = (uint)(!c ? ((uint)x3) : ((uint)x16)); // 71007c2ba0 csel w16, w3, w16, lo
+        x1 = (uint)(!c ? 1U : 0U); // 71007c2ba4 cset w1, lo
+        x20 = (uint)(unchecked(((uint)x20) - (((uint)x16) << 3))); // 71007c2ba8 sub w20, w20, w16, lsl #3
+        goto L_71007c2b38; // 71007c2bac b #0x71007c2b38
+        L_71007c2bb0: x1 = (ulong)((x16 << (int)(x20 & 63))); // 71007c2bb0 lsl x1, x16, x20
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2bb4 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2bb8 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x5 = (uint)(*(ushort*)_ea); // 71007c2bbc ldrh w5, [x1]
+        _ea = (x26 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x5); // 71007c2bc0 strh w5, [x26]
+        _ea = (x1 + 0x2UL); x5 = (uint)(*(byte*)_ea); // 71007c2bc4 ldrb w5, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2bc8 ldrb w1, [x1, #3]
+        x20 = (uint)(unchecked(((uint)x20) + ((uint)x5))); // 71007c2bcc add w20, w20, w5
+        x26 = (ulong)(unchecked(x26 + x1)); // 71007c2bd0 add x26, x26, x1
+        { uint _a = ((uint)x20), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2bd4 cmp w20, #0x40
+        if ((!c || z)) goto L_71007c2b24; // 71007c2bd8 b.ls #0x71007c2b24
+        goto L_71007c2c10; // 71007c2bdc b #0x71007c2c10
+        L_71007c2be0: x15 = (ulong)(unchecked(x29 - 0x2UL)); // 71007c2be0 sub x15, x29, #2
+        x2 = (ulong)(unchecked(x11 + x3)); // 71007c2be4 add x2, x11, x3
+        goto L_71007c2c10; // 71007c2be8 b #0x71007c2c10
+        L_71007c2bec: x1 = (ulong)((x16 << (int)(x20 & 63))); // 71007c2bec lsl x1, x16, x20
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2bf0 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2bf4 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x3 = (uint)(*(ushort*)_ea); // 71007c2bf8 ldrh w3, [x1]
+        _ea = (x26 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x3); // 71007c2bfc strh w3, [x26]
+        _ea = (x1 + 0x2UL); x3 = (uint)(*(byte*)_ea); // 71007c2c00 ldrb w3, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2c04 ldrb w1, [x1, #3]
+        x20 = (uint)(unchecked(((uint)x20) + ((uint)x3))); // 71007c2c08 add w20, w20, w3
+        x26 = (ulong)(unchecked(x26 + x1)); // 71007c2c0c add x26, x26, x1
+        L_71007c2c10: { ulong _a = x26, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2c10 cmp x26, x15
+        if ((!c || z)) goto L_71007c2bec; // 71007c2c14 b.ls #0x71007c2bec
+        { ulong _a = x26, _b = x29, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2c18 cmp x26, x29
+        if (c) goto L_71007c2c48; // 71007c2c1c b.hs #0x71007c2c48
+        x15 = (ulong)((x16 << (int)(x20 & 63))); // 71007c2c20 lsl x15, x16, x20
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c2c24 lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c2c28 add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x16 = (uint)(*(byte*)_ea); // 71007c2c2c ldrb w16, [x15]
+        _ea = (x26 + 0x0UL); *(byte*)_ea = (byte)((uint)x16); // 71007c2c30 strb w16, [x26]
+        _ea = (x15 + 0x3UL); x16 = (uint)(*(byte*)_ea); // 71007c2c34 ldrb w16, [x15, #3]
+        { uint _a = ((uint)x16), _b = 0x1U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2c38 cmp w16, #1
+        if (!z) goto L_71007c2d7c; // 71007c2c3c b.ne #0x71007c2d7c
+        _ea = (x15 + 0x2UL); x15 = (uint)(*(byte*)_ea); // 71007c2c40 ldrb w15, [x15, #2]
+        x20 = (uint)(unchecked(((uint)x20) + ((uint)x15))); // 71007c2c44 add w20, w20, w15
+        L_71007c2c48: _ea = (sp + 0x8UL); x5 = (ulong)(*(ulong*)_ea); // 71007c2c48 ldr x5, [sp, #8]
+        L_71007c2c4c: { uint _a = ((uint)x6), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2c4c cmp w6, #0x40
+        if ((c && !z)) goto L_71007c2df0; // 71007c2c50 b.hi #0x71007c2df0
+        { ulong _a = x14, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2c54 cmp x14, #8
+        if ((n != v)) goto L_71007c2d14; // 71007c2c58 b.lt #0x71007c2d14
+        x16 = (uint)(0U); // 71007c2c5c mov w16, wzr
+        x13 = (uint)((((uint)x6) >> 3)); // 71007c2c60 lsr w13, w6, #3
+        x6 = (uint)((((uint)x6) & 0x7U)); // 71007c2c64 and w6, w6, #7
+        L_71007c2c68: x14 = (ulong)(unchecked(x14 - ((ulong)(uint)((uint)x13)))); // 71007c2c68 sub x14, x14, w13, uxtw
+        { ulong _a = x21, _b = x4, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2c6c cmp x21, x4
+        x15 = (ulong)(unchecked(x12 + x14)); // 71007c2c70 add x15, x12, x14
+        _ea = (x15 + 0x0UL); x13 = (ulong)(*(ulong*)_ea); // 71007c2c74 ldr x13, [x15]
+        if (c) goto L_71007c2d24; // 71007c2c78 b.hs #0x71007c2d24
+        if (((uint)x16) != 0) goto L_71007c2d24; // 71007c2c7c cbnz w16, #0x71007c2d24
+        x15 = (ulong)((x13 << (int)(x6 & 63))); // 71007c2c80 lsl x15, x13, x6
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c2c84 lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c2c88 add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x16 = (uint)(*(ushort*)_ea); // 71007c2c8c ldrh w16, [x15]
+        _ea = (x21 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x16); // 71007c2c90 strh w16, [x21]
+        _ea = (x15 + 0x2UL); x16 = (uint)(*(byte*)_ea); // 71007c2c94 ldrb w16, [x15, #2]
+        _ea = (x15 + 0x3UL); x15 = (uint)(*(byte*)_ea); // 71007c2c98 ldrb w15, [x15, #3]
+        x16 = (uint)(unchecked(((uint)x6) + ((uint)x16))); // 71007c2c9c add w16, w6, w16
+        x15 = (ulong)(unchecked(x21 + x15)); // 71007c2ca0 add x15, x21, x15
+        x1 = (ulong)((x13 << (int)(x16 & 63))); // 71007c2ca4 lsl x1, x13, x16
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2ca8 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2cac add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x3 = (uint)(*(ushort*)_ea); // 71007c2cb0 ldrh w3, [x1]
+        _ea = (x15 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x3); // 71007c2cb4 strh w3, [x15]
+        _ea = (x1 + 0x2UL); x3 = (uint)(*(byte*)_ea); // 71007c2cb8 ldrb w3, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2cbc ldrb w1, [x1, #3]
+        x16 = (uint)(unchecked(((uint)x16) + ((uint)x3))); // 71007c2cc0 add w16, w16, w3
+        x15 = (ulong)(unchecked(x15 + x1)); // 71007c2cc4 add x15, x15, x1
+        x1 = (ulong)((x13 << (int)(x16 & 63))); // 71007c2cc8 lsl x1, x13, x16
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2ccc lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2cd0 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x3 = (uint)(*(ushort*)_ea); // 71007c2cd4 ldrh w3, [x1]
+        _ea = (x15 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x3); // 71007c2cd8 strh w3, [x15]
+        _ea = (x1 + 0x2UL); x3 = (uint)(*(byte*)_ea); // 71007c2cdc ldrb w3, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2ce0 ldrb w1, [x1, #3]
+        x16 = (uint)(unchecked(((uint)x16) + ((uint)x3))); // 71007c2ce4 add w16, w16, w3
+        x15 = (ulong)(unchecked(x15 + x1)); // 71007c2ce8 add x15, x15, x1
+        x1 = (ulong)((x13 << (int)(x16 & 63))); // 71007c2cec lsl x1, x13, x16
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2cf0 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2cf4 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x3 = (uint)(*(ushort*)_ea); // 71007c2cf8 ldrh w3, [x1]
+        _ea = (x15 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x3); // 71007c2cfc strh w3, [x15]
+        _ea = (x1 + 0x2UL); x3 = (uint)(*(byte*)_ea); // 71007c2d00 ldrb w3, [x1, #2]
+        x6 = (uint)(unchecked(((uint)x16) + ((uint)x3))); // 71007c2d04 add w6, w16, w3
+        _ea = (x1 + 0x3UL); x16 = (uint)(*(byte*)_ea); // 71007c2d08 ldrb w16, [x1, #3]
+        x21 = (ulong)(unchecked(x15 + x16)); // 71007c2d0c add x21, x15, x16
+        goto L_71007c2c4c; // 71007c2d10 b #0x71007c2c4c
+        L_71007c2d14: if (x14 != 0) goto L_71007c2d60; // 71007c2d14 cbnz x14, #0x71007c2d60
+        x16 = (ulong)(unchecked(x5 - 0x2UL)); // 71007c2d18 sub x16, x5, #2
+        x15 = (ulong)(x12); // 71007c2d1c mov x15, x12
+        goto L_71007c2d30; // 71007c2d20 b #0x71007c2d30
+        L_71007c2d24: x16 = (ulong)(unchecked(x5 - 0x2UL)); // 71007c2d24 sub x16, x5, #2
+        { uint _a = ((uint)x6), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2d28 cmp w6, #0x40
+        if ((c && !z)) goto L_71007c2d5c; // 71007c2d2c b.hi #0x71007c2d5c
+        L_71007c2d30: { ulong _a = x14, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2d30 cmp x14, #8
+        if ((n != v)) goto L_71007c2da0; // 71007c2d34 b.lt #0x71007c2da0
+        x1 = (uint)(0U); // 71007c2d38 mov w1, wzr
+        x13 = (uint)((((uint)x6) >> 3)); // 71007c2d3c lsr w13, w6, #3
+        x6 = (uint)((((uint)x6) & 0x7U)); // 71007c2d40 and w6, w6, #7
+        L_71007c2d44: x14 = (ulong)(unchecked(x14 - ((ulong)(uint)((uint)x13)))); // 71007c2d44 sub x14, x14, w13, uxtw
+        { ulong _a = x21, _b = x16, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2d48 cmp x21, x16
+        x15 = (ulong)(unchecked(x12 + x14)); // 71007c2d4c add x15, x12, x14
+        _ea = (x15 + 0x0UL); x13 = (ulong)(*(ulong*)_ea); // 71007c2d50 ldr x13, [x15]
+        if ((c && !z)) goto L_71007c2d5c; // 71007c2d54 b.hi #0x71007c2d5c
+        if (((uint)x1) == 0) goto L_71007c2dc0; // 71007c2d58 cbz w1, #0x71007c2dc0
+        L_71007c2d5c: goto L_71007c2e20; // 71007c2d5c b #0x71007c2e20
+        L_71007c2d60: x13 = (uint)((((uint)x6) >> 3)); // 71007c2d60 lsr w13, w6, #3
+        x15 = (ulong)(unchecked(x14 - x13)); // 71007c2d64 sub x15, x14, x13
+        { ulong _a = x15, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2d68 cmp x15, #0
+        x16 = (ulong)((x15 >> 63)); // 71007c2d6c lsr x16, x15, #0x3f
+        x13 = (uint)((n != v) ? ((uint)x14) : ((uint)x13)); // 71007c2d70 csel w13, w14, w13, lt
+        x6 = (uint)(unchecked(((uint)x6) - (((uint)x13) << 3))); // 71007c2d74 sub w6, w6, w13, lsl #3
+        goto L_71007c2c68; // 71007c2d78 b #0x71007c2c68
+        L_71007c2d7c: _ea = (sp + 0x8UL); x5 = (ulong)(*(ulong*)_ea); // 71007c2d7c ldr x5, [sp, #8]
+        { uint _a = ((uint)x20), _b = 0x3fU, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2d80 cmp w20, #0x3f
+        if ((c && !z)) goto L_71007c2c4c; // 71007c2d84 b.hi #0x71007c2c4c
+        _ea = (x15 + 0x2UL); x15 = (uint)(*(byte*)_ea); // 71007c2d88 ldrb w15, [x15, #2]
+        x16 = (uint)(0x40U); // 71007c2d8c mov w16, #0x40
+        x15 = (uint)(unchecked(((uint)x20) + ((uint)x15))); // 71007c2d90 add w15, w20, w15
+        { uint _a = ((uint)x15), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2d94 cmp w15, #0x40
+        x20 = (uint)(!c ? ((uint)x15) : ((uint)x16)); // 71007c2d98 csel w20, w15, w16, lo
+        goto L_71007c2c4c; // 71007c2d9c b #0x71007c2c4c
+        L_71007c2da0: if (x14 == 0) goto L_71007c2e20; // 71007c2da0 cbz x14, #0x71007c2e20
+        x13 = (uint)((((uint)x6) >> 3)); // 71007c2da4 lsr w13, w6, #3
+        x15 = (ulong)(unchecked(x15 - x13)); // 71007c2da8 sub x15, x15, x13
+        { ulong _a = x15, _b = x12, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2dac cmp x15, x12
+        x13 = (uint)(!c ? ((uint)x14) : ((uint)x13)); // 71007c2db0 csel w13, w14, w13, lo
+        x1 = (uint)(!c ? 1U : 0U); // 71007c2db4 cset w1, lo
+        x6 = (uint)(unchecked(((uint)x6) - (((uint)x13) << 3))); // 71007c2db8 sub w6, w6, w13, lsl #3
+        goto L_71007c2d44; // 71007c2dbc b #0x71007c2d44
+        L_71007c2dc0: x1 = (ulong)((x13 << (int)(x6 & 63))); // 71007c2dc0 lsl x1, x13, x6
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2dc4 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2dc8 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x3 = (uint)(*(ushort*)_ea); // 71007c2dcc ldrh w3, [x1]
+        _ea = (x21 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x3); // 71007c2dd0 strh w3, [x21]
+        _ea = (x1 + 0x2UL); x3 = (uint)(*(byte*)_ea); // 71007c2dd4 ldrb w3, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2dd8 ldrb w1, [x1, #3]
+        x6 = (uint)(unchecked(((uint)x6) + ((uint)x3))); // 71007c2ddc add w6, w6, w3
+        x21 = (ulong)(unchecked(x21 + x1)); // 71007c2de0 add x21, x21, x1
+        { uint _a = ((uint)x6), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2de4 cmp w6, #0x40
+        if ((!c || z)) goto L_71007c2d30; // 71007c2de8 b.ls #0x71007c2d30
+        goto L_71007c2e20; // 71007c2dec b #0x71007c2e20
+        L_71007c2df0: x16 = (ulong)(unchecked(x5 - 0x2UL)); // 71007c2df0 sub x16, x5, #2
+        x15 = (ulong)(unchecked(x12 + x14)); // 71007c2df4 add x15, x12, x14
+        goto L_71007c2e20; // 71007c2df8 b #0x71007c2e20
+        L_71007c2dfc: x14 = (ulong)((x13 << (int)(x6 & 63))); // 71007c2dfc lsl x14, x13, x6
+        x14 = (ulong)((x14 >> (int)(x18 & 63))); // 71007c2e00 lsr x14, x14, x18
+        x14 = (ulong)(unchecked(x17 + (x14 << 2))); // 71007c2e04 add x14, x17, x14, lsl #2
+        _ea = (x14 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c2e08 ldrh w1, [x14]
+        _ea = (x21 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c2e0c strh w1, [x21]
+        _ea = (x14 + 0x2UL); x1 = (uint)(*(byte*)_ea); // 71007c2e10 ldrb w1, [x14, #2]
+        _ea = (x14 + 0x3UL); x14 = (uint)(*(byte*)_ea); // 71007c2e14 ldrb w14, [x14, #3]
+        x6 = (uint)(unchecked(((uint)x6) + ((uint)x1))); // 71007c2e18 add w6, w6, w1
+        x21 = (ulong)(unchecked(x21 + x14)); // 71007c2e1c add x21, x21, x14
+        L_71007c2e20: { ulong _a = x21, _b = x16, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2e20 cmp x21, x16
+        if ((!c || z)) goto L_71007c2dfc; // 71007c2e24 b.ls #0x71007c2dfc
+        { ulong _a = x21, _b = x5, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2e28 cmp x21, x5
+        if (c) goto L_71007c2e58; // 71007c2e2c b.hs #0x71007c2e58
+        x13 = (ulong)((x13 << (int)(x6 & 63))); // 71007c2e30 lsl x13, x13, x6
+        x13 = (ulong)((x13 >> (int)(x18 & 63))); // 71007c2e34 lsr x13, x13, x18
+        x13 = (ulong)(unchecked(x17 + (x13 << 2))); // 71007c2e38 add x13, x17, x13, lsl #2
+        _ea = (x13 + 0x0UL); x14 = (uint)(*(byte*)_ea); // 71007c2e3c ldrb w14, [x13]
+        _ea = (x21 + 0x0UL); *(byte*)_ea = (byte)((uint)x14); // 71007c2e40 strb w14, [x21]
+        _ea = (x13 + 0x3UL); x14 = (uint)(*(byte*)_ea); // 71007c2e44 ldrb w14, [x13, #3]
+        { uint _a = ((uint)x14), _b = 0x1U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2e48 cmp w14, #1
+        if (!z) goto L_71007c2ea0; // 71007c2e4c b.ne #0x71007c2ea0
+        _ea = (x13 + 0x2UL); x13 = (uint)(*(byte*)_ea); // 71007c2e50 ldrb w13, [x13, #2]
+        x6 = (uint)(unchecked(((uint)x6) + ((uint)x13))); // 71007c2e54 add w6, w6, w13
+        L_71007c2e58: { uint _a = ((uint)x6), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2e58 cmp w6, #0x40
+        if (z) { ulong _a = x15, _b = x12, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c2e5c ccmp x15, x12, #0, eq
+        x12 = (uint)(0x40U); // 71007c2e60 mov w12, #0x40
+        if (z) { uint _a = ((uint)x20), _b = ((uint)x12), _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c2e64 ccmp w20, w12, #0, eq
+        if (z) { ulong _a = x2, _b = x11, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c2e68 ccmp x2, x11, #0, eq
+        if (z) { uint _a = ((uint)x24), _b = ((uint)x12), _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c2e6c ccmp w24, w12, #0, eq
+        if (z) { ulong _a = x8, _b = x10, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c2e70 ccmp x8, x10, #0, eq
+        if (z) { uint _a = ((uint)x25), _b = ((uint)x12), _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c2e74 ccmp w25, w12, #0, eq
+        if (z) { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c2e78 ccmp x9, #6, #0, eq
+        x0 = (ulong)(z ? x27 : x0); // 71007c2e7c csel x0, x27, x0, eq
+        L_71007c2e80: _ea = (sp + 0x80UL); x20 = (ulong)(*(ulong*)_ea); x19 = (ulong)(*(ulong*)(_ea + 8)); // 71007c2e80 ldp x20, x19, [sp, #0x80]
+        _ea = (sp + 0x70UL); x22 = (ulong)(*(ulong*)_ea); x21 = (ulong)(*(ulong*)(_ea + 8)); // 71007c2e84 ldp x22, x21, [sp, #0x70]
+        _ea = (sp + 0x60UL); x24 = (ulong)(*(ulong*)_ea); x23 = (ulong)(*(ulong*)(_ea + 8)); // 71007c2e88 ldp x24, x23, [sp, #0x60]
+        _ea = (sp + 0x50UL); x26 = (ulong)(*(ulong*)_ea); x25 = (ulong)(*(ulong*)(_ea + 8)); // 71007c2e8c ldp x26, x25, [sp, #0x50]
+        _ea = (sp + 0x40UL); x28 = (ulong)(*(ulong*)_ea); x27 = (ulong)(*(ulong*)(_ea + 8)); // 71007c2e90 ldp x28, x27, [sp, #0x40]
+        _ea = (sp + 0x30UL); x29 = (ulong)(*(ulong*)_ea); x30 = (ulong)(*(ulong*)(_ea + 8)); // 71007c2e94 ldp x29, x30, [sp, #0x30]
+        sp = (ulong)(unchecked(sp + 0x90UL)); // 71007c2e98 add sp, sp, #0x90
+        goto Ret; // 71007c2e9c ret 
+        L_71007c2ea0: { uint _a = ((uint)x6), _b = 0x3fU, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2ea0 cmp w6, #0x3f
+        if ((c && !z)) goto L_71007c2e58; // 71007c2ea4 b.hi #0x71007c2e58
+        _ea = (x13 + 0x2UL); x13 = (uint)(*(byte*)_ea); // 71007c2ea8 ldrb w13, [x13, #2]
+        x14 = (uint)(0x40U); // 71007c2eac mov w14, #0x40
+        x13 = (uint)(unchecked(((uint)x6) + ((uint)x13))); // 71007c2eb0 add w13, w6, w13
+        { uint _a = ((uint)x13), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2eb4 cmp w13, #0x40
+        x6 = (uint)(!c ? ((uint)x13) : ((uint)x14)); // 71007c2eb8 csel w6, w13, w14, lo
+        goto L_71007c2e58; // 71007c2ebc b #0x71007c2e58
+        L_71007c2ec0: x15 = (uint)(0x3U); // 71007c2ec0 mov w15, #3
+        goto L_71007c1e88; // 71007c2ec4 b #0x71007c1e88
+        L_71007c2ec8: x0 = (uint)(0x3U); // 71007c2ec8 mov w0, #3
+        goto L_71007c1eb4; // 71007c2ecc b #0x71007c1eb4
+        L_71007c2ed0: x21 = (uint)(0x3U); // 71007c2ed0 mov w21, #3
+        goto L_71007c1ee0; // 71007c2ed4 b #0x71007c1ee0
+        L_71007c2ed8: x19 = (uint)(0x3U); // 71007c2ed8 mov w19, #3
+        goto L_71007c1f0c; // 71007c2edc b #0x71007c1f0c
+        L_71021cc8d0: _ea = (x4 + 0x1UL); x8 = (uint)(*(byte*)_ea); // 71021cc8d0 ldrb w8, [x4, #1]
         if (((uint)x8) != 0) goto L_71021cc8dc; // 71021cc8d4 cbnz w8, #0x71021cc8dc
-        R[4] = x4; R[8] = x8; R[96] = A64.PackNzcv(n, z, c, v); F_71007bfd30(R); return; // 71021cc8d8 b #0x71007bfd30
-        L_71021cc8dc: R[4] = x4; R[8] = x8; R[96] = A64.PackNzcv(n, z, c, v); F_71007c1d60(R); return; // 71021cc8dc b #0x71007c1d60
+        goto L_71007bfd30; // 71021cc8d8 b #0x71007bfd30
+        L_71021cc8dc: goto L_71007c1d60; // 71021cc8dc b #0x71007c1d60
     Ret:
-        R[4] = x4; R[8] = x8; R[96] = A64.PackNzcv(n, z, c, v);
+        R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[5] = x5; R[6] = x6; R[7] = x7; R[8] = x8; R[9] = x9; R[10] = x10; R[11] = x11; R[12] = x12; R[13] = x13; R[14] = x14; R[15] = x15; R[16] = x16; R[17] = x17; R[18] = x18; R[19] = x19; R[20] = x20; R[21] = x21; R[22] = x22; R[23] = x23; R[24] = x24; R[25] = x25; R[26] = x26; R[27] = x27; R[28] = x28; R[29] = x29; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v);
     }
 
-    /// <summary>Lifted from 0x71021cc8e0 (35 instructions).</summary>
+    /// <summary>Lifted from 0x71021cc8e0 (165 instructions).</summary>
     private void F_71021cc8e0(ulong* R)
     {
-        ulong sp, x0, x1, x2, x3, x4, x5, x6, x19, x20, x21, x22, x23, x29, x30;
+        ulong sp, x0, x1, x2, x3, x4, x5, x6, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x29, x30;
         bool n, z, c, v; ulong _ea; ulong _t;
-        sp = R[31]; x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x5 = R[5]; x6 = R[6]; x19 = R[19]; x20 = R[20]; x21 = R[21]; x22 = R[22]; x23 = R[23]; x29 = R[29]; x30 = R[30]; A64.UnpackNzcv(R[96], out n, out z, out c, out v);
+        sp = R[31]; x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x5 = R[5]; x6 = R[6]; x8 = R[8]; x9 = R[9]; x10 = R[10]; x11 = R[11]; x12 = R[12]; x13 = R[13]; x14 = R[14]; x15 = R[15]; x16 = R[16]; x17 = R[17]; x18 = R[18]; x19 = R[19]; x20 = R[20]; x21 = R[21]; x22 = R[22]; x23 = R[23]; x29 = R[29]; x30 = R[30]; A64.UnpackNzcv(R[96], out n, out z, out c, out v);
         _ea = 0; _t = 0;
-        sp = (ulong)(sp - 0x40UL); *(ulong*)(sp) = (ulong)x29; *(ulong*)((sp) + 8) = (ulong)x30; // 71021cc8e0 stp x29, x30, [sp, #-0x40]!
+        goto L_71021cc8e0; // entry
+        L_71007c12b0: if (x3 == 0) goto L_71007c1428; // 71007c12b0 cbz x3, #0x71007c1428
+        _ea = (x4 + 0x2UL); x10 = (uint)(*(ushort*)_ea); // 71007c12b4 ldrh w10, [x4, #2]
+        { ulong _a = x3, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x11 = (ulong)(_t); // 71007c12b8 subs x11, x3, #8
+        if (!c) goto L_71007c1430; // 71007c12bc b.lo #0x71007c1430
+        x8 = (ulong)(unchecked(x3 + x2)); // 71007c12c0 add x8, x3, x2
+        _ea = (x8 - 0x1UL); x9 = (uint)(*(byte*)_ea); // 71007c12c4 ldurb w9, [x8, #-1]
+        if (((uint)x9) == 0) goto L_71007c1420; // 71007c12c8 cbz w9, #0x71007c1420
+        { ulong _a = x3, _b = 0x78UL, _r = unchecked(_a + _b); n = (long)_r < 0; z = _r == 0; c = _r < _a; v = ((~(_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c12cc cmn x3, #0x78
+        if ((c && !z)) goto L_71007c13f4; // 71007c12d0 b.hi #0x71007c13f4
+        _ea = (x2 + x11); x8 = (ulong)(*(ulong*)_ea); // 71007c12d4 ldr x8, [x2, x11]
+        x9 = (uint)(BitOperations.LeadingZeroCount(((uint)x9))); // 71007c12d8 clz w9, w9
+        x13 = (uint)(unchecked(((uint)x9) - 0x17U)); // 71007c12dc sub w13, w9, #0x17
+        L_71007c12e0: x10 = (uint)(unchecked(0U - ((uint)x10))); // 71007c12e0 neg w10, w10
+        x12 = (ulong)(unchecked(x0 + x1)); // 71007c12e4 add x12, x0, x1
+        x9 = (ulong)(unchecked(x4 + 0x4UL)); // 71007c12e8 add x9, x4, #4
+        x10 = (uint)((((uint)x10) & 0x3fU)); // 71007c12ec and w10, w10, #0x3f
+        { uint _a = ((uint)x13), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c12f0 cmp w13, #0x40
+        if ((c && !z)) goto L_71007c14b0; // 71007c12f4 b.hi #0x71007c14b0
+        x16 = (ulong)(unchecked(x12 - 0x3UL)); // 71007c12f8 sub x16, x12, #3
+        x15 = (ulong)(x0); // 71007c12fc mov x15, x0
+        L_71007c1300: { ulong _a = x11, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1300 cmp x11, #8
+        if ((n != v)) goto L_71007c13fc; // 71007c1304 b.lt #0x71007c13fc
+        x17 = (uint)(0U); // 71007c1308 mov w17, wzr
+        x8 = (uint)((((uint)x13) >> 3)); // 71007c130c lsr w8, w13, #3
+        x13 = (uint)((((uint)x13) & 0x7U)); // 71007c1310 and w13, w13, #7
+        L_71007c1314: x11 = (ulong)(unchecked(x11 - ((ulong)(uint)((uint)x8)))); // 71007c1314 sub x11, x11, w8, uxtw
+        { ulong _a = x15, _b = x16, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1318 cmp x15, x16
+        x14 = (ulong)(unchecked(x2 + x11)); // 71007c131c add x14, x2, x11
+        _ea = (x14 + 0x0UL); x8 = (ulong)(*(ulong*)_ea); // 71007c1320 ldr x8, [x14]
+        if (c) goto L_71007c13b0; // 71007c1324 b.hs #0x71007c13b0
+        if (((uint)x17) != 0) goto L_71007c13b0; // 71007c1328 cbnz w17, #0x71007c13b0
+        x17 = (ulong)((x8 << (int)(x13 & 63))); // 71007c132c lsl x17, x8, x13
+        x0 = (ulong)(unchecked(x15 + 0x4UL)); // 71007c1330 add x0, x15, #4
+        x17 = (ulong)((x17 >> (int)(x10 & 63))); // 71007c1334 lsr x17, x17, x10
+        x17 = (ulong)(unchecked(x9 + (x17 << 1))); // 71007c1338 add x17, x9, x17, lsl #1
+        _ea = (x17 + 0x0UL); x18 = (uint)(*(byte*)_ea); // 71007c133c ldrb w18, [x17]
+        _ea = (x17 + 0x1UL); x17 = (uint)(*(byte*)_ea); // 71007c1340 ldrb w17, [x17, #1]
+        x13 = (uint)(unchecked(((uint)x13) + ((uint)x17))); // 71007c1344 add w13, w13, w17
+        _ea = (x15 + 0x0UL); *(byte*)_ea = (byte)((uint)x18); // 71007c1348 strb w18, [x15]
+        x17 = (ulong)((x8 << (int)(x13 & 63))); // 71007c134c lsl x17, x8, x13
+        x17 = (ulong)((x17 >> (int)(x10 & 63))); // 71007c1350 lsr x17, x17, x10
+        x17 = (ulong)(unchecked(x9 + (x17 << 1))); // 71007c1354 add x17, x9, x17, lsl #1
+        _ea = (x17 + 0x0UL); x18 = (uint)(*(byte*)_ea); // 71007c1358 ldrb w18, [x17]
+        _ea = (x17 + 0x1UL); x17 = (uint)(*(byte*)_ea); // 71007c135c ldrb w17, [x17, #1]
+        x13 = (uint)(unchecked(((uint)x13) + ((uint)x17))); // 71007c1360 add w13, w13, w17
+        _ea = (x15 + 0x1UL); *(byte*)_ea = (byte)((uint)x18); // 71007c1364 strb w18, [x15, #1]
+        x17 = (ulong)((x8 << (int)(x13 & 63))); // 71007c1368 lsl x17, x8, x13
+        x17 = (ulong)((x17 >> (int)(x10 & 63))); // 71007c136c lsr x17, x17, x10
+        x17 = (ulong)(unchecked(x9 + (x17 << 1))); // 71007c1370 add x17, x9, x17, lsl #1
+        _ea = (x17 + 0x0UL); x18 = (uint)(*(byte*)_ea); // 71007c1374 ldrb w18, [x17]
+        _ea = (x17 + 0x1UL); x17 = (uint)(*(byte*)_ea); // 71007c1378 ldrb w17, [x17, #1]
+        x13 = (uint)(unchecked(((uint)x13) + ((uint)x17))); // 71007c137c add w13, w13, w17
+        _ea = (x15 + 0x2UL); *(byte*)_ea = (byte)((uint)x18); // 71007c1380 strb w18, [x15, #2]
+        x17 = (ulong)((x8 << (int)(x13 & 63))); // 71007c1384 lsl x17, x8, x13
+        x17 = (ulong)((x17 >> (int)(x10 & 63))); // 71007c1388 lsr x17, x17, x10
+        x17 = (ulong)(unchecked(x9 + (x17 << 1))); // 71007c138c add x17, x9, x17, lsl #1
+        _ea = (x17 + 0x0UL); x18 = (uint)(*(byte*)_ea); // 71007c1390 ldrb w18, [x17]
+        _ea = (x17 + 0x1UL); x17 = (uint)(*(byte*)_ea); // 71007c1394 ldrb w17, [x17, #1]
+        x13 = (uint)(unchecked(((uint)x13) + ((uint)x17))); // 71007c1398 add w13, w13, w17
+        _ea = (x15 + 0x3UL); *(byte*)_ea = (byte)((uint)x18); // 71007c139c strb w18, [x15, #3]
+        x15 = (ulong)(x0); // 71007c13a0 mov x15, x0
+        { uint _a = ((uint)x13), _b = 0x41U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c13a4 cmp w13, #0x41
+        if (!c) goto L_71007c1300; // 71007c13a8 b.lo #0x71007c1300
+        goto L_71007c13b4; // 71007c13ac b #0x71007c13b4
+        L_71007c13b0: x0 = (ulong)(x15); // 71007c13b0 mov x0, x15
+        L_71007c13b4: { ulong _a = x0, _b = x12, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c13b4 cmp x0, x12
+        if (c) goto L_71007c13e4; // 71007c13b8 b.hs #0x71007c13e4
+        x11 = (ulong)(unchecked(x12 - x0)); // 71007c13bc sub x11, x12, x0
+        L_71007c13c0: x12 = (ulong)((x8 << (int)(x13 & 63))); // 71007c13c0 lsl x12, x8, x13
+        { ulong _a = x11, _b = 0x1UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x11 = (ulong)(_t); // 71007c13c4 subs x11, x11, #1
+        x12 = (ulong)((x12 >> (int)(x10 & 63))); // 71007c13c8 lsr x12, x12, x10
+        x12 = (ulong)(unchecked(x9 + (x12 << 1))); // 71007c13cc add x12, x9, x12, lsl #1
+        _ea = (x12 + 0x0UL); x15 = (uint)(*(byte*)_ea); // 71007c13d0 ldrb w15, [x12]
+        _ea = (x12 + 0x1UL); x12 = (uint)(*(byte*)_ea); // 71007c13d4 ldrb w12, [x12, #1]
+        _ea = x0; *(byte*)_ea = (byte)((uint)x15); x0 = (ulong)(x0 + 0x1UL); // 71007c13d8 strb w15, [x0], #1
+        x13 = (uint)(unchecked(((uint)x13) + ((uint)x12))); // 71007c13dc add w13, w13, w12
+        if (!z) goto L_71007c13c0; // 71007c13e0 b.ne #0x71007c13c0
+        L_71007c13e4: { uint _a = ((uint)x13), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c13e4 cmp w13, #0x40
+        x8 = (ulong)(0xffffffffffffffecUL); // 71007c13e8 mov x8, #-0x14
+        if (z) { ulong _a = x14, _b = x2, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c13ec ccmp x14, x2, #0, eq
+        x3 = (ulong)(!z ? x8 : x1); // 71007c13f0 csel x3, x8, x1, ne
+        L_71007c13f4: x0 = (ulong)(x3); // 71007c13f4 mov x0, x3
+        goto Ret; // 71007c13f8 ret 
+        L_71007c13fc: x14 = (ulong)(unchecked(x2 + x11)); // 71007c13fc add x14, x2, x11
+        if (x11 == 0) goto L_71007c13b0; // 71007c1400 cbz x11, #0x71007c13b0
+        x8 = (uint)((((uint)x13) >> 3)); // 71007c1404 lsr w8, w13, #3
+        x14 = (ulong)(unchecked(x14 - x8)); // 71007c1408 sub x14, x14, x8
+        { ulong _a = x14, _b = x2, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c140c cmp x14, x2
+        x8 = (uint)(!c ? ((uint)x11) : ((uint)x8)); // 71007c1410 csel w8, w11, w8, lo
+        x17 = (uint)(!c ? 1U : 0U); // 71007c1414 cset w17, lo
+        x13 = (uint)(unchecked(((uint)x13) - (((uint)x8) << 3))); // 71007c1418 sub w13, w13, w8, lsl #3
+        goto L_71007c1314; // 71007c141c b #0x71007c1314
+        L_71007c1420: x3 = (ulong)(0xffffffffffffffffUL); // 71007c1420 mov x3, #-1
+        goto L_71007c13f4; // 71007c1424 b #0x71007c13f4
+        L_71007c1428: x3 = (ulong)(0xffffffffffffffb8UL); // 71007c1428 mov x3, #-0x48
+        goto L_71007c13f4; // 71007c142c b #0x71007c13f4
+        L_71007c1430: _ea = (x2 + 0x0UL); x8 = (uint)(*(byte*)_ea); // 71007c1430 ldrb w8, [x2]
+        x9 = (ulong)(unchecked(x3 - 0x2UL)); // 71007c1434 sub x9, x3, #2
+        { ulong _a = x9, _b = 0x5UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1438 cmp x9, #5
+        if ((c && !z)) goto L_71007c1488; // 71007c143c b.hi #0x71007c1488
+        x11 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c1440 adrp x11, #0x7103842000
+        x11 = (ulong)(unchecked(x11 + 0x388UL)); // 71007c1444 add x11, x11, #0x388
+        x12 = (ulong)(0x71007c1458UL); // 71007c1448 adr x12, #0x71007c1458
+        _ea = (x11 + x9); x13 = (uint)(*(byte*)_ea); // 71007c144c ldrb w13, [x11, x9]
+        x12 = (ulong)(unchecked(x12 + (x13 << 2))); // 71007c1450 add x12, x12, x13, lsl #2
+        switch (x12) { case 0x71007c1458UL: goto L_71007c1458; case 0x71007c1460UL: goto L_71007c1460; case 0x71007c1468UL: goto L_71007c1468; case 0x71007c1470UL: goto L_71007c1470; case 0x71007c1478UL: goto L_71007c1478; case 0x71007c1480UL: goto L_71007c1480; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c1454 (corrupt stream; the exe would run garbage)"); } // 71007c1454 br x12
+        L_71007c1458: _ea = (x2 + 0x6UL); x9 = (uint)(*(byte*)_ea); // 71007c1458 ldrb w9, [x2, #6]
+        x8 = (ulong)((x8 & 0xff00ffffffffffffUL) | ((x9 & 0xffUL) << 48)); // 71007c145c bfi x8, x9, #0x30, #8
+        L_71007c1460: _ea = (x2 + 0x5UL); x9 = (uint)(*(byte*)_ea); // 71007c1460 ldrb w9, [x2, #5]
+        x8 = (ulong)(unchecked(x8 + (x9 << 40))); // 71007c1464 add x8, x8, x9, lsl #40
+        L_71007c1468: _ea = (x2 + 0x4UL); x9 = (uint)(*(byte*)_ea); // 71007c1468 ldrb w9, [x2, #4]
+        x8 = (ulong)(unchecked(x8 + (x9 << 32))); // 71007c146c add x8, x8, x9, lsl #32
+        L_71007c1470: _ea = (x2 + 0x3UL); x9 = (uint)(*(byte*)_ea); // 71007c1470 ldrb w9, [x2, #3]
+        x8 = (ulong)(unchecked(x8 + (x9 << 24))); // 71007c1474 add x8, x8, x9, lsl #24
+        L_71007c1478: _ea = (x2 + 0x2UL); x9 = (uint)(*(byte*)_ea); // 71007c1478 ldrb w9, [x2, #2]
+        x8 = (ulong)(unchecked(x8 + (x9 << 16))); // 71007c147c add x8, x8, x9, lsl #16
+        L_71007c1480: _ea = (x2 + 0x1UL); x9 = (uint)(*(byte*)_ea); // 71007c1480 ldrb w9, [x2, #1]
+        x8 = (ulong)(unchecked(x8 + (x9 << 8))); // 71007c1484 add x8, x8, x9, lsl #8
+        L_71007c1488: x9 = (ulong)(unchecked(x3 + x2)); // 71007c1488 add x9, x3, x2
+        _ea = (x9 - 0x1UL); x9 = (uint)(*(byte*)_ea); // 71007c148c ldurb w9, [x9, #-1]
+        if (((uint)x9) == 0) goto L_71007c14a8; // 71007c1490 cbz w9, #0x71007c14a8
+        x9 = (uint)(BitOperations.LeadingZeroCount(((uint)x9))); // 71007c1494 clz w9, w9
+        x11 = (ulong)(0UL); // 71007c1498 mov x11, xzr
+        x9 = (uint)(unchecked(((uint)x9) - (((uint)x3) << 3))); // 71007c149c sub w9, w9, w3, lsl #3
+        x13 = (uint)(unchecked(((uint)x9) + 0x29U)); // 71007c14a0 add w13, w9, #0x29
+        goto L_71007c12e0; // 71007c14a4 b #0x71007c12e0
+        L_71007c14a8: x3 = (ulong)(0xffffffffffffffecUL); // 71007c14a8 mov x3, #-0x14
+        goto L_71007c13f4; // 71007c14ac b #0x71007c13f4
+        L_71007c14b0: x14 = (ulong)(unchecked(x2 + x11)); // 71007c14b0 add x14, x2, x11
+        goto L_71007c13b4; // 71007c14b4 b #0x71007c13b4
+        L_71021cc8e0: sp = (ulong)(sp - 0x40UL); *(ulong*)(sp) = (ulong)x29; *(ulong*)((sp) + 8) = (ulong)x30; // 71021cc8e0 stp x29, x30, [sp, #-0x40]!
         _ea = (sp + 0x10UL); *(ulong*)_ea = (ulong)x23; // 71021cc8e4 str x23, [sp, #0x10]
         x29 = (ulong)(sp); // 71021cc8e8 mov x29, sp
         _ea = (sp + 0x20UL); *(ulong*)_ea = (ulong)x22; *(ulong*)(_ea + 8) = (ulong)x21; // 71021cc8ec stp x22, x21, [sp, #0x20]
@@ -37099,7 +39564,7 @@ internal sealed unsafe partial class McMachine
         x3 = (ulong)(x5); // 71021cc90c mov x3, x5
         x4 = (ulong)(x6); // 71021cc910 mov x4, x6
         x19 = (ulong)(x0); // 71021cc914 mov x19, x0
-        x30 = 0x71021cc91cUL; R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[5] = x5; R[6] = x6; R[19] = x19; R[20] = x20; R[21] = x21; R[22] = x22; R[23] = x23; R[29] = x29; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v); F_71007c1170(R); sp = R[31]; x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x5 = R[5]; x6 = R[6]; x19 = R[19]; x20 = R[20]; x21 = R[21]; x22 = R[22]; x23 = R[23]; x29 = R[29]; x30 = R[30]; A64.UnpackNzcv(R[96], out n, out z, out c, out v); // 71021cc918 bl #0x71007c1170
+        x30 = 0x71021cc91cUL; R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[5] = x5; R[6] = x6; R[8] = x8; R[9] = x9; R[10] = x10; R[11] = x11; R[12] = x12; R[13] = x13; R[14] = x14; R[15] = x15; R[16] = x16; R[17] = x17; R[18] = x18; R[19] = x19; R[20] = x20; R[21] = x21; R[22] = x22; R[23] = x23; R[29] = x29; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v); F_71007c1170(R); sp = R[31]; x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x5 = R[5]; x6 = R[6]; x8 = R[8]; x9 = R[9]; x10 = R[10]; x11 = R[11]; x12 = R[12]; x13 = R[13]; x14 = R[14]; x15 = R[15]; x16 = R[16]; x17 = R[17]; x18 = R[18]; x19 = R[19]; x20 = R[20]; x21 = R[21]; x22 = R[22]; x23 = R[23]; x29 = R[29]; x30 = R[30]; A64.UnpackNzcv(R[96], out n, out z, out c, out v); // 71021cc918 bl #0x71007c1170
         { ulong _a = x0, _b = 0x78UL, _r = unchecked(_a + _b); n = (long)_r < 0; z = _r == 0; c = _r < _a; v = ((~(_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71021cc91c cmn x0, #0x78
         if ((c && !z)) goto L_71021cc958; // 71021cc920 b.hi #0x71021cc958
         { ulong _a = x0, _b = x21, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71021cc924 cmp x0, x21
@@ -37113,7 +39578,7 @@ internal sealed unsafe partial class McMachine
         _ea = (sp + 0x30UL); x20 = (ulong)(*(ulong*)_ea); x19 = (ulong)(*(ulong*)(_ea + 8)); // 71021cc944 ldp x20, x19, [sp, #0x30]
         _ea = (sp + 0x20UL); x22 = (ulong)(*(ulong*)_ea); x21 = (ulong)(*(ulong*)(_ea + 8)); // 71021cc948 ldp x22, x21, [sp, #0x20]
         _ea = sp; x29 = (ulong)(*(ulong*)_ea); x30 = (ulong)(*(ulong*)(_ea + 8)); sp = (ulong)(sp + 0x40UL); // 71021cc94c ldp x29, x30, [sp], #0x40
-        R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[5] = x5; R[6] = x6; R[19] = x19; R[20] = x20; R[21] = x21; R[22] = x22; R[23] = x23; R[29] = x29; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v); F_71007c12b0(R); return; // 71021cc950 b #0x71007c12b0
+        goto L_71007c12b0; // 71021cc950 b #0x71007c12b0
         L_71021cc954: x0 = (ulong)(0xffffffffffffffb8UL); // 71021cc954 mov x0, #-0x48
         L_71021cc958: _ea = (sp + 0x30UL); x20 = (ulong)(*(ulong*)_ea); x19 = (ulong)(*(ulong*)(_ea + 8)); // 71021cc958 ldp x20, x19, [sp, #0x30]
         _ea = (sp + 0x10UL); x23 = (ulong)(*(ulong*)_ea); // 71021cc95c ldr x23, [sp, #0x10]
@@ -37121,17 +39586,1951 @@ internal sealed unsafe partial class McMachine
         _ea = sp; x29 = (ulong)(*(ulong*)_ea); x30 = (ulong)(*(ulong*)(_ea + 8)); sp = (ulong)(sp + 0x40UL); // 71021cc964 ldp x29, x30, [sp], #0x40
         goto Ret; // 71021cc968 ret 
     Ret:
-        R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[5] = x5; R[6] = x6; R[19] = x19; R[20] = x20; R[21] = x21; R[22] = x22; R[23] = x23; R[29] = x29; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v);
+        R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[5] = x5; R[6] = x6; R[8] = x8; R[9] = x9; R[10] = x10; R[11] = x11; R[12] = x12; R[13] = x13; R[14] = x14; R[15] = x15; R[16] = x16; R[17] = x17; R[18] = x18; R[19] = x19; R[20] = x20; R[21] = x21; R[22] = x22; R[23] = x23; R[29] = x29; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v);
     }
 
-    /// <summary>Lifted from 0x71021cc970 (389 instructions).</summary>
+    /// <summary>Lifted from 0x71021cc970 (2322 instructions).</summary>
     private void F_71021cc970(ulong* R)
     {
-        ulong sp, x0, x1, x2, x3, x4, x5, x6, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x30;
+        ulong sp, x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x30;
         bool n, z, c, v; ulong _ea; ulong _t;
-        sp = R[31]; x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x5 = R[5]; x6 = R[6]; x8 = R[8]; x9 = R[9]; x10 = R[10]; x11 = R[11]; x12 = R[12]; x13 = R[13]; x14 = R[14]; x15 = R[15]; x16 = R[16]; x17 = R[17]; x18 = R[18]; x19 = R[19]; x20 = R[20]; x21 = R[21]; x22 = R[22]; x23 = R[23]; x24 = R[24]; x25 = R[25]; x26 = R[26]; x27 = R[27]; x28 = R[28]; x29 = R[29]; x30 = R[30]; A64.UnpackNzcv(R[96], out n, out z, out c, out v);
+        sp = R[31]; x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x5 = R[5]; x6 = R[6]; x7 = R[7]; x8 = R[8]; x9 = R[9]; x10 = R[10]; x11 = R[11]; x12 = R[12]; x13 = R[13]; x14 = R[14]; x15 = R[15]; x16 = R[16]; x17 = R[17]; x18 = R[18]; x19 = R[19]; x20 = R[20]; x21 = R[21]; x22 = R[22]; x23 = R[23]; x24 = R[24]; x25 = R[25]; x26 = R[26]; x27 = R[27]; x28 = R[28]; x29 = R[29]; x30 = R[30]; A64.UnpackNzcv(R[96], out n, out z, out c, out v);
         _ea = 0; _t = 0;
-        sp = (ulong)(sp - 0x60UL); *(ulong*)(sp) = (ulong)x29; *(ulong*)((sp) + 8) = (ulong)x30; // 71021cc970 stp x29, x30, [sp, #-0x60]!
+        goto L_71021cc970; // entry
+        L_71007bfd30: sp = (ulong)(unchecked(sp - 0x80UL)); // 71007bfd30 sub sp, sp, #0x80
+        _ea = (sp + 0x20UL); *(ulong*)_ea = (ulong)x29; *(ulong*)(_ea + 8) = (ulong)x30; // 71007bfd34 stp x29, x30, [sp, #0x20]
+        _ea = (sp + 0x30UL); *(ulong*)_ea = (ulong)x28; *(ulong*)(_ea + 8) = (ulong)x27; // 71007bfd38 stp x28, x27, [sp, #0x30]
+        _ea = (sp + 0x40UL); *(ulong*)_ea = (ulong)x26; *(ulong*)(_ea + 8) = (ulong)x25; // 71007bfd3c stp x26, x25, [sp, #0x40]
+        _ea = (sp + 0x50UL); *(ulong*)_ea = (ulong)x24; *(ulong*)(_ea + 8) = (ulong)x23; // 71007bfd40 stp x24, x23, [sp, #0x50]
+        _ea = (sp + 0x60UL); *(ulong*)_ea = (ulong)x22; *(ulong*)(_ea + 8) = (ulong)x21; // 71007bfd44 stp x22, x21, [sp, #0x60]
+        _ea = (sp + 0x70UL); *(ulong*)_ea = (ulong)x20; *(ulong*)(_ea + 8) = (ulong)x19; // 71007bfd48 stp x20, x19, [sp, #0x70]
+        { ulong _a = x3, _b = 0xaUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007bfd4c cmp x3, #0xa
+        if (!c) goto L_71007c099c; // 71007bfd50 b.lo #0x71007c099c
+        _ea = (x2 + 0x0UL); x10 = (uint)(*(ushort*)_ea); // 71007bfd54 ldrh w10, [x2]
+        x8 = (ulong)(x0); // 71007bfd58 mov x8, x0
+        _ea = (x2 + 0x2UL); x11 = (uint)(*(ushort*)_ea); // 71007bfd5c ldrh w11, [x2, #2]
+        x9 = (ulong)(unchecked(x10 + x11)); // 71007bfd60 add x9, x10, x11
+        _ea = (x2 + 0x4UL); x12 = (uint)(*(ushort*)_ea); // 71007bfd64 ldrh w12, [x2, #4]
+        x9 = (ulong)(unchecked(x9 + x12)); // 71007bfd68 add x9, x9, x12
+        x9 = (ulong)(unchecked(x9 + 0x6UL)); // 71007bfd6c add x9, x9, #6
+        { ulong _a = x3, _b = x9, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x0 = (ulong)(_t); // 71007bfd70 subs x0, x3, x9
+        if (!c) goto L_71007c099c; // 71007bfd74 b.lo #0x71007c099c
+        if (((uint)x10) == 0) goto L_71007c07b4; // 71007bfd78 cbz w10, #0x71007c07b4
+        _ea = (x4 + 0x2UL); x6 = (uint)(*(ushort*)_ea); // 71007bfd7c ldrh w6, [x4, #2]
+        x30 = (ulong)(x1); // 71007bfd80 mov x30, x1
+        x13 = (ulong)(unchecked(x2 + 0x6UL)); // 71007bfd84 add x13, x2, #6
+        { uint _a = ((uint)x10), _b = 0x8U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007bfd88 cmp w10, #8
+        if (!c) goto L_71007c07bc; // 71007bfd8c b.lo #0x71007c07bc
+        x9 = (ulong)(unchecked(x10 + x13)); // 71007bfd90 add x9, x10, x13
+        _ea = (x9 - 0x1UL); x14 = (uint)(*(byte*)_ea); // 71007bfd94 ldurb w14, [x9, #-1]
+        if (((uint)x14) == 0) goto L_71007c07ac; // 71007bfd98 cbz w14, #0x71007c07ac
+        x9 = (ulong)(unchecked(x10 - 0x2UL)); // 71007bfd9c sub x9, x10, #2
+        x14 = (uint)(BitOperations.LeadingZeroCount(((uint)x14))); // 71007bfda0 clz w14, w14
+        x21 = (uint)(unchecked(((uint)x14) - 0x17U)); // 71007bfda4 sub w21, w14, #0x17
+        _ea = (x2 + x9); x3 = (ulong)(*(ulong*)_ea); // 71007bfda8 ldr x3, [x2, x9]
+        L_71007bfdac: if (((uint)x11) == 0) goto L_71007c07b4; // 71007bfdac cbz w11, #0x71007c07b4
+        x10 = (ulong)(unchecked(x13 + x10)); // 71007bfdb0 add x10, x13, x10
+        { uint _a = ((uint)x11), _b = 0x8U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007bfdb4 cmp w11, #8
+        if (!c) goto L_71007c0834; // 71007bfdb8 b.lo #0x71007c0834
+        x13 = (ulong)(unchecked(x11 + x10)); // 71007bfdbc add x13, x11, x10
+        _ea = (x13 - 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007bfdc0 ldurb w13, [x13, #-1]
+        if (((uint)x13) == 0) goto L_71007c07ac; // 71007bfdc4 cbz w13, #0x71007c07ac
+        x18 = (ulong)(unchecked(x11 - 0x8UL)); // 71007bfdc8 sub x18, x11, #8
+        x13 = (uint)(BitOperations.LeadingZeroCount(((uint)x13))); // 71007bfdcc clz w13, w13
+        x22 = (uint)(unchecked(((uint)x13) - 0x17U)); // 71007bfdd0 sub w22, w13, #0x17
+        _ea = (x10 + x18); x17 = (ulong)(*(ulong*)_ea); // 71007bfdd4 ldr x17, [x10, x18]
+        L_71007bfdd8: if (((uint)x12) == 0) goto L_71007c07b4; // 71007bfdd8 cbz w12, #0x71007c07b4
+        x11 = (ulong)(unchecked(x10 + x11)); // 71007bfddc add x11, x10, x11
+        { uint _a = ((uint)x12), _b = 0x8U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007bfde0 cmp w12, #8
+        if (!c) goto L_71007c08ac; // 71007bfde4 b.lo #0x71007c08ac
+        x13 = (ulong)(unchecked(x12 + x11)); // 71007bfde8 add x13, x12, x11
+        _ea = (x13 - 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007bfdec ldurb w13, [x13, #-1]
+        if (((uint)x13) == 0) goto L_71007c07ac; // 71007bfdf0 cbz w13, #0x71007c07ac
+        x16 = (ulong)(unchecked(x12 - 0x8UL)); // 71007bfdf4 sub x16, x12, #8
+        x13 = (uint)(BitOperations.LeadingZeroCount(((uint)x13))); // 71007bfdf8 clz w13, w13
+        x19 = (uint)(unchecked(((uint)x13) - 0x17U)); // 71007bfdfc sub w19, w13, #0x17
+        _ea = (x11 + x16); x15 = (ulong)(*(ulong*)_ea); // 71007bfe00 ldr x15, [x11, x16]
+        L_71007bfe04: if (x0 == 0) goto L_71007c07b4; // 71007bfe04 cbz x0, #0x71007c07b4
+        x12 = (ulong)(unchecked(x11 + x12)); // 71007bfe08 add x12, x11, x12
+        { ulong _a = x0, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x14 = (ulong)(_t); // 71007bfe0c subs x14, x0, #8
+        if (!c) goto L_71007c0924; // 71007bfe10 b.lo #0x71007c0924
+        x13 = (ulong)(unchecked(x0 + x12)); // 71007bfe14 add x13, x0, x12
+        _ea = (x13 - 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007bfe18 ldurb w1, [x13, #-1]
+        if (((uint)x1) == 0) goto L_71007c07ac; // 71007bfe1c cbz w1, #0x71007c07ac
+        { ulong _a = x0, _b = 0x78UL, _r = unchecked(_a + _b); n = (long)_r < 0; z = _r == 0; c = _r < _a; v = ((~(_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007bfe20 cmn x0, #0x78
+        if ((c && !z)) goto L_71007c0618; // 71007bfe24 b.hi #0x71007c0618
+        _ea = (x12 + x14); x13 = (ulong)(*(ulong*)_ea); // 71007bfe28 ldr x13, [x12, x14]
+        x0 = (uint)(BitOperations.LeadingZeroCount(((uint)x1))); // 71007bfe2c clz w0, w1
+        x7 = (uint)(unchecked(((uint)x0) - 0x17U)); // 71007bfe30 sub w7, w0, #0x17
+        L_71007bfe34: x0 = (ulong)(unchecked(x30 + 0x3UL)); // 71007bfe34 add x0, x30, #3
+        { uint _a = ((uint)x21), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007bfe38 cmp w21, #0x40
+        if ((c && !z)) goto L_71007c09a4; // 71007bfe3c b.hi #0x71007c09a4
+        { ulong _a = x9, _b = 0xeUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007bfe40 cmp x9, #0xe
+        if ((n != v)) goto L_71007c06dc; // 71007bfe44 b.lt #0x71007c06dc
+        x1 = (uint)((((uint)x21) >> 3)); // 71007bfe48 lsr w1, w21, #3
+        x5 = (uint)(0U); // 71007bfe4c mov w5, wzr
+        x21 = (uint)((((uint)x21) & 0x7U)); // 71007bfe50 and w21, w21, #7
+        L_71007bfe54: x9 = (ulong)(unchecked(x9 - x1)); // 71007bfe54 sub x9, x9, x1
+        _ea = (x2 + x9); x3 = (ulong)(*(ulong*)_ea); // 71007bfe58 ldr x3, [x2, x9]
+        L_71007bfe5c: x25 = (ulong)(unchecked(x8 + (x0 >> 2))); // 71007bfe5c add x25, x8, x0, lsr #2
+        { uint _a = ((uint)x22), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007bfe60 cmp w22, #0x40
+        if ((c && !z)) goto L_71007c09ac; // 71007bfe64 b.hi #0x71007c09ac
+        { ulong _a = x18, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007bfe68 cmp x18, #8
+        if ((n != v)) goto L_71007c06f8; // 71007bfe6c b.lt #0x71007c06f8
+        x17 = (uint)((((uint)x22) >> 3)); // 71007bfe70 lsr w17, w22, #3
+        x1 = (uint)(0U); // 71007bfe74 mov w1, wzr
+        x22 = (uint)((((uint)x22) & 0x7U)); // 71007bfe78 and w22, w22, #7
+        L_71007bfe7c: x18 = (ulong)(unchecked(x18 - x17)); // 71007bfe7c sub x18, x18, x17
+        _ea = (x10 + x18); x17 = (ulong)(*(ulong*)_ea); // 71007bfe80 ldr x17, [x10, x18]
+        L_71007bfe84: x24 = (ulong)(unchecked(x25 + (x0 >> 2))); // 71007bfe84 add x24, x25, x0, lsr #2
+        x20 = (uint)((((uint)x1) | ((uint)x5))); // 71007bfe88 orr w20, w1, w5
+        { uint _a = ((uint)x19), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007bfe8c cmp w19, #0x40
+        if ((c && !z)) goto L_71007c09b4; // 71007bfe90 b.hi #0x71007c09b4
+        { ulong _a = x16, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007bfe94 cmp x16, #8
+        if ((n != v)) goto L_71007c070c; // 71007bfe98 b.lt #0x71007c070c
+        x15 = (uint)((((uint)x19) >> 3)); // 71007bfe9c lsr w15, w19, #3
+        x5 = (uint)(0U); // 71007bfea0 mov w5, wzr
+        x19 = (uint)((((uint)x19) & 0x7U)); // 71007bfea4 and w19, w19, #7
+        L_71007bfea8: x16 = (ulong)(unchecked(x16 - x15)); // 71007bfea8 sub x16, x16, x15
+        _ea = (x11 + x16); x15 = (ulong)(*(ulong*)_ea); // 71007bfeac ldr x15, [x11, x16]
+        L_71007bfeb0: x26 = (ulong)(unchecked(x24 + (x0 >> 2))); // 71007bfeb0 add x26, x24, x0, lsr #2
+        x1 = (ulong)(unchecked(x8 + x30)); // 71007bfeb4 add x1, x8, x30
+        x20 = (uint)((((uint)x20) | ((uint)x5))); // 71007bfeb8 orr w20, w20, w5
+        { uint _a = ((uint)x7), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007bfebc cmp w7, #0x40
+        if ((c && !z)) goto L_71007c09bc; // 71007bfec0 b.hi #0x71007c09bc
+        { ulong _a = x14, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007bfec4 cmp x14, #8
+        if ((n != v)) goto L_71007c0720; // 71007bfec8 b.lt #0x71007c0720
+        x13 = (uint)((((uint)x7) >> 3)); // 71007bfecc lsr w13, w7, #3
+        x5 = (uint)(0U); // 71007bfed0 mov w5, wzr
+        x7 = (uint)((((uint)x7) & 0x7U)); // 71007bfed4 and w7, w7, #7
+        L_71007bfed8: x14 = (ulong)(unchecked(x14 - x13)); // 71007bfed8 sub x14, x14, x13
+        _ea = (x12 + x14); x13 = (ulong)(*(ulong*)_ea); // 71007bfedc ldr x13, [x12, x14]
+        L_71007bfee0: x6 = (uint)(unchecked(0U - ((uint)x6))); // 71007bfee0 neg w6, w6
+        x4 = (ulong)(unchecked(x4 + 0x4UL)); // 71007bfee4 add x4, x4, #4
+        x5 = (uint)((((uint)x20) | ((uint)x5))); // 71007bfee8 orr w5, w20, w5
+        x20 = (ulong)(unchecked(x1 - 0x3UL)); // 71007bfeec sub x20, x1, #3
+        _ea = (sp + 0x10UL); *(ulong*)_ea = (ulong)x1; *(ulong*)(_ea + 8) = (ulong)x26; // 71007bfef0 stp x1, x26, [sp, #0x10]
+        x6 = (uint)((((uint)x6) & 0x3fU)); // 71007bfef4 and w6, w6, #0x3f
+        if (((uint)x5) != 0) goto L_71007c07a0; // 71007bfef8 cbnz w5, #0x71007c07a0
+        { ulong _a = x26, _b = x20, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007bfefc cmp x26, x20
+        if (c) goto L_71007c07a0; // 71007bff00 b.hs #0x71007c07a0
+        x0 = (ulong)((x0 >> 2)); // 71007bff04 lsr x0, x0, #2
+        _ea = (sp + 0x8UL); *(ulong*)_ea = (ulong)x30; // 71007bff08 str x30, [sp, #8]
+        x26 = (ulong)(unchecked(x0 + (x0 << 1))); // 71007bff0c add x26, x0, x0, lsl #1
+        x27 = (ulong)((x0 << 1)); // 71007bff10 lsl x27, x0, #1
+        L_71007bff14: x5 = (ulong)((x3 << (int)(x21 & 63))); // 71007bff14 lsl x5, x3, x21
+        x28 = (ulong)(x8); // 71007bff18 mov x28, x8
+        x30 = (ulong)(unchecked(x8 + x0)); // 71007bff1c add x30, x8, x0
+        x5 = (ulong)((x5 >> (int)(x6 & 63))); // 71007bff20 lsr x5, x5, x6
+        x5 = (ulong)(unchecked(x4 + (x5 << 1))); // 71007bff24 add x5, x4, x5, lsl #1
+        x29 = (ulong)(unchecked(x8 + x27)); // 71007bff28 add x29, x8, x27
+        x8 = (ulong)(unchecked(x8 + x26)); // 71007bff2c add x8, x8, x26
+        _ea = (x5 + 0x0UL); x1 = (uint)(*(byte*)_ea); // 71007bff30 ldrb w1, [x5]
+        _ea = (x5 + 0x1UL); x5 = (uint)(*(byte*)_ea); // 71007bff34 ldrb w5, [x5, #1]
+        _ea = (x28 + 0x0UL); *(byte*)_ea = (byte)((uint)x1); // 71007bff38 strb w1, [x28]
+        x1 = (ulong)((x17 << (int)(x22 & 63))); // 71007bff3c lsl x1, x17, x22
+        x5 = (uint)(unchecked(((uint)x21) + ((uint)x5))); // 71007bff40 add w5, w21, w5
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007bff44 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007bff48 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x21 = (uint)(*(byte*)_ea); // 71007bff4c ldrb w21, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007bff50 ldrb w1, [x1, #1]
+        _ea = (x30 + 0x0UL); *(byte*)_ea = (byte)((uint)x21); // 71007bff54 strb w21, [x30]
+        x21 = (ulong)((x15 << (int)(x19 & 63))); // 71007bff58 lsl x21, x15, x19
+        x1 = (uint)(unchecked(((uint)x22) + ((uint)x1))); // 71007bff5c add w1, w22, w1
+        x21 = (ulong)((x21 >> (int)(x6 & 63))); // 71007bff60 lsr x21, x21, x6
+        x21 = (ulong)(unchecked(x4 + (x21 << 1))); // 71007bff64 add x21, x4, x21, lsl #1
+        _ea = (x21 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007bff68 ldrb w22, [x21]
+        _ea = (x21 + 0x1UL); x21 = (uint)(*(byte*)_ea); // 71007bff6c ldrb w21, [x21, #1]
+        x19 = (uint)(unchecked(((uint)x19) + ((uint)x21))); // 71007bff70 add w19, w19, w21
+        x21 = (ulong)((x13 << (int)(x7 & 63))); // 71007bff74 lsl x21, x13, x7
+        _ea = (x29 + 0x0UL); *(byte*)_ea = (byte)((uint)x22); // 71007bff78 strb w22, [x29]
+        x21 = (ulong)((x21 >> (int)(x6 & 63))); // 71007bff7c lsr x21, x21, x6
+        x21 = (ulong)(unchecked(x4 + (x21 << 1))); // 71007bff80 add x21, x4, x21, lsl #1
+        _ea = (x21 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007bff84 ldrb w22, [x21]
+        _ea = (x21 + 0x1UL); x21 = (uint)(*(byte*)_ea); // 71007bff88 ldrb w21, [x21, #1]
+        x7 = (uint)(unchecked(((uint)x7) + ((uint)x21))); // 71007bff8c add w7, w7, w21
+        x21 = (ulong)((x3 << (int)(x5 & 63))); // 71007bff90 lsl x21, x3, x5
+        _ea = (x8 + 0x0UL); *(byte*)_ea = (byte)((uint)x22); // 71007bff94 strb w22, [x8]
+        x21 = (ulong)((x21 >> (int)(x6 & 63))); // 71007bff98 lsr x21, x21, x6
+        x21 = (ulong)(unchecked(x4 + (x21 << 1))); // 71007bff9c add x21, x4, x21, lsl #1
+        _ea = (x21 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007bffa0 ldrb w22, [x21]
+        _ea = (x21 + 0x1UL); x21 = (uint)(*(byte*)_ea); // 71007bffa4 ldrb w21, [x21, #1]
+        x5 = (uint)(unchecked(((uint)x5) + ((uint)x21))); // 71007bffa8 add w5, w5, w21
+        x21 = (ulong)((x17 << (int)(x1 & 63))); // 71007bffac lsl x21, x17, x1
+        _ea = (x28 + 0x1UL); *(byte*)_ea = (byte)((uint)x22); // 71007bffb0 strb w22, [x28, #1]
+        x21 = (ulong)((x21 >> (int)(x6 & 63))); // 71007bffb4 lsr x21, x21, x6
+        x21 = (ulong)(unchecked(x4 + (x21 << 1))); // 71007bffb8 add x21, x4, x21, lsl #1
+        _ea = (x21 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007bffbc ldrb w22, [x21]
+        _ea = (x21 + 0x1UL); x21 = (uint)(*(byte*)_ea); // 71007bffc0 ldrb w21, [x21, #1]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x21))); // 71007bffc4 add w1, w1, w21
+        x21 = (ulong)((x15 << (int)(x19 & 63))); // 71007bffc8 lsl x21, x15, x19
+        _ea = (x30 + 0x1UL); *(byte*)_ea = (byte)((uint)x22); // 71007bffcc strb w22, [x30, #1]
+        x21 = (ulong)((x21 >> (int)(x6 & 63))); // 71007bffd0 lsr x21, x21, x6
+        x21 = (ulong)(unchecked(x4 + (x21 << 1))); // 71007bffd4 add x21, x4, x21, lsl #1
+        _ea = (x21 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007bffd8 ldrb w22, [x21]
+        _ea = (x21 + 0x1UL); x21 = (uint)(*(byte*)_ea); // 71007bffdc ldrb w21, [x21, #1]
+        x19 = (uint)(unchecked(((uint)x19) + ((uint)x21))); // 71007bffe0 add w19, w19, w21
+        x21 = (ulong)((x13 << (int)(x7 & 63))); // 71007bffe4 lsl x21, x13, x7
+        _ea = (x29 + 0x1UL); *(byte*)_ea = (byte)((uint)x22); // 71007bffe8 strb w22, [x29, #1]
+        x21 = (ulong)((x21 >> (int)(x6 & 63))); // 71007bffec lsr x21, x21, x6
+        x21 = (ulong)(unchecked(x4 + (x21 << 1))); // 71007bfff0 add x21, x4, x21, lsl #1
+        _ea = (x21 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007bfff4 ldrb w22, [x21]
+        _ea = (x21 + 0x1UL); x21 = (uint)(*(byte*)_ea); // 71007bfff8 ldrb w21, [x21, #1]
+        x7 = (uint)(unchecked(((uint)x7) + ((uint)x21))); // 71007bfffc add w7, w7, w21
+        x21 = (ulong)((x3 << (int)(x5 & 63))); // 71007c0000 lsl x21, x3, x5
+        _ea = (x8 + 0x1UL); *(byte*)_ea = (byte)((uint)x22); // 71007c0004 strb w22, [x8, #1]
+        x21 = (ulong)((x21 >> (int)(x6 & 63))); // 71007c0008 lsr x21, x21, x6
+        x21 = (ulong)(unchecked(x4 + (x21 << 1))); // 71007c000c add x21, x4, x21, lsl #1
+        _ea = (x21 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007c0010 ldrb w22, [x21]
+        _ea = (x21 + 0x1UL); x21 = (uint)(*(byte*)_ea); // 71007c0014 ldrb w21, [x21, #1]
+        x5 = (uint)(unchecked(((uint)x5) + ((uint)x21))); // 71007c0018 add w5, w5, w21
+        x21 = (ulong)((x17 << (int)(x1 & 63))); // 71007c001c lsl x21, x17, x1
+        _ea = (x28 + 0x2UL); *(byte*)_ea = (byte)((uint)x22); // 71007c0020 strb w22, [x28, #2]
+        x21 = (ulong)((x21 >> (int)(x6 & 63))); // 71007c0024 lsr x21, x21, x6
+        x21 = (ulong)(unchecked(x4 + (x21 << 1))); // 71007c0028 add x21, x4, x21, lsl #1
+        _ea = (x21 + 0x0UL); x23 = (uint)(*(byte*)_ea); // 71007c002c ldrb w23, [x21]
+        _ea = (x21 + 0x1UL); x21 = (uint)(*(byte*)_ea); // 71007c0030 ldrb w21, [x21, #1]
+        x22 = (uint)(unchecked(((uint)x1) + ((uint)x21))); // 71007c0034 add w22, w1, w21
+        x1 = (ulong)((x15 << (int)(x19 & 63))); // 71007c0038 lsl x1, x15, x19
+        _ea = (x30 + 0x2UL); *(byte*)_ea = (byte)((uint)x23); // 71007c003c strb w23, [x30, #2]
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c0040 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c0044 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x21 = (uint)(*(byte*)_ea); // 71007c0048 ldrb w21, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c004c ldrb w1, [x1, #1]
+        x19 = (uint)(unchecked(((uint)x19) + ((uint)x1))); // 71007c0050 add w19, w19, w1
+        x1 = (ulong)((x13 << (int)(x7 & 63))); // 71007c0054 lsl x1, x13, x7
+        _ea = (x29 + 0x2UL); *(byte*)_ea = (byte)((uint)x21); // 71007c0058 strb w21, [x29, #2]
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c005c lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c0060 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x21 = (uint)(*(byte*)_ea); // 71007c0064 ldrb w21, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0068 ldrb w1, [x1, #1]
+        x7 = (uint)(unchecked(((uint)x7) + ((uint)x1))); // 71007c006c add w7, w7, w1
+        x1 = (ulong)((x3 << (int)(x5 & 63))); // 71007c0070 lsl x1, x3, x5
+        _ea = (x8 + 0x2UL); *(byte*)_ea = (byte)((uint)x21); // 71007c0074 strb w21, [x8, #2]
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c0078 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c007c add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x23 = (uint)(*(byte*)_ea); // 71007c0080 ldrb w23, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0084 ldrb w1, [x1, #1]
+        x21 = (uint)(unchecked(((uint)x5) + ((uint)x1))); // 71007c0088 add w21, w5, w1
+        x1 = (ulong)((x17 << (int)(x22 & 63))); // 71007c008c lsl x1, x17, x22
+        _ea = (x28 + 0x3UL); *(byte*)_ea = (byte)((uint)x23); // 71007c0090 strb w23, [x28, #3]
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c0094 lsr x1, x1, x6
+        { uint _a = ((uint)x21), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c0098 cmp w21, #0x40
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c009c add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x23 = (uint)(*(byte*)_ea); // 71007c00a0 ldrb w23, [x1]
+        _ea = (x1 + 0x1UL); x5 = (uint)(*(byte*)_ea); // 71007c00a4 ldrb w5, [x1, #1]
+        x1 = (ulong)((x15 << (int)(x19 & 63))); // 71007c00a8 lsl x1, x15, x19
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c00ac lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c00b0 add x1, x4, x1, lsl #1
+        _ea = (x30 + 0x3UL); *(byte*)_ea = (byte)((uint)x23); // 71007c00b4 strb w23, [x30, #3]
+        _ea = (x1 + 0x0UL); x23 = (uint)(*(byte*)_ea); // 71007c00b8 ldrb w23, [x1]
+        _ea = (x1 + 0x1UL); x30 = (uint)(*(byte*)_ea); // 71007c00bc ldrb w30, [x1, #1]
+        x1 = (ulong)((x13 << (int)(x7 & 63))); // 71007c00c0 lsl x1, x13, x7
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c00c4 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c00c8 add x1, x4, x1, lsl #1
+        _ea = (x29 + 0x3UL); *(byte*)_ea = (byte)((uint)x23); // 71007c00cc strb w23, [x29, #3]
+        _ea = (x1 + 0x0UL); x23 = (uint)(*(byte*)_ea); // 71007c00d0 ldrb w23, [x1]
+        _ea = (x1 + 0x1UL); x29 = (uint)(*(byte*)_ea); // 71007c00d4 ldrb w29, [x1, #1]
+        _ea = (x8 + 0x3UL); *(byte*)_ea = (byte)((uint)x23); // 71007c00d8 strb w23, [x8, #3]
+        if ((c && !z)) goto L_71007c00f8; // 71007c00dc b.hi #0x71007c00f8
+        { ulong _a = x9, _b = 0xeUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c00e0 cmp x9, #0xe
+        if ((n != v)) goto L_71007c0178; // 71007c00e4 b.lt #0x71007c0178
+        x3 = (uint)((((uint)x21) >> 3)); // 71007c00e8 lsr w3, w21, #3
+        x21 = (uint)((((uint)x21) & 0x7U)); // 71007c00ec and w21, w21, #7
+        L_71007c00f0: x9 = (ulong)(unchecked(x9 - ((ulong)(uint)((uint)x3)))); // 71007c00f0 sub x9, x9, w3, uxtw
+        _ea = (x2 + x9); x3 = (ulong)(*(ulong*)_ea); // 71007c00f4 ldr x3, [x2, x9]
+        L_71007c00f8: x22 = (uint)(unchecked(((uint)x22) + ((uint)x5))); // 71007c00f8 add w22, w22, w5
+        { uint _a = ((uint)x22), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c00fc cmp w22, #0x40
+        if ((c && !z)) goto L_71007c011c; // 71007c0100 b.hi #0x71007c011c
+        { ulong _a = x18, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0104 cmp x18, #8
+        if ((n != v)) goto L_71007c019c; // 71007c0108 b.lt #0x71007c019c
+        x17 = (uint)((((uint)x22) >> 3)); // 71007c010c lsr w17, w22, #3
+        x22 = (uint)((((uint)x22) & 0x7U)); // 71007c0110 and w22, w22, #7
+        L_71007c0114: x18 = (ulong)(unchecked(x18 - ((ulong)(uint)((uint)x17)))); // 71007c0114 sub x18, x18, w17, uxtw
+        _ea = (x10 + x18); x17 = (ulong)(*(ulong*)_ea); // 71007c0118 ldr x17, [x10, x18]
+        L_71007c011c: x19 = (uint)(unchecked(((uint)x19) + ((uint)x30))); // 71007c011c add w19, w19, w30
+        { uint _a = ((uint)x19), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c0120 cmp w19, #0x40
+        if ((c && !z)) goto L_71007c0140; // 71007c0124 b.hi #0x71007c0140
+        { ulong _a = x16, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0128 cmp x16, #8
+        if ((n != v)) goto L_71007c01b8; // 71007c012c b.lt #0x71007c01b8
+        x15 = (uint)((((uint)x19) >> 3)); // 71007c0130 lsr w15, w19, #3
+        x19 = (uint)((((uint)x19) & 0x7U)); // 71007c0134 and w19, w19, #7
+        L_71007c0138: x16 = (ulong)(unchecked(x16 - ((ulong)(uint)((uint)x15)))); // 71007c0138 sub x16, x16, w15, uxtw
+        _ea = (x11 + x16); x15 = (ulong)(*(ulong*)_ea); // 71007c013c ldr x15, [x11, x16]
+        L_71007c0140: x7 = (uint)(unchecked(((uint)x7) + ((uint)x29))); // 71007c0140 add w7, w7, w29
+        { uint _a = ((uint)x7), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c0144 cmp w7, #0x40
+        if ((c && !z)) goto L_71007c0164; // 71007c0148 b.hi #0x71007c0164
+        { ulong _a = x14, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c014c cmp x14, #8
+        if ((n != v)) goto L_71007c01d4; // 71007c0150 b.lt #0x71007c01d4
+        x13 = (uint)((((uint)x7) >> 3)); // 71007c0154 lsr w13, w7, #3
+        x7 = (uint)((((uint)x7) & 0x7U)); // 71007c0158 and w7, w7, #7
+        L_71007c015c: x14 = (ulong)(unchecked(x14 - ((ulong)(uint)((uint)x13)))); // 71007c015c sub x14, x14, w13, uxtw
+        _ea = (x12 + x14); x13 = (ulong)(*(ulong*)_ea); // 71007c0160 ldr x13, [x12, x14]
+        L_71007c0164: x1 = (ulong)(unchecked(x8 + 0x4UL)); // 71007c0164 add x1, x8, #4
+        x8 = (ulong)(unchecked(x28 + 0x4UL)); // 71007c0168 add x8, x28, #4
+        { ulong _a = x1, _b = x20, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c016c cmp x1, x20
+        if (!c) goto L_71007bff14; // 71007c0170 b.lo #0x71007bff14
+        goto L_71007c01f0; // 71007c0174 b #0x71007c01f0
+        L_71007c0178: { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0178 cmp x9, #6
+        if (z) goto L_71007c00f8; // 71007c017c b.eq #0x71007c00f8
+        x1 = (uint)((((uint)x21) >> 3)); // 71007c0180 lsr w1, w21, #3
+        x23 = (uint)(unchecked(((uint)x9) - 0x6U)); // 71007c0184 sub w23, w9, #6
+        x3 = (ulong)(unchecked(x9 - x1)); // 71007c0188 sub x3, x9, x1
+        { ulong _a = x3, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c018c cmp x3, #6
+        x3 = (uint)((n != v) ? ((uint)x23) : ((uint)x1)); // 71007c0190 csel w3, w23, w1, lt
+        x21 = (uint)(unchecked(((uint)x21) - (((uint)x3) << 3))); // 71007c0194 sub w21, w21, w3, lsl #3
+        goto L_71007c00f0; // 71007c0198 b #0x71007c00f0
+        L_71007c019c: if (x18 == 0) goto L_71007c011c; // 71007c019c cbz x18, #0x71007c011c
+        x17 = (uint)((((uint)x22) >> 3)); // 71007c01a0 lsr w17, w22, #3
+        x1 = (ulong)(unchecked(x18 - x17)); // 71007c01a4 sub x1, x18, x17
+        { ulong _a = x1, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c01a8 cmp x1, #0
+        x17 = (uint)((n != v) ? ((uint)x18) : ((uint)x17)); // 71007c01ac csel w17, w18, w17, lt
+        x22 = (uint)(unchecked(((uint)x22) - (((uint)x17) << 3))); // 71007c01b0 sub w22, w22, w17, lsl #3
+        goto L_71007c0114; // 71007c01b4 b #0x71007c0114
+        L_71007c01b8: if (x16 == 0) goto L_71007c0140; // 71007c01b8 cbz x16, #0x71007c0140
+        x15 = (uint)((((uint)x19) >> 3)); // 71007c01bc lsr w15, w19, #3
+        x1 = (ulong)(unchecked(x16 - x15)); // 71007c01c0 sub x1, x16, x15
+        { ulong _a = x1, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c01c4 cmp x1, #0
+        x15 = (uint)((n != v) ? ((uint)x16) : ((uint)x15)); // 71007c01c8 csel w15, w16, w15, lt
+        x19 = (uint)(unchecked(((uint)x19) - (((uint)x15) << 3))); // 71007c01cc sub w19, w19, w15, lsl #3
+        goto L_71007c0138; // 71007c01d0 b #0x71007c0138
+        L_71007c01d4: if (x14 == 0) goto L_71007c0164; // 71007c01d4 cbz x14, #0x71007c0164
+        x13 = (uint)((((uint)x7) >> 3)); // 71007c01d8 lsr w13, w7, #3
+        x1 = (ulong)(unchecked(x14 - x13)); // 71007c01dc sub x1, x14, x13
+        { ulong _a = x1, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c01e0 cmp x1, #0
+        x13 = (uint)((n != v) ? ((uint)x14) : ((uint)x13)); // 71007c01e4 csel w13, w14, w13, lt
+        x7 = (uint)(unchecked(((uint)x7) - (((uint)x13) << 3))); // 71007c01e8 sub w7, w7, w13, lsl #3
+        goto L_71007c015c; // 71007c01ec b #0x71007c015c
+        L_71007c01f0: _ea = (sp + 0x8UL); x30 = (ulong)(*(ulong*)_ea); // 71007c01f0 ldr x30, [sp, #8]
+        x8 = (ulong)(unchecked(x28 + 0x4UL)); // 71007c01f4 add x8, x28, #4
+        x27 = (ulong)(unchecked(x8 + (x0 << 1))); // 71007c01f8 add x27, x8, x0, lsl #1
+        x28 = (ulong)(unchecked(x8 + x0)); // 71007c01fc add x28, x8, x0
+        x26 = (ulong)(unchecked(x8 + x26)); // 71007c0200 add x26, x8, x26
+        L_71007c0204: x0 = (ulong)(0xffffffffffffffecUL); // 71007c0204 mov x0, #-0x14
+        { ulong _a = x8, _b = x25, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0208 cmp x8, x25
+        if ((c && !z)) goto L_71007c0618; // 71007c020c b.hi #0x71007c0618
+        { ulong _a = x28, _b = x24, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0210 cmp x28, x24
+        if ((c && !z)) goto L_71007c0618; // 71007c0214 b.hi #0x71007c0618
+        _ea = (sp + 0x18UL); x1 = (ulong)(*(ulong*)_ea); // 71007c0218 ldr x1, [sp, #0x18]
+        { ulong _a = x27, _b = x1, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c021c cmp x27, x1
+        if ((c && !z)) goto L_71007c0618; // 71007c0220 b.hi #0x71007c0618
+        { uint _a = ((uint)x21), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c0224 cmp w21, #0x40
+        if ((c && !z)) goto L_71007c02dc; // 71007c0228 b.hi #0x71007c02dc
+        x29 = (ulong)(unchecked(x25 - 0x3UL)); // 71007c022c sub x29, x25, #3
+        L_71007c0230: { ulong _a = x9, _b = 0xeUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0230 cmp x9, #0xe
+        if ((n != v)) goto L_71007c0648; // 71007c0234 b.lt #0x71007c0648
+        x5 = (uint)(0U); // 71007c0238 mov w5, wzr
+        x3 = (uint)((((uint)x21) >> 3)); // 71007c023c lsr w3, w21, #3
+        x21 = (uint)((((uint)x21) & 0x7U)); // 71007c0240 and w21, w21, #7
+        L_71007c0244: x9 = (ulong)(unchecked(x9 - ((ulong)(uint)((uint)x3)))); // 71007c0244 sub x9, x9, w3, uxtw
+        { ulong _a = x8, _b = x29, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0248 cmp x8, x29
+        _ea = (x2 + x9); x3 = (ulong)(*(ulong*)_ea); // 71007c024c ldr x3, [x2, x9]
+        if (c) goto L_71007c02dc; // 71007c0250 b.hs #0x71007c02dc
+        if (((uint)x5) != 0) goto L_71007c02dc; // 71007c0254 cbnz w5, #0x71007c02dc
+        x1 = (ulong)((x3 << (int)(x21 & 63))); // 71007c0258 lsl x1, x3, x21
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c025c lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c0260 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x5 = (uint)(*(byte*)_ea); // 71007c0264 ldrb w5, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0268 ldrb w1, [x1, #1]
+        x1 = (uint)(unchecked(((uint)x21) + ((uint)x1))); // 71007c026c add w1, w21, w1
+        _ea = (x8 + 0x0UL); *(byte*)_ea = (byte)((uint)x5); // 71007c0270 strb w5, [x8]
+        x5 = (ulong)((x3 << (int)(x1 & 63))); // 71007c0274 lsl x5, x3, x1
+        x5 = (ulong)((x5 >> (int)(x6 & 63))); // 71007c0278 lsr x5, x5, x6
+        x5 = (ulong)(unchecked(x4 + (x5 << 1))); // 71007c027c add x5, x4, x5, lsl #1
+        _ea = (x5 + 0x0UL); x21 = (uint)(*(byte*)_ea); // 71007c0280 ldrb w21, [x5]
+        _ea = (x5 + 0x1UL); x5 = (uint)(*(byte*)_ea); // 71007c0284 ldrb w5, [x5, #1]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x5))); // 71007c0288 add w1, w1, w5
+        _ea = (x8 + 0x1UL); *(byte*)_ea = (byte)((uint)x21); // 71007c028c strb w21, [x8, #1]
+        x5 = (ulong)((x3 << (int)(x1 & 63))); // 71007c0290 lsl x5, x3, x1
+        x5 = (ulong)((x5 >> (int)(x6 & 63))); // 71007c0294 lsr x5, x5, x6
+        x5 = (ulong)(unchecked(x4 + (x5 << 1))); // 71007c0298 add x5, x4, x5, lsl #1
+        _ea = (x5 + 0x0UL); x21 = (uint)(*(byte*)_ea); // 71007c029c ldrb w21, [x5]
+        _ea = (x5 + 0x1UL); x5 = (uint)(*(byte*)_ea); // 71007c02a0 ldrb w5, [x5, #1]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x5))); // 71007c02a4 add w1, w1, w5
+        _ea = (x8 + 0x2UL); *(byte*)_ea = (byte)((uint)x21); // 71007c02a8 strb w21, [x8, #2]
+        x5 = (ulong)((x3 << (int)(x1 & 63))); // 71007c02ac lsl x5, x3, x1
+        x5 = (ulong)((x5 >> (int)(x6 & 63))); // 71007c02b0 lsr x5, x5, x6
+        x5 = (ulong)(unchecked(x4 + (x5 << 1))); // 71007c02b4 add x5, x4, x5, lsl #1
+        _ea = (x5 + 0x0UL); x23 = (uint)(*(byte*)_ea); // 71007c02b8 ldrb w23, [x5]
+        _ea = (x5 + 0x1UL); x5 = (uint)(*(byte*)_ea); // 71007c02bc ldrb w5, [x5, #1]
+        x21 = (uint)(unchecked(((uint)x1) + ((uint)x5))); // 71007c02c0 add w21, w1, w5
+        x5 = (ulong)(unchecked(x8 + 0x4UL)); // 71007c02c4 add x5, x8, #4
+        _ea = (x8 + 0x3UL); *(byte*)_ea = (byte)((uint)x23); // 71007c02c8 strb w23, [x8, #3]
+        { uint _a = ((uint)x21), _b = 0x41U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c02cc cmp w21, #0x41
+        x8 = (ulong)(x5); // 71007c02d0 mov x8, x5
+        if (!c) goto L_71007c0230; // 71007c02d4 b.lo #0x71007c0230
+        goto L_71007c02e0; // 71007c02d8 b #0x71007c02e0
+        L_71007c02dc: x5 = (ulong)(x8); // 71007c02dc mov x5, x8
+        L_71007c02e0: { ulong _a = x5, _b = x25, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c02e0 cmp x5, x25
+        if (c) goto L_71007c0638; // 71007c02e4 b.hs #0x71007c0638
+        x8 = (ulong)(unchecked(x25 - x5)); // 71007c02e8 sub x8, x25, x5
+        L_71007c02ec: x1 = (ulong)((x3 << (int)(x21 & 63))); // 71007c02ec lsl x1, x3, x21
+        { ulong _a = x8, _b = 0x1UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x8 = (ulong)(_t); // 71007c02f0 subs x8, x8, #1
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c02f4 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c02f8 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(byte*)_ea); // 71007c02fc ldrb w2, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0300 ldrb w1, [x1, #1]
+        _ea = x5; *(byte*)_ea = (byte)((uint)x2); x5 = (ulong)(x5 + 0x1UL); // 71007c0304 strb w2, [x5], #1
+        x21 = (uint)(unchecked(((uint)x21) + ((uint)x1))); // 71007c0308 add w21, w21, w1
+        if (!z) goto L_71007c02ec; // 71007c030c b.ne #0x71007c02ec
+        L_71007c0310: { uint _a = ((uint)x22), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c0310 cmp w22, #0x40
+        if ((c && !z)) goto L_71007c09c4; // 71007c0314 b.hi #0x71007c09c4
+        x3 = (ulong)(unchecked(x24 - 0x3UL)); // 71007c0318 sub x3, x24, #3
+        x2 = (ulong)(x28); // 71007c031c mov x2, x28
+        L_71007c0320: { ulong _a = x18, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0320 cmp x18, #8
+        if ((n != v)) goto L_71007c0670; // 71007c0324 b.lt #0x71007c0670
+        x5 = (uint)(0U); // 71007c0328 mov w5, wzr
+        x8 = (uint)((((uint)x22) >> 3)); // 71007c032c lsr w8, w22, #3
+        x22 = (uint)((((uint)x22) & 0x7U)); // 71007c0330 and w22, w22, #7
+        L_71007c0334: x18 = (ulong)(unchecked(x18 - ((ulong)(uint)((uint)x8)))); // 71007c0334 sub x18, x18, w8, uxtw
+        { ulong _a = x2, _b = x3, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0338 cmp x2, x3
+        x8 = (ulong)(unchecked(x10 + x18)); // 71007c033c add x8, x10, x18
+        _ea = (x8 + 0x0UL); x17 = (ulong)(*(ulong*)_ea); // 71007c0340 ldr x17, [x8]
+        if (c) goto L_71007c03d0; // 71007c0344 b.hs #0x71007c03d0
+        if (((uint)x5) != 0) goto L_71007c03d0; // 71007c0348 cbnz w5, #0x71007c03d0
+        x1 = (ulong)((x17 << (int)(x22 & 63))); // 71007c034c lsl x1, x17, x22
+        x28 = (ulong)(unchecked(x2 + 0x4UL)); // 71007c0350 add x28, x2, #4
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c0354 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c0358 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x5 = (uint)(*(byte*)_ea); // 71007c035c ldrb w5, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0360 ldrb w1, [x1, #1]
+        x1 = (uint)(unchecked(((uint)x22) + ((uint)x1))); // 71007c0364 add w1, w22, w1
+        _ea = (x2 + 0x0UL); *(byte*)_ea = (byte)((uint)x5); // 71007c0368 strb w5, [x2]
+        x5 = (ulong)((x17 << (int)(x1 & 63))); // 71007c036c lsl x5, x17, x1
+        x5 = (ulong)((x5 >> (int)(x6 & 63))); // 71007c0370 lsr x5, x5, x6
+        x5 = (ulong)(unchecked(x4 + (x5 << 1))); // 71007c0374 add x5, x4, x5, lsl #1
+        _ea = (x5 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007c0378 ldrb w22, [x5]
+        _ea = (x5 + 0x1UL); x5 = (uint)(*(byte*)_ea); // 71007c037c ldrb w5, [x5, #1]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x5))); // 71007c0380 add w1, w1, w5
+        _ea = (x2 + 0x1UL); *(byte*)_ea = (byte)((uint)x22); // 71007c0384 strb w22, [x2, #1]
+        x5 = (ulong)((x17 << (int)(x1 & 63))); // 71007c0388 lsl x5, x17, x1
+        x5 = (ulong)((x5 >> (int)(x6 & 63))); // 71007c038c lsr x5, x5, x6
+        x5 = (ulong)(unchecked(x4 + (x5 << 1))); // 71007c0390 add x5, x4, x5, lsl #1
+        _ea = (x5 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007c0394 ldrb w22, [x5]
+        _ea = (x5 + 0x1UL); x5 = (uint)(*(byte*)_ea); // 71007c0398 ldrb w5, [x5, #1]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x5))); // 71007c039c add w1, w1, w5
+        _ea = (x2 + 0x2UL); *(byte*)_ea = (byte)((uint)x22); // 71007c03a0 strb w22, [x2, #2]
+        x5 = (ulong)((x17 << (int)(x1 & 63))); // 71007c03a4 lsl x5, x17, x1
+        x5 = (ulong)((x5 >> (int)(x6 & 63))); // 71007c03a8 lsr x5, x5, x6
+        x5 = (ulong)(unchecked(x4 + (x5 << 1))); // 71007c03ac add x5, x4, x5, lsl #1
+        _ea = (x5 + 0x0UL); x23 = (uint)(*(byte*)_ea); // 71007c03b0 ldrb w23, [x5]
+        _ea = (x5 + 0x1UL); x5 = (uint)(*(byte*)_ea); // 71007c03b4 ldrb w5, [x5, #1]
+        x22 = (uint)(unchecked(((uint)x1) + ((uint)x5))); // 71007c03b8 add w22, w1, w5
+        _ea = (x2 + 0x3UL); *(byte*)_ea = (byte)((uint)x23); // 71007c03bc strb w23, [x2, #3]
+        x2 = (ulong)(x28); // 71007c03c0 mov x2, x28
+        { uint _a = ((uint)x22), _b = 0x41U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c03c4 cmp w22, #0x41
+        if (!c) goto L_71007c0320; // 71007c03c8 b.lo #0x71007c0320
+        goto L_71007c03d4; // 71007c03cc b #0x71007c03d4
+        L_71007c03d0: x28 = (ulong)(x2); // 71007c03d0 mov x28, x2
+        L_71007c03d4: { ulong _a = x28, _b = x24, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c03d4 cmp x28, x24
+        if (c) goto L_71007c063c; // 71007c03d8 b.hs #0x71007c063c
+        x18 = (ulong)(unchecked(x24 - x28)); // 71007c03dc sub x18, x24, x28
+        L_71007c03e0: x1 = (ulong)((x17 << (int)(x22 & 63))); // 71007c03e0 lsl x1, x17, x22
+        { ulong _a = x18, _b = 0x1UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x18 = (ulong)(_t); // 71007c03e4 subs x18, x18, #1
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c03e8 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c03ec add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(byte*)_ea); // 71007c03f0 ldrb w2, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c03f4 ldrb w1, [x1, #1]
+        _ea = x28; *(byte*)_ea = (byte)((uint)x2); x28 = (ulong)(x28 + 0x1UL); // 71007c03f8 strb w2, [x28], #1
+        x22 = (uint)(unchecked(((uint)x22) + ((uint)x1))); // 71007c03fc add w22, w22, w1
+        if (!z) goto L_71007c03e0; // 71007c0400 b.ne #0x71007c03e0
+        L_71007c0404: { uint _a = ((uint)x19), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c0404 cmp w19, #0x40
+        if ((c && !z)) goto L_71007c09cc; // 71007c0408 b.hi #0x71007c09cc
+        _ea = (sp + 0x18UL); x23 = (ulong)(*(ulong*)_ea); // 71007c040c ldr x23, [sp, #0x18]
+        x18 = (ulong)(x27); // 71007c0410 mov x18, x27
+        x2 = (ulong)(unchecked(x23 - 0x3UL)); // 71007c0414 sub x2, x23, #3
+        L_71007c0418: { ulong _a = x16, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0418 cmp x16, #8
+        if ((n != v)) goto L_71007c0694; // 71007c041c b.lt #0x71007c0694
+        x3 = (uint)(0U); // 71007c0420 mov w3, wzr
+        x15 = (uint)((((uint)x19) >> 3)); // 71007c0424 lsr w15, w19, #3
+        x19 = (uint)((((uint)x19) & 0x7U)); // 71007c0428 and w19, w19, #7
+        L_71007c042c: x16 = (ulong)(unchecked(x16 - ((ulong)(uint)((uint)x15)))); // 71007c042c sub x16, x16, w15, uxtw
+        { ulong _a = x18, _b = x2, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0430 cmp x18, x2
+        x17 = (ulong)(unchecked(x11 + x16)); // 71007c0434 add x17, x11, x16
+        _ea = (x17 + 0x0UL); x15 = (ulong)(*(ulong*)_ea); // 71007c0438 ldr x15, [x17]
+        if (c) goto L_71007c04c8; // 71007c043c b.hs #0x71007c04c8
+        if (((uint)x3) != 0) goto L_71007c04c8; // 71007c0440 cbnz w3, #0x71007c04c8
+        x1 = (ulong)((x15 << (int)(x19 & 63))); // 71007c0444 lsl x1, x15, x19
+        x27 = (ulong)(unchecked(x18 + 0x4UL)); // 71007c0448 add x27, x18, #4
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c044c lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c0450 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x3 = (uint)(*(byte*)_ea); // 71007c0454 ldrb w3, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0458 ldrb w1, [x1, #1]
+        x1 = (uint)(unchecked(((uint)x19) + ((uint)x1))); // 71007c045c add w1, w19, w1
+        _ea = (x18 + 0x0UL); *(byte*)_ea = (byte)((uint)x3); // 71007c0460 strb w3, [x18]
+        x3 = (ulong)((x15 << (int)(x1 & 63))); // 71007c0464 lsl x3, x15, x1
+        x3 = (ulong)((x3 >> (int)(x6 & 63))); // 71007c0468 lsr x3, x3, x6
+        x3 = (ulong)(unchecked(x4 + (x3 << 1))); // 71007c046c add x3, x4, x3, lsl #1
+        _ea = (x3 + 0x0UL); x5 = (uint)(*(byte*)_ea); // 71007c0470 ldrb w5, [x3]
+        _ea = (x3 + 0x1UL); x3 = (uint)(*(byte*)_ea); // 71007c0474 ldrb w3, [x3, #1]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x3))); // 71007c0478 add w1, w1, w3
+        _ea = (x18 + 0x1UL); *(byte*)_ea = (byte)((uint)x5); // 71007c047c strb w5, [x18, #1]
+        x3 = (ulong)((x15 << (int)(x1 & 63))); // 71007c0480 lsl x3, x15, x1
+        x3 = (ulong)((x3 >> (int)(x6 & 63))); // 71007c0484 lsr x3, x3, x6
+        x3 = (ulong)(unchecked(x4 + (x3 << 1))); // 71007c0488 add x3, x4, x3, lsl #1
+        _ea = (x3 + 0x0UL); x5 = (uint)(*(byte*)_ea); // 71007c048c ldrb w5, [x3]
+        _ea = (x3 + 0x1UL); x3 = (uint)(*(byte*)_ea); // 71007c0490 ldrb w3, [x3, #1]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x3))); // 71007c0494 add w1, w1, w3
+        _ea = (x18 + 0x2UL); *(byte*)_ea = (byte)((uint)x5); // 71007c0498 strb w5, [x18, #2]
+        x3 = (ulong)((x15 << (int)(x1 & 63))); // 71007c049c lsl x3, x15, x1
+        x3 = (ulong)((x3 >> (int)(x6 & 63))); // 71007c04a0 lsr x3, x3, x6
+        x3 = (ulong)(unchecked(x4 + (x3 << 1))); // 71007c04a4 add x3, x4, x3, lsl #1
+        _ea = (x3 + 0x0UL); x5 = (uint)(*(byte*)_ea); // 71007c04a8 ldrb w5, [x3]
+        _ea = (x3 + 0x1UL); x3 = (uint)(*(byte*)_ea); // 71007c04ac ldrb w3, [x3, #1]
+        x19 = (uint)(unchecked(((uint)x1) + ((uint)x3))); // 71007c04b0 add w19, w1, w3
+        _ea = (x18 + 0x3UL); *(byte*)_ea = (byte)((uint)x5); // 71007c04b4 strb w5, [x18, #3]
+        x18 = (ulong)(x27); // 71007c04b8 mov x18, x27
+        { uint _a = ((uint)x19), _b = 0x41U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c04bc cmp w19, #0x41
+        if (!c) goto L_71007c0418; // 71007c04c0 b.lo #0x71007c0418
+        goto L_71007c04cc; // 71007c04c4 b #0x71007c04cc
+        L_71007c04c8: x27 = (ulong)(x18); // 71007c04c8 mov x27, x18
+        L_71007c04cc: { ulong _a = x27, _b = x23, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c04cc cmp x27, x23
+        if (c) goto L_71007c0640; // 71007c04d0 b.hs #0x71007c0640
+        x16 = (ulong)(unchecked(x23 - x27)); // 71007c04d4 sub x16, x23, x27
+        L_71007c04d8: x18 = (ulong)((x15 << (int)(x19 & 63))); // 71007c04d8 lsl x18, x15, x19
+        { ulong _a = x16, _b = 0x1UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x16 = (ulong)(_t); // 71007c04dc subs x16, x16, #1
+        x18 = (ulong)((x18 >> (int)(x6 & 63))); // 71007c04e0 lsr x18, x18, x6
+        x18 = (ulong)(unchecked(x4 + (x18 << 1))); // 71007c04e4 add x18, x4, x18, lsl #1
+        _ea = (x18 + 0x0UL); x1 = (uint)(*(byte*)_ea); // 71007c04e8 ldrb w1, [x18]
+        _ea = (x18 + 0x1UL); x18 = (uint)(*(byte*)_ea); // 71007c04ec ldrb w18, [x18, #1]
+        _ea = x27; *(byte*)_ea = (byte)((uint)x1); x27 = (ulong)(x27 + 0x1UL); // 71007c04f0 strb w1, [x27], #1
+        x19 = (uint)(unchecked(((uint)x19) + ((uint)x18))); // 71007c04f4 add w19, w19, w18
+        if (!z) goto L_71007c04d8; // 71007c04f8 b.ne #0x71007c04d8
+        L_71007c04fc: { uint _a = ((uint)x7), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c04fc cmp w7, #0x40
+        if ((c && !z)) goto L_71007c09d8; // 71007c0500 b.hi #0x71007c09d8
+        _ea = (sp + 0x10UL); x3 = (ulong)(*(ulong*)_ea); // 71007c0504 ldr x3, [sp, #0x10]
+        x16 = (ulong)(x26); // 71007c0508 mov x16, x26
+        L_71007c050c: { ulong _a = x14, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c050c cmp x14, #8
+        if ((n != v)) goto L_71007c06b8; // 71007c0510 b.lt #0x71007c06b8
+        x18 = (uint)(0U); // 71007c0514 mov w18, wzr
+        x13 = (uint)((((uint)x7) >> 3)); // 71007c0518 lsr w13, w7, #3
+        x7 = (uint)((((uint)x7) & 0x7U)); // 71007c051c and w7, w7, #7
+        L_71007c0520: x14 = (ulong)(unchecked(x14 - ((ulong)(uint)((uint)x13)))); // 71007c0520 sub x14, x14, w13, uxtw
+        { ulong _a = x16, _b = x20, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0524 cmp x16, x20
+        x15 = (ulong)(unchecked(x12 + x14)); // 71007c0528 add x15, x12, x14
+        _ea = (x15 + 0x0UL); x13 = (ulong)(*(ulong*)_ea); // 71007c052c ldr x13, [x15]
+        if (c) goto L_71007c05bc; // 71007c0530 b.hs #0x71007c05bc
+        if (((uint)x18) != 0) goto L_71007c05bc; // 71007c0534 cbnz w18, #0x71007c05bc
+        x18 = (ulong)((x13 << (int)(x7 & 63))); // 71007c0538 lsl x18, x13, x7
+        x26 = (ulong)(unchecked(x16 + 0x4UL)); // 71007c053c add x26, x16, #4
+        x18 = (ulong)((x18 >> (int)(x6 & 63))); // 71007c0540 lsr x18, x18, x6
+        x18 = (ulong)(unchecked(x4 + (x18 << 1))); // 71007c0544 add x18, x4, x18, lsl #1
+        _ea = (x18 + 0x0UL); x1 = (uint)(*(byte*)_ea); // 71007c0548 ldrb w1, [x18]
+        _ea = (x18 + 0x1UL); x18 = (uint)(*(byte*)_ea); // 71007c054c ldrb w18, [x18, #1]
+        x18 = (uint)(unchecked(((uint)x7) + ((uint)x18))); // 71007c0550 add w18, w7, w18
+        _ea = (x16 + 0x0UL); *(byte*)_ea = (byte)((uint)x1); // 71007c0554 strb w1, [x16]
+        x1 = (ulong)((x13 << (int)(x18 & 63))); // 71007c0558 lsl x1, x13, x18
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c055c lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c0560 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(byte*)_ea); // 71007c0564 ldrb w2, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0568 ldrb w1, [x1, #1]
+        x18 = (uint)(unchecked(((uint)x18) + ((uint)x1))); // 71007c056c add w18, w18, w1
+        _ea = (x16 + 0x1UL); *(byte*)_ea = (byte)((uint)x2); // 71007c0570 strb w2, [x16, #1]
+        x1 = (ulong)((x13 << (int)(x18 & 63))); // 71007c0574 lsl x1, x13, x18
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c0578 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c057c add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(byte*)_ea); // 71007c0580 ldrb w2, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0584 ldrb w1, [x1, #1]
+        x18 = (uint)(unchecked(((uint)x18) + ((uint)x1))); // 71007c0588 add w18, w18, w1
+        _ea = (x16 + 0x2UL); *(byte*)_ea = (byte)((uint)x2); // 71007c058c strb w2, [x16, #2]
+        x1 = (ulong)((x13 << (int)(x18 & 63))); // 71007c0590 lsl x1, x13, x18
+        x1 = (ulong)((x1 >> (int)(x6 & 63))); // 71007c0594 lsr x1, x1, x6
+        x1 = (ulong)(unchecked(x4 + (x1 << 1))); // 71007c0598 add x1, x4, x1, lsl #1
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(byte*)_ea); // 71007c059c ldrb w2, [x1]
+        _ea = (x1 + 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c05a0 ldrb w1, [x1, #1]
+        x7 = (uint)(unchecked(((uint)x18) + ((uint)x1))); // 71007c05a4 add w7, w18, w1
+        _ea = (x16 + 0x3UL); *(byte*)_ea = (byte)((uint)x2); // 71007c05a8 strb w2, [x16, #3]
+        x16 = (ulong)(x26); // 71007c05ac mov x16, x26
+        { uint _a = ((uint)x7), _b = 0x41U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c05b0 cmp w7, #0x41
+        if (!c) goto L_71007c050c; // 71007c05b4 b.lo #0x71007c050c
+        goto L_71007c05c0; // 71007c05b8 b #0x71007c05c0
+        L_71007c05bc: x26 = (ulong)(x16); // 71007c05bc mov x26, x16
+        L_71007c05c0: { ulong _a = x26, _b = x3, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c05c0 cmp x26, x3
+        if (c) goto L_71007c0644; // 71007c05c4 b.hs #0x71007c0644
+        x14 = (ulong)(unchecked(x3 - x26)); // 71007c05c8 sub x14, x3, x26
+        L_71007c05cc: x16 = (ulong)((x13 << (int)(x7 & 63))); // 71007c05cc lsl x16, x13, x7
+        { ulong _a = x14, _b = 0x1UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x14 = (ulong)(_t); // 71007c05d0 subs x14, x14, #1
+        x16 = (ulong)((x16 >> (int)(x6 & 63))); // 71007c05d4 lsr x16, x16, x6
+        x16 = (ulong)(unchecked(x4 + (x16 << 1))); // 71007c05d8 add x16, x4, x16, lsl #1
+        _ea = (x16 + 0x0UL); x18 = (uint)(*(byte*)_ea); // 71007c05dc ldrb w18, [x16]
+        _ea = (x16 + 0x1UL); x16 = (uint)(*(byte*)_ea); // 71007c05e0 ldrb w16, [x16, #1]
+        _ea = x26; *(byte*)_ea = (byte)((uint)x18); x26 = (ulong)(x26 + 0x1UL); // 71007c05e4 strb w18, [x26], #1
+        x7 = (uint)(unchecked(((uint)x7) + ((uint)x16))); // 71007c05e8 add w7, w7, w16
+        if (!z) goto L_71007c05cc; // 71007c05ec b.ne #0x71007c05cc
+        L_71007c05f0: { uint _a = ((uint)x7), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c05f0 cmp w7, #0x40
+        if (z) { ulong _a = x15, _b = x12, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c05f4 ccmp x15, x12, #0, eq
+        x12 = (uint)(0x40U); // 71007c05f8 mov w12, #0x40
+        if (z) { uint _a = ((uint)x19), _b = ((uint)x12), _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c05fc ccmp w19, w12, #0, eq
+        if (z) { ulong _a = x17, _b = x11, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c0600 ccmp x17, x11, #0, eq
+        if (z) { uint _a = ((uint)x22), _b = ((uint)x12), _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c0604 ccmp w22, w12, #0, eq
+        if (z) { ulong _a = x8, _b = x10, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c0608 ccmp x8, x10, #0, eq
+        if (z) { uint _a = ((uint)x21), _b = ((uint)x12), _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c060c ccmp w21, w12, #0, eq
+        if (z) { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c0610 ccmp x9, #6, #0, eq
+        x0 = (ulong)(z ? x30 : x0); // 71007c0614 csel x0, x30, x0, eq
+        L_71007c0618: _ea = (sp + 0x70UL); x20 = (ulong)(*(ulong*)_ea); x19 = (ulong)(*(ulong*)(_ea + 8)); // 71007c0618 ldp x20, x19, [sp, #0x70]
+        _ea = (sp + 0x60UL); x22 = (ulong)(*(ulong*)_ea); x21 = (ulong)(*(ulong*)(_ea + 8)); // 71007c061c ldp x22, x21, [sp, #0x60]
+        _ea = (sp + 0x50UL); x24 = (ulong)(*(ulong*)_ea); x23 = (ulong)(*(ulong*)(_ea + 8)); // 71007c0620 ldp x24, x23, [sp, #0x50]
+        _ea = (sp + 0x40UL); x26 = (ulong)(*(ulong*)_ea); x25 = (ulong)(*(ulong*)(_ea + 8)); // 71007c0624 ldp x26, x25, [sp, #0x40]
+        _ea = (sp + 0x30UL); x28 = (ulong)(*(ulong*)_ea); x27 = (ulong)(*(ulong*)(_ea + 8)); // 71007c0628 ldp x28, x27, [sp, #0x30]
+        _ea = (sp + 0x20UL); x29 = (ulong)(*(ulong*)_ea); x30 = (ulong)(*(ulong*)(_ea + 8)); // 71007c062c ldp x29, x30, [sp, #0x20]
+        sp = (ulong)(unchecked(sp + 0x80UL)); // 71007c0630 add sp, sp, #0x80
+        goto Ret; // 71007c0634 ret 
+        L_71007c0638: goto L_71007c0310; // 71007c0638 b #0x71007c0310
+        L_71007c063c: goto L_71007c0404; // 71007c063c b #0x71007c0404
+        L_71007c0640: goto L_71007c04fc; // 71007c0640 b #0x71007c04fc
+        L_71007c0644: goto L_71007c05f0; // 71007c0644 b #0x71007c05f0
+        L_71007c0648: { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0648 cmp x9, #6
+        if (z) goto L_71007c02dc; // 71007c064c b.eq #0x71007c02dc
+        x1 = (uint)((((uint)x21) >> 3)); // 71007c0650 lsr w1, w21, #3
+        x23 = (uint)(unchecked(((uint)x9) - 0x6U)); // 71007c0654 sub w23, w9, #6
+        x3 = (ulong)(unchecked(x9 - x1)); // 71007c0658 sub x3, x9, x1
+        { ulong _a = x3, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c065c cmp x3, #6
+        x3 = (uint)((n != v) ? ((uint)x23) : ((uint)x1)); // 71007c0660 csel w3, w23, w1, lt
+        x5 = (uint)((n != v) ? 1U : 0U); // 71007c0664 cset w5, lt
+        x21 = (uint)(unchecked(((uint)x21) - (((uint)x3) << 3))); // 71007c0668 sub w21, w21, w3, lsl #3
+        goto L_71007c0244; // 71007c066c b #0x71007c0244
+        L_71007c0670: x8 = (ulong)(unchecked(x10 + x18)); // 71007c0670 add x8, x10, x18
+        if (x18 == 0) goto L_71007c03d0; // 71007c0674 cbz x18, #0x71007c03d0
+        x17 = (uint)((((uint)x22) >> 3)); // 71007c0678 lsr w17, w22, #3
+        x8 = (ulong)(unchecked(x8 - x17)); // 71007c067c sub x8, x8, x17
+        { ulong _a = x8, _b = x10, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0680 cmp x8, x10
+        x8 = (uint)(!c ? ((uint)x18) : ((uint)x17)); // 71007c0684 csel w8, w18, w17, lo
+        x5 = (uint)(!c ? 1U : 0U); // 71007c0688 cset w5, lo
+        x22 = (uint)(unchecked(((uint)x22) - (((uint)x8) << 3))); // 71007c068c sub w22, w22, w8, lsl #3
+        goto L_71007c0334; // 71007c0690 b #0x71007c0334
+        L_71007c0694: x17 = (ulong)(unchecked(x11 + x16)); // 71007c0694 add x17, x11, x16
+        if (x16 == 0) goto L_71007c04c8; // 71007c0698 cbz x16, #0x71007c04c8
+        x15 = (uint)((((uint)x19) >> 3)); // 71007c069c lsr w15, w19, #3
+        x17 = (ulong)(unchecked(x17 - x15)); // 71007c06a0 sub x17, x17, x15
+        { ulong _a = x17, _b = x11, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c06a4 cmp x17, x11
+        x15 = (uint)(!c ? ((uint)x16) : ((uint)x15)); // 71007c06a8 csel w15, w16, w15, lo
+        x3 = (uint)(!c ? 1U : 0U); // 71007c06ac cset w3, lo
+        x19 = (uint)(unchecked(((uint)x19) - (((uint)x15) << 3))); // 71007c06b0 sub w19, w19, w15, lsl #3
+        goto L_71007c042c; // 71007c06b4 b #0x71007c042c
+        L_71007c06b8: x15 = (ulong)(unchecked(x12 + x14)); // 71007c06b8 add x15, x12, x14
+        if (x14 == 0) goto L_71007c05bc; // 71007c06bc cbz x14, #0x71007c05bc
+        x13 = (uint)((((uint)x7) >> 3)); // 71007c06c0 lsr w13, w7, #3
+        x15 = (ulong)(unchecked(x15 - x13)); // 71007c06c4 sub x15, x15, x13
+        { ulong _a = x15, _b = x12, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c06c8 cmp x15, x12
+        x13 = (uint)(!c ? ((uint)x14) : ((uint)x13)); // 71007c06cc csel w13, w14, w13, lo
+        x18 = (uint)(!c ? 1U : 0U); // 71007c06d0 cset w18, lo
+        x7 = (uint)(unchecked(((uint)x7) - (((uint)x13) << 3))); // 71007c06d4 sub w7, w7, w13, lsl #3
+        goto L_71007c0520; // 71007c06d8 b #0x71007c0520
+        L_71007c06dc: { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c06dc cmp x9, #6
+        if (!z) goto L_71007c0734; // 71007c06e0 b.ne #0x71007c0734
+        { uint _a = ((uint)x21), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c06e4 cmp w21, #0x40
+        x9 = (uint)(0x1U); // 71007c06e8 mov w9, #1
+        x5 = (uint)(c ? unchecked(((uint)x9) + 1) : ((uint)x9)); // 71007c06ec cinc w5, w9, hs
+        x9 = (uint)(0x6U); // 71007c06f0 mov w9, #6
+        goto L_71007bfe5c; // 71007c06f4 b #0x71007bfe5c
+        L_71007c06f8: if (x18 != 0) goto L_71007c0754; // 71007c06f8 cbnz x18, #0x71007c0754
+        { uint _a = ((uint)x22), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c06fc cmp w22, #0x40
+        x1 = (uint)(0x1U); // 71007c0700 mov w1, #1
+        x1 = (uint)(c ? unchecked(((uint)x1) + 1) : ((uint)x1)); // 71007c0704 cinc w1, w1, hs
+        goto L_71007bfe84; // 71007c0708 b #0x71007bfe84
+        L_71007c070c: if (x16 != 0) goto L_71007c076c; // 71007c070c cbnz x16, #0x71007c076c
+        { uint _a = ((uint)x19), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c0710 cmp w19, #0x40
+        x1 = (uint)(0x1U); // 71007c0714 mov w1, #1
+        x5 = (uint)(c ? unchecked(((uint)x1) + 1) : ((uint)x1)); // 71007c0718 cinc w5, w1, hs
+        goto L_71007bfeb0; // 71007c071c b #0x71007bfeb0
+        L_71007c0720: if (x14 != 0) goto L_71007c0784; // 71007c0720 cbnz x14, #0x71007c0784
+        { uint _a = ((uint)x7), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c0724 cmp w7, #0x40
+        x5 = (uint)(0x1U); // 71007c0728 mov w5, #1
+        x5 = (uint)(c ? unchecked(((uint)x5) + 1) : ((uint)x5)); // 71007c072c cinc w5, w5, hs
+        goto L_71007bfee0; // 71007c0730 b #0x71007bfee0
+        L_71007c0734: x1 = (uint)((((uint)x21) >> 3)); // 71007c0734 lsr w1, w21, #3
+        x20 = (uint)(unchecked(((uint)x9) - 0x6U)); // 71007c0738 sub w20, w9, #6
+        x3 = (ulong)(unchecked(x9 - x1)); // 71007c073c sub x3, x9, x1
+        { ulong _a = x3, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0740 cmp x3, #6
+        x1 = (uint)((n != v) ? ((uint)x20) : ((uint)x1)); // 71007c0744 csel w1, w20, w1, lt
+        x5 = (uint)((n != v) ? 1U : 0U); // 71007c0748 cset w5, lt
+        x21 = (uint)(unchecked(((uint)x21) - (((uint)x1) << 3))); // 71007c074c sub w21, w21, w1, lsl #3
+        goto L_71007bfe54; // 71007c0750 b #0x71007bfe54
+        L_71007c0754: x17 = (uint)((((uint)x22) >> 3)); // 71007c0754 lsr w17, w22, #3
+        { ulong _a = x18, _b = x17, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0758 cmp x18, x17
+        x17 = (uint)((n != v) ? ((uint)x18) : ((uint)x17)); // 71007c075c csel w17, w18, w17, lt
+        x1 = (uint)((n != v) ? 1U : 0U); // 71007c0760 cset w1, lt
+        x22 = (uint)(unchecked(((uint)x22) - (((uint)x17) << 3))); // 71007c0764 sub w22, w22, w17, lsl #3
+        goto L_71007bfe7c; // 71007c0768 b #0x71007bfe7c
+        L_71007c076c: x15 = (uint)((((uint)x19) >> 3)); // 71007c076c lsr w15, w19, #3
+        { ulong _a = x16, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c0770 cmp x16, x15
+        x15 = (uint)((n != v) ? ((uint)x16) : ((uint)x15)); // 71007c0774 csel w15, w16, w15, lt
+        x5 = (uint)((n != v) ? 1U : 0U); // 71007c0778 cset w5, lt
+        x19 = (uint)(unchecked(((uint)x19) - (((uint)x15) << 3))); // 71007c077c sub w19, w19, w15, lsl #3
+        goto L_71007bfea8; // 71007c0780 b #0x71007bfea8
+        L_71007c0784: x13 = (uint)((((uint)x7) >> 3)); // 71007c0784 lsr w13, w7, #3
+        x5 = (ulong)(unchecked(x14 - x13)); // 71007c0788 sub x5, x14, x13
+        { ulong _a = x5, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c078c cmp x5, #0
+        x5 = (ulong)((x5 >> 63)); // 71007c0790 lsr x5, x5, #0x3f
+        x13 = (uint)((n != v) ? ((uint)x14) : ((uint)x13)); // 71007c0794 csel w13, w14, w13, lt
+        x7 = (uint)(unchecked(((uint)x7) - (((uint)x13) << 3))); // 71007c0798 sub w7, w7, w13, lsl #3
+        goto L_71007bfed8; // 71007c079c b #0x71007bfed8
+        L_71007c07a0: x27 = (ulong)(x24); // 71007c07a0 mov x27, x24
+        x28 = (ulong)(x25); // 71007c07a4 mov x28, x25
+        goto L_71007c0204; // 71007c07a8 b #0x71007c0204
+        L_71007c07ac: x0 = (ulong)(0xffffffffffffffffUL); // 71007c07ac mov x0, #-1
+        goto L_71007c0618; // 71007c07b0 b #0x71007c0618
+        L_71007c07b4: x0 = (ulong)(0xffffffffffffffb8UL); // 71007c07b4 mov x0, #-0x48
+        goto L_71007c0618; // 71007c07b8 b #0x71007c0618
+        L_71007c07bc: _ea = (x13 + 0x0UL); x3 = (uint)(*(byte*)_ea); // 71007c07bc ldrb w3, [x13]
+        x9 = (uint)(unchecked(((uint)x10) - 0x2U)); // 71007c07c0 sub w9, w10, #2
+        { uint _a = ((uint)x9), _b = 0x5U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c07c4 cmp w9, #5
+        if ((c && !z)) goto L_71007c0814; // 71007c07c8 b.hi #0x71007c0814
+        x14 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c07cc adrp x14, #0x7103842000
+        x14 = (ulong)(unchecked(x14 + 0x38eUL)); // 71007c07d0 add x14, x14, #0x38e
+        x15 = (ulong)(0x71007c07e4UL); // 71007c07d4 adr x15, #0x71007c07e4
+        _ea = (x14 + x9); x16 = (uint)(*(byte*)_ea); // 71007c07d8 ldrb w16, [x14, x9]
+        x15 = (ulong)(unchecked(x15 + (x16 << 2))); // 71007c07dc add x15, x15, x16, lsl #2
+        switch (x15) { case 0x71007c07e4UL: goto L_71007c07e4; case 0x71007c07ecUL: goto L_71007c07ec; case 0x71007c07f4UL: goto L_71007c07f4; case 0x71007c07fcUL: goto L_71007c07fc; case 0x71007c0804UL: goto L_71007c0804; case 0x71007c080cUL: goto L_71007c080c; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c07e0 (corrupt stream; the exe would run garbage)"); } // 71007c07e0 br x15
+        L_71007c07e4: _ea = (x2 + 0xcUL); x9 = (uint)(*(byte*)_ea); // 71007c07e4 ldrb w9, [x2, #0xc]
+        x3 = (ulong)((x3 & 0xff00ffffffffffffUL) | ((x9 & 0xffUL) << 48)); // 71007c07e8 bfi x3, x9, #0x30, #8
+        L_71007c07ec: _ea = (x2 + 0xbUL); x9 = (uint)(*(byte*)_ea); // 71007c07ec ldrb w9, [x2, #0xb]
+        x3 = (ulong)(unchecked(x3 + (x9 << 40))); // 71007c07f0 add x3, x3, x9, lsl #40
+        L_71007c07f4: _ea = (x2 + 0xaUL); x9 = (uint)(*(byte*)_ea); // 71007c07f4 ldrb w9, [x2, #0xa]
+        x3 = (ulong)(unchecked(x3 + (x9 << 32))); // 71007c07f8 add x3, x3, x9, lsl #32
+        L_71007c07fc: _ea = (x2 + 0x9UL); x9 = (uint)(*(byte*)_ea); // 71007c07fc ldrb w9, [x2, #9]
+        x3 = (ulong)(unchecked(x3 + (x9 << 24))); // 71007c0800 add x3, x3, x9, lsl #24
+        L_71007c0804: _ea = (x2 + 0x8UL); x9 = (uint)(*(byte*)_ea); // 71007c0804 ldrb w9, [x2, #8]
+        x3 = (ulong)(unchecked(x3 + (x9 << 16))); // 71007c0808 add x3, x3, x9, lsl #16
+        L_71007c080c: _ea = (x2 + 0x7UL); x9 = (uint)(*(byte*)_ea); // 71007c080c ldrb w9, [x2, #7]
+        x3 = (ulong)(unchecked(x3 + (x9 << 8))); // 71007c0810 add x3, x3, x9, lsl #8
+        L_71007c0814: x9 = (ulong)(unchecked(x10 + x13)); // 71007c0814 add x9, x10, x13
+        _ea = (x9 - 0x1UL); x9 = (uint)(*(byte*)_ea); // 71007c0818 ldurb w9, [x9, #-1]
+        if (((uint)x9) == 0) goto L_71007c099c; // 71007c081c cbz w9, #0x71007c099c
+        x9 = (uint)(BitOperations.LeadingZeroCount(((uint)x9))); // 71007c0820 clz w9, w9
+        x9 = (uint)(unchecked(((uint)x9) - (((uint)x10) << 3))); // 71007c0824 sub w9, w9, w10, lsl #3
+        x21 = (uint)(unchecked(((uint)x9) + 0x29U)); // 71007c0828 add w21, w9, #0x29
+        x9 = (uint)(0x6U); // 71007c082c mov w9, #6
+        goto L_71007bfdac; // 71007c0830 b #0x71007bfdac
+        L_71007c0834: _ea = (x10 + 0x0UL); x17 = (uint)(*(byte*)_ea); // 71007c0834 ldrb w17, [x10]
+        x13 = (uint)(unchecked(((uint)x11) - 0x2U)); // 71007c0838 sub w13, w11, #2
+        { uint _a = ((uint)x13), _b = 0x5U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c083c cmp w13, #5
+        if ((c && !z)) goto L_71007c088c; // 71007c0840 b.hi #0x71007c088c
+        x14 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c0844 adrp x14, #0x7103842000
+        x14 = (ulong)(unchecked(x14 + 0x394UL)); // 71007c0848 add x14, x14, #0x394
+        x15 = (ulong)(0x71007c085cUL); // 71007c084c adr x15, #0x71007c085c
+        _ea = (x14 + x13); x16 = (uint)(*(byte*)_ea); // 71007c0850 ldrb w16, [x14, x13]
+        x15 = (ulong)(unchecked(x15 + (x16 << 2))); // 71007c0854 add x15, x15, x16, lsl #2
+        switch (x15) { case 0x71007c085cUL: goto L_71007c085c; case 0x71007c0864UL: goto L_71007c0864; case 0x71007c086cUL: goto L_71007c086c; case 0x71007c0874UL: goto L_71007c0874; case 0x71007c087cUL: goto L_71007c087c; case 0x71007c0884UL: goto L_71007c0884; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c0858 (corrupt stream; the exe would run garbage)"); } // 71007c0858 br x15
+        L_71007c085c: _ea = (x10 + 0x6UL); x13 = (uint)(*(byte*)_ea); // 71007c085c ldrb w13, [x10, #6]
+        x17 = (ulong)((x17 & 0xff00ffffffffffffUL) | ((x13 & 0xffUL) << 48)); // 71007c0860 bfi x17, x13, #0x30, #8
+        L_71007c0864: _ea = (x10 + 0x5UL); x13 = (uint)(*(byte*)_ea); // 71007c0864 ldrb w13, [x10, #5]
+        x17 = (ulong)(unchecked(x17 + (x13 << 40))); // 71007c0868 add x17, x17, x13, lsl #40
+        L_71007c086c: _ea = (x10 + 0x4UL); x13 = (uint)(*(byte*)_ea); // 71007c086c ldrb w13, [x10, #4]
+        x17 = (ulong)(unchecked(x17 + (x13 << 32))); // 71007c0870 add x17, x17, x13, lsl #32
+        L_71007c0874: _ea = (x10 + 0x3UL); x13 = (uint)(*(byte*)_ea); // 71007c0874 ldrb w13, [x10, #3]
+        x17 = (ulong)(unchecked(x17 + (x13 << 24))); // 71007c0878 add x17, x17, x13, lsl #24
+        L_71007c087c: _ea = (x10 + 0x2UL); x13 = (uint)(*(byte*)_ea); // 71007c087c ldrb w13, [x10, #2]
+        x17 = (ulong)(unchecked(x17 + (x13 << 16))); // 71007c0880 add x17, x17, x13, lsl #16
+        L_71007c0884: _ea = (x10 + 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c0884 ldrb w13, [x10, #1]
+        x17 = (ulong)(unchecked(x17 + (x13 << 8))); // 71007c0888 add x17, x17, x13, lsl #8
+        L_71007c088c: x13 = (ulong)(unchecked(x11 + x10)); // 71007c088c add x13, x11, x10
+        _ea = (x13 - 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c0890 ldurb w13, [x13, #-1]
+        if (((uint)x13) == 0) goto L_71007c099c; // 71007c0894 cbz w13, #0x71007c099c
+        x13 = (uint)(BitOperations.LeadingZeroCount(((uint)x13))); // 71007c0898 clz w13, w13
+        x18 = (ulong)(0UL); // 71007c089c mov x18, xzr
+        x13 = (uint)(unchecked(((uint)x13) - (((uint)x11) << 3))); // 71007c08a0 sub w13, w13, w11, lsl #3
+        x22 = (uint)(unchecked(((uint)x13) + 0x29U)); // 71007c08a4 add w22, w13, #0x29
+        goto L_71007bfdd8; // 71007c08a8 b #0x71007bfdd8
+        L_71007c08ac: _ea = (x11 + 0x0UL); x15 = (uint)(*(byte*)_ea); // 71007c08ac ldrb w15, [x11]
+        x13 = (uint)(unchecked(((uint)x12) - 0x2U)); // 71007c08b0 sub w13, w12, #2
+        { uint _a = ((uint)x13), _b = 0x5U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c08b4 cmp w13, #5
+        if ((c && !z)) goto L_71007c0904; // 71007c08b8 b.hi #0x71007c0904
+        x14 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c08bc adrp x14, #0x7103842000
+        x14 = (ulong)(unchecked(x14 + 0x39aUL)); // 71007c08c0 add x14, x14, #0x39a
+        x16 = (ulong)(0x71007c08d4UL); // 71007c08c4 adr x16, #0x71007c08d4
+        _ea = (x14 + x13); x1 = (uint)(*(byte*)_ea); // 71007c08c8 ldrb w1, [x14, x13]
+        x16 = (ulong)(unchecked(x16 + (x1 << 2))); // 71007c08cc add x16, x16, x1, lsl #2
+        switch (x16) { case 0x71007c08d4UL: goto L_71007c08d4; case 0x71007c08dcUL: goto L_71007c08dc; case 0x71007c08e4UL: goto L_71007c08e4; case 0x71007c08ecUL: goto L_71007c08ec; case 0x71007c08f4UL: goto L_71007c08f4; case 0x71007c08fcUL: goto L_71007c08fc; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c08d0 (corrupt stream; the exe would run garbage)"); } // 71007c08d0 br x16
+        L_71007c08d4: _ea = (x11 + 0x6UL); x13 = (uint)(*(byte*)_ea); // 71007c08d4 ldrb w13, [x11, #6]
+        x15 = (ulong)((x15 & 0xff00ffffffffffffUL) | ((x13 & 0xffUL) << 48)); // 71007c08d8 bfi x15, x13, #0x30, #8
+        L_71007c08dc: _ea = (x11 + 0x5UL); x13 = (uint)(*(byte*)_ea); // 71007c08dc ldrb w13, [x11, #5]
+        x15 = (ulong)(unchecked(x15 + (x13 << 40))); // 71007c08e0 add x15, x15, x13, lsl #40
+        L_71007c08e4: _ea = (x11 + 0x4UL); x13 = (uint)(*(byte*)_ea); // 71007c08e4 ldrb w13, [x11, #4]
+        x15 = (ulong)(unchecked(x15 + (x13 << 32))); // 71007c08e8 add x15, x15, x13, lsl #32
+        L_71007c08ec: _ea = (x11 + 0x3UL); x13 = (uint)(*(byte*)_ea); // 71007c08ec ldrb w13, [x11, #3]
+        x15 = (ulong)(unchecked(x15 + (x13 << 24))); // 71007c08f0 add x15, x15, x13, lsl #24
+        L_71007c08f4: _ea = (x11 + 0x2UL); x13 = (uint)(*(byte*)_ea); // 71007c08f4 ldrb w13, [x11, #2]
+        x15 = (ulong)(unchecked(x15 + (x13 << 16))); // 71007c08f8 add x15, x15, x13, lsl #16
+        L_71007c08fc: _ea = (x11 + 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c08fc ldrb w13, [x11, #1]
+        x15 = (ulong)(unchecked(x15 + (x13 << 8))); // 71007c0900 add x15, x15, x13, lsl #8
+        L_71007c0904: x13 = (ulong)(unchecked(x12 + x11)); // 71007c0904 add x13, x12, x11
+        _ea = (x13 - 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c0908 ldurb w13, [x13, #-1]
+        if (((uint)x13) == 0) goto L_71007c099c; // 71007c090c cbz w13, #0x71007c099c
+        x13 = (uint)(BitOperations.LeadingZeroCount(((uint)x13))); // 71007c0910 clz w13, w13
+        x16 = (ulong)(0UL); // 71007c0914 mov x16, xzr
+        x13 = (uint)(unchecked(((uint)x13) - (((uint)x12) << 3))); // 71007c0918 sub w13, w13, w12, lsl #3
+        x19 = (uint)(unchecked(((uint)x13) + 0x29U)); // 71007c091c add w19, w13, #0x29
+        goto L_71007bfe04; // 71007c0920 b #0x71007bfe04
+        L_71007c0924: _ea = (x12 + 0x0UL); x13 = (uint)(*(byte*)_ea); // 71007c0924 ldrb w13, [x12]
+        x14 = (ulong)(unchecked(x0 - 0x2UL)); // 71007c0928 sub x14, x0, #2
+        { ulong _a = x14, _b = 0x5UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c092c cmp x14, #5
+        if ((c && !z)) goto L_71007c097c; // 71007c0930 b.hi #0x71007c097c
+        x1 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c0934 adrp x1, #0x7103842000
+        x1 = (ulong)(unchecked(x1 + 0x3a0UL)); // 71007c0938 add x1, x1, #0x3a0
+        x5 = (ulong)(0x71007c094cUL); // 71007c093c adr x5, #0x71007c094c
+        _ea = (x1 + x14); x7 = (uint)(*(byte*)_ea); // 71007c0940 ldrb w7, [x1, x14]
+        x5 = (ulong)(unchecked(x5 + (x7 << 2))); // 71007c0944 add x5, x5, x7, lsl #2
+        switch (x5) { case 0x71007c094cUL: goto L_71007c094c; case 0x71007c0954UL: goto L_71007c0954; case 0x71007c095cUL: goto L_71007c095c; case 0x71007c0964UL: goto L_71007c0964; case 0x71007c096cUL: goto L_71007c096c; case 0x71007c0974UL: goto L_71007c0974; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c0948 (corrupt stream; the exe would run garbage)"); } // 71007c0948 br x5
+        L_71007c094c: _ea = (x12 + 0x6UL); x14 = (uint)(*(byte*)_ea); // 71007c094c ldrb w14, [x12, #6]
+        x13 = (ulong)((x13 & 0xff00ffffffffffffUL) | ((x14 & 0xffUL) << 48)); // 71007c0950 bfi x13, x14, #0x30, #8
+        L_71007c0954: _ea = (x12 + 0x5UL); x14 = (uint)(*(byte*)_ea); // 71007c0954 ldrb w14, [x12, #5]
+        x13 = (ulong)(unchecked(x13 + (x14 << 40))); // 71007c0958 add x13, x13, x14, lsl #40
+        L_71007c095c: _ea = (x12 + 0x4UL); x14 = (uint)(*(byte*)_ea); // 71007c095c ldrb w14, [x12, #4]
+        x13 = (ulong)(unchecked(x13 + (x14 << 32))); // 71007c0960 add x13, x13, x14, lsl #32
+        L_71007c0964: _ea = (x12 + 0x3UL); x14 = (uint)(*(byte*)_ea); // 71007c0964 ldrb w14, [x12, #3]
+        x13 = (ulong)(unchecked(x13 + (x14 << 24))); // 71007c0968 add x13, x13, x14, lsl #24
+        L_71007c096c: _ea = (x12 + 0x2UL); x14 = (uint)(*(byte*)_ea); // 71007c096c ldrb w14, [x12, #2]
+        x13 = (ulong)(unchecked(x13 + (x14 << 16))); // 71007c0970 add x13, x13, x14, lsl #16
+        L_71007c0974: _ea = (x12 + 0x1UL); x14 = (uint)(*(byte*)_ea); // 71007c0974 ldrb w14, [x12, #1]
+        x13 = (ulong)(unchecked(x13 + (x14 << 8))); // 71007c0978 add x13, x13, x14, lsl #8
+        L_71007c097c: x14 = (ulong)(unchecked(x0 + x12)); // 71007c097c add x14, x0, x12
+        _ea = (x14 - 0x1UL); x1 = (uint)(*(byte*)_ea); // 71007c0980 ldurb w1, [x14, #-1]
+        if (((uint)x1) == 0) goto L_71007c099c; // 71007c0984 cbz w1, #0x71007c099c
+        x1 = (uint)(BitOperations.LeadingZeroCount(((uint)x1))); // 71007c0988 clz w1, w1
+        x14 = (ulong)(0UL); // 71007c098c mov x14, xzr
+        x0 = (uint)(unchecked(((uint)x1) - (((uint)x0) << 3))); // 71007c0990 sub w0, w1, w0, lsl #3
+        x7 = (uint)(unchecked(((uint)x0) + 0x29U)); // 71007c0994 add w7, w0, #0x29
+        goto L_71007bfe34; // 71007c0998 b #0x71007bfe34
+        L_71007c099c: x0 = (ulong)(0xffffffffffffffecUL); // 71007c099c mov x0, #-0x14
+        goto L_71007c0618; // 71007c09a0 b #0x71007c0618
+        L_71007c09a4: x5 = (uint)(0x3U); // 71007c09a4 mov w5, #3
+        goto L_71007bfe5c; // 71007c09a8 b #0x71007bfe5c
+        L_71007c09ac: x1 = (uint)(0x3U); // 71007c09ac mov w1, #3
+        goto L_71007bfe84; // 71007c09b0 b #0x71007bfe84
+        L_71007c09b4: x5 = (uint)(0x3U); // 71007c09b4 mov w5, #3
+        goto L_71007bfeb0; // 71007c09b8 b #0x71007bfeb0
+        L_71007c09bc: x5 = (uint)(0x3U); // 71007c09bc mov w5, #3
+        goto L_71007bfee0; // 71007c09c0 b #0x71007bfee0
+        L_71007c09c4: x8 = (ulong)(unchecked(x10 + x18)); // 71007c09c4 add x8, x10, x18
+        goto L_71007c03d4; // 71007c09c8 b #0x71007c03d4
+        L_71007c09cc: _ea = (sp + 0x18UL); x23 = (ulong)(*(ulong*)_ea); // 71007c09cc ldr x23, [sp, #0x18]
+        x17 = (ulong)(unchecked(x11 + x16)); // 71007c09d0 add x17, x11, x16
+        goto L_71007c04cc; // 71007c09d4 b #0x71007c04cc
+        L_71007c09d8: _ea = (sp + 0x10UL); x3 = (ulong)(*(ulong*)_ea); // 71007c09d8 ldr x3, [sp, #0x10]
+        x15 = (ulong)(unchecked(x12 + x14)); // 71007c09dc add x15, x12, x14
+        goto L_71007c05c0; // 71007c09e0 b #0x71007c05c0
+        L_71007c1d60: sp = (ulong)(unchecked(sp - 0x90UL)); // 71007c1d60 sub sp, sp, #0x90
+        _ea = (sp + 0x30UL); *(ulong*)_ea = (ulong)x29; *(ulong*)(_ea + 8) = (ulong)x30; // 71007c1d64 stp x29, x30, [sp, #0x30]
+        _ea = (sp + 0x40UL); *(ulong*)_ea = (ulong)x28; *(ulong*)(_ea + 8) = (ulong)x27; // 71007c1d68 stp x28, x27, [sp, #0x40]
+        _ea = (sp + 0x50UL); *(ulong*)_ea = (ulong)x26; *(ulong*)(_ea + 8) = (ulong)x25; // 71007c1d6c stp x26, x25, [sp, #0x50]
+        _ea = (sp + 0x60UL); *(ulong*)_ea = (ulong)x24; *(ulong*)(_ea + 8) = (ulong)x23; // 71007c1d70 stp x24, x23, [sp, #0x60]
+        _ea = (sp + 0x70UL); *(ulong*)_ea = (ulong)x22; *(ulong*)(_ea + 8) = (ulong)x21; // 71007c1d74 stp x22, x21, [sp, #0x70]
+        _ea = (sp + 0x80UL); *(ulong*)_ea = (ulong)x20; *(ulong*)(_ea + 8) = (ulong)x19; // 71007c1d78 stp x20, x19, [sp, #0x80]
+        { ulong _a = x3, _b = 0xaUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1d7c cmp x3, #0xa
+        if (!c) goto L_71007c278c; // 71007c1d80 b.lo #0x71007c278c
+        _ea = (x2 + 0x0UL); x10 = (uint)(*(ushort*)_ea); // 71007c1d84 ldrh w10, [x2]
+        x8 = (ulong)(x0); // 71007c1d88 mov x8, x0
+        _ea = (x2 + 0x2UL); x11 = (uint)(*(ushort*)_ea); // 71007c1d8c ldrh w11, [x2, #2]
+        x9 = (ulong)(unchecked(x10 + x11)); // 71007c1d90 add x9, x10, x11
+        _ea = (x2 + 0x4UL); x12 = (uint)(*(ushort*)_ea); // 71007c1d94 ldrh w12, [x2, #4]
+        x9 = (ulong)(unchecked(x9 + x12)); // 71007c1d98 add x9, x9, x12
+        x9 = (ulong)(unchecked(x9 + 0x6UL)); // 71007c1d9c add x9, x9, #6
+        { ulong _a = x3, _b = x9, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x0 = (ulong)(_t); // 71007c1da0 subs x0, x3, x9
+        if (!c) goto L_71007c278c; // 71007c1da4 b.lo #0x71007c278c
+        if (((uint)x10) == 0) goto L_71007c259c; // 71007c1da8 cbz w10, #0x71007c259c
+        _ea = (x4 + 0x2UL); x18 = (uint)(*(ushort*)_ea); // 71007c1dac ldrh w18, [x4, #2]
+        x13 = (ulong)(unchecked(x2 + 0x6UL)); // 71007c1db0 add x13, x2, #6
+        { uint _a = ((uint)x10), _b = 0x8U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c1db4 cmp w10, #8
+        if (!c) goto L_71007c25a4; // 71007c1db8 b.lo #0x71007c25a4
+        x9 = (ulong)(unchecked(x10 + x13)); // 71007c1dbc add x9, x10, x13
+        _ea = (x9 - 0x1UL); x14 = (uint)(*(byte*)_ea); // 71007c1dc0 ldurb w14, [x9, #-1]
+        if (((uint)x14) == 0) goto L_71007c2564; // 71007c1dc4 cbz w14, #0x71007c2564
+        x9 = (ulong)(unchecked(x10 - 0x2UL)); // 71007c1dc8 sub x9, x10, #2
+        x14 = (uint)(BitOperations.LeadingZeroCount(((uint)x14))); // 71007c1dcc clz w14, w14
+        x25 = (uint)(unchecked(((uint)x14) - 0x17U)); // 71007c1dd0 sub w25, w14, #0x17
+        _ea = (x2 + x9); x22 = (ulong)(*(ulong*)_ea); // 71007c1dd4 ldr x22, [x2, x9]
+        L_71007c1dd8: if (((uint)x11) == 0) goto L_71007c259c; // 71007c1dd8 cbz w11, #0x71007c259c
+        x10 = (ulong)(unchecked(x13 + x10)); // 71007c1ddc add x10, x13, x10
+        { uint _a = ((uint)x11), _b = 0x8U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c1de0 cmp w11, #8
+        if (!c) goto L_71007c261c; // 71007c1de4 b.lo #0x71007c261c
+        x13 = (ulong)(unchecked(x11 + x10)); // 71007c1de8 add x13, x11, x10
+        _ea = (x13 - 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c1dec ldurb w13, [x13, #-1]
+        if (((uint)x13) == 0) goto L_71007c2564; // 71007c1df0 cbz w13, #0x71007c2564
+        x7 = (ulong)(unchecked(x11 - 0x8UL)); // 71007c1df4 sub x7, x11, #8
+        x13 = (uint)(BitOperations.LeadingZeroCount(((uint)x13))); // 71007c1df8 clz w13, w13
+        x24 = (uint)(unchecked(((uint)x13) - 0x17U)); // 71007c1dfc sub w24, w13, #0x17
+        _ea = (x10 + x7); x5 = (ulong)(*(ulong*)_ea); // 71007c1e00 ldr x5, [x10, x7]
+        L_71007c1e04: if (((uint)x12) == 0) goto L_71007c259c; // 71007c1e04 cbz w12, #0x71007c259c
+        x11 = (ulong)(unchecked(x10 + x11)); // 71007c1e08 add x11, x10, x11
+        { uint _a = ((uint)x12), _b = 0x8U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c1e0c cmp w12, #8
+        if (!c) goto L_71007c2694; // 71007c1e10 b.lo #0x71007c2694
+        x13 = (ulong)(unchecked(x12 + x11)); // 71007c1e14 add x13, x12, x11
+        _ea = (x13 - 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c1e18 ldurb w13, [x13, #-1]
+        if (((uint)x13) == 0) goto L_71007c2564; // 71007c1e1c cbz w13, #0x71007c2564
+        x3 = (ulong)(unchecked(x12 - 0x8UL)); // 71007c1e20 sub x3, x12, #8
+        x13 = (uint)(BitOperations.LeadingZeroCount(((uint)x13))); // 71007c1e24 clz w13, w13
+        x20 = (uint)(unchecked(((uint)x13) - 0x17U)); // 71007c1e28 sub w20, w13, #0x17
+        _ea = (x11 + x3); x16 = (ulong)(*(ulong*)_ea); // 71007c1e2c ldr x16, [x11, x3]
+        L_71007c1e30: if (x0 == 0) goto L_71007c259c; // 71007c1e30 cbz x0, #0x71007c259c
+        x12 = (ulong)(unchecked(x11 + x12)); // 71007c1e34 add x12, x11, x12
+        { ulong _a = x0, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } x14 = (ulong)(_t); // 71007c1e38 subs x14, x0, #8
+        if (!c) goto L_71007c270c; // 71007c1e3c b.lo #0x71007c270c
+        x13 = (ulong)(unchecked(x0 + x12)); // 71007c1e40 add x13, x0, x12
+        _ea = (x13 - 0x1UL); x15 = (uint)(*(byte*)_ea); // 71007c1e44 ldurb w15, [x13, #-1]
+        if (((uint)x15) == 0) goto L_71007c2564; // 71007c1e48 cbz w15, #0x71007c2564
+        { ulong _a = x0, _b = 0x78UL, _r = unchecked(_a + _b); n = (long)_r < 0; z = _r == 0; c = _r < _a; v = ((~(_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1e4c cmn x0, #0x78
+        if ((c && !z)) goto L_71007c2e80; // 71007c1e50 b.hi #0x71007c2e80
+        _ea = (x12 + x14); x13 = (ulong)(*(ulong*)_ea); // 71007c1e54 ldr x13, [x12, x14]
+        x15 = (uint)(BitOperations.LeadingZeroCount(((uint)x15))); // 71007c1e58 clz w15, w15
+        x6 = (uint)(unchecked(((uint)x15) - 0x17U)); // 71007c1e5c sub w6, w15, #0x17
+        L_71007c1e60: x17 = (ulong)(unchecked(x1 + 0x3UL)); // 71007c1e60 add x17, x1, #3
+        { uint _a = ((uint)x25), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c1e64 cmp w25, #0x40
+        if ((c && !z)) goto L_71007c2ec0; // 71007c1e68 b.hi #0x71007c2ec0
+        { ulong _a = x9, _b = 0xeUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1e6c cmp x9, #0xe
+        if ((n != v)) goto L_71007c2300; // 71007c1e70 b.lt #0x71007c2300
+        x0 = (uint)((((uint)x25) >> 3)); // 71007c1e74 lsr w0, w25, #3
+        x15 = (uint)(0U); // 71007c1e78 mov w15, wzr
+        x25 = (uint)((((uint)x25) & 0x7U)); // 71007c1e7c and w25, w25, #7
+        L_71007c1e80: x9 = (ulong)(unchecked(x9 - x0)); // 71007c1e80 sub x9, x9, x0
+        _ea = (x2 + x9); x22 = (ulong)(*(ulong*)_ea); // 71007c1e84 ldr x22, [x2, x9]
+        L_71007c1e88: x0 = (ulong)(unchecked(x8 + (x17 >> 2))); // 71007c1e88 add x0, x8, x17, lsr #2
+        { uint _a = ((uint)x24), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c1e8c cmp w24, #0x40
+        _ea = (sp + 0x28UL); *(ulong*)_ea = (ulong)x0; // 71007c1e90 str x0, [sp, #0x28]
+        if ((c && !z)) goto L_71007c2ec8; // 71007c1e94 b.hi #0x71007c2ec8
+        { ulong _a = x7, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1e98 cmp x7, #8
+        if ((n != v)) goto L_71007c231c; // 71007c1e9c b.lt #0x71007c231c
+        x5 = (uint)((((uint)x24) >> 3)); // 71007c1ea0 lsr w5, w24, #3
+        x0 = (uint)(0U); // 71007c1ea4 mov w0, wzr
+        x24 = (uint)((((uint)x24) & 0x7U)); // 71007c1ea8 and w24, w24, #7
+        L_71007c1eac: x7 = (ulong)(unchecked(x7 - x5)); // 71007c1eac sub x7, x7, x5
+        _ea = (x10 + x7); x5 = (ulong)(*(ulong*)_ea); // 71007c1eb0 ldr x5, [x10, x7]
+        L_71007c1eb4: _ea = (sp + 0x28UL); x19 = (ulong)(*(ulong*)_ea); // 71007c1eb4 ldr x19, [sp, #0x28]
+        { uint _a = ((uint)x20), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c1eb8 cmp w20, #0x40
+        x26 = (ulong)(unchecked(x19 + (x17 >> 2))); // 71007c1ebc add x26, x19, x17, lsr #2
+        if ((c && !z)) goto L_71007c2ed0; // 71007c1ec0 b.hi #0x71007c2ed0
+        { ulong _a = x3, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1ec4 cmp x3, #8
+        if ((n != v)) goto L_71007c2330; // 71007c1ec8 b.lt #0x71007c2330
+        x16 = (uint)((((uint)x20) >> 3)); // 71007c1ecc lsr w16, w20, #3
+        x21 = (uint)(0U); // 71007c1ed0 mov w21, wzr
+        x20 = (uint)((((uint)x20) & 0x7U)); // 71007c1ed4 and w20, w20, #7
+        L_71007c1ed8: x3 = (ulong)(unchecked(x3 - x16)); // 71007c1ed8 sub x3, x3, x16
+        _ea = (x11 + x3); x16 = (ulong)(*(ulong*)_ea); // 71007c1edc ldr x16, [x11, x3]
+        L_71007c1ee0: x27 = (ulong)(unchecked(x26 + (x17 >> 2))); // 71007c1ee0 add x27, x26, x17, lsr #2
+        x23 = (ulong)(unchecked(x8 + x1)); // 71007c1ee4 add x23, x8, x1
+        { uint _a = ((uint)x6), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c1ee8 cmp w6, #0x40
+        if ((c && !z)) goto L_71007c2ed8; // 71007c1eec b.hi #0x71007c2ed8
+        { ulong _a = x14, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1ef0 cmp x14, #8
+        if ((n != v)) goto L_71007c2344; // 71007c1ef4 b.lt #0x71007c2344
+        x13 = (uint)((((uint)x6) >> 3)); // 71007c1ef8 lsr w13, w6, #3
+        x19 = (uint)(0U); // 71007c1efc mov w19, wzr
+        x6 = (uint)((((uint)x6) & 0x7U)); // 71007c1f00 and w6, w6, #7
+        L_71007c1f04: x14 = (ulong)(unchecked(x14 - x13)); // 71007c1f04 sub x14, x14, x13
+        _ea = (x12 + x14); x13 = (ulong)(*(ulong*)_ea); // 71007c1f08 ldr x13, [x12, x14]
+        L_71007c1f0c: x17 = (ulong)(unchecked(x4 + 0x4UL)); // 71007c1f0c add x17, x4, #4
+        x4 = (ulong)(unchecked(x23 - 0x7UL)); // 71007c1f10 sub x4, x23, #7
+        _ea = (sp + 0x8UL); *(ulong*)_ea = (ulong)x23; // 71007c1f14 str x23, [sp, #8]
+        x18 = (uint)(unchecked(0U - ((uint)x18))); // 71007c1f18 neg w18, w18
+        x18 = (uint)((((uint)x18) & 0x3fU)); // 71007c1f1c and w18, w18, #0x3f
+        _ea = (sp + 0x20UL); *(ulong*)_ea = (ulong)x26; // 71007c1f20 str x26, [sp, #0x20]
+        { ulong _a = x27, _b = x4, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c1f24 cmp x27, x4
+        _ea = (sp + 0x10UL); *(ulong*)_ea = (ulong)x27; *(ulong*)(_ea + 8) = (ulong)x1; // 71007c1f28 stp x27, x1, [sp, #0x10]
+        if (c) goto L_71007c23c4; // 71007c1f2c b.hs #0x71007c23c4
+        x15 = (uint)((((uint)x0) | ((uint)x15))); // 71007c1f30 orr w15, w0, w15
+        x15 = (uint)((((uint)x15) | ((uint)x21))); // 71007c1f34 orr w15, w15, w21
+        x15 = (uint)((((uint)x15) | ((uint)x19))); // 71007c1f38 orr w15, w15, w19
+        if (((uint)x15) != 0) goto L_71007c23c4; // 71007c1f3c cbnz w15, #0x71007c23c4
+        _ea = (sp + 0x28UL); x28 = (ulong)(*(ulong*)_ea); // 71007c1f40 ldr x28, [sp, #0x28]
+        x21 = (ulong)(x27); // 71007c1f44 mov x21, x27
+        L_71007c1f48: x15 = (ulong)((x22 << (int)(x25 & 63))); // 71007c1f48 lsl x15, x22, x25
+        x19 = (ulong)((x16 << (int)(x20 & 63))); // 71007c1f4c lsl x19, x16, x20
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c1f50 lsr x15, x15, x18
+        x19 = (ulong)((x19 >> (int)(x18 & 63))); // 71007c1f54 lsr x19, x19, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c1f58 add x15, x17, x15, lsl #2
+        x19 = (ulong)(unchecked(x17 + (x19 << 2))); // 71007c1f5c add x19, x17, x19, lsl #2
+        _ea = (x15 + 0x0UL); x0 = (uint)(*(ushort*)_ea); // 71007c1f60 ldrh w0, [x15]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x0); // 71007c1f64 strh w0, [x8]
+        _ea = (x15 + 0x2UL); x0 = (uint)(*(byte*)_ea); // 71007c1f68 ldrb w0, [x15, #2]
+        _ea = (x15 + 0x3UL); x15 = (uint)(*(byte*)_ea); // 71007c1f6c ldrb w15, [x15, #3]
+        x8 = (ulong)(unchecked(x8 + x15)); // 71007c1f70 add x8, x8, x15
+        x15 = (ulong)((x5 << (int)(x24 & 63))); // 71007c1f74 lsl x15, x5, x24
+        x0 = (uint)(unchecked(((uint)x25) + ((uint)x0))); // 71007c1f78 add w0, w25, w0
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c1f7c lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c1f80 add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c1f84 ldrh w1, [x15]
+        _ea = (x28 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c1f88 strh w1, [x28]
+        _ea = (x19 + 0x0UL); x23 = (uint)(*(ushort*)_ea); // 71007c1f8c ldrh w23, [x19]
+        _ea = (x15 + 0x2UL); x1 = (uint)(*(byte*)_ea); // 71007c1f90 ldrb w1, [x15, #2]
+        _ea = (x15 + 0x3UL); x15 = (uint)(*(byte*)_ea); // 71007c1f94 ldrb w15, [x15, #3]
+        _ea = (x26 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x23); // 71007c1f98 strh w23, [x26]
+        x1 = (uint)(unchecked(((uint)x24) + ((uint)x1))); // 71007c1f9c add w1, w24, w1
+        x15 = (ulong)(unchecked(x28 + x15)); // 71007c1fa0 add x15, x28, x15
+        _ea = (x19 + 0x2UL); x23 = (uint)(*(byte*)_ea); // 71007c1fa4 ldrb w23, [x19, #2]
+        _ea = (x19 + 0x3UL); x19 = (uint)(*(byte*)_ea); // 71007c1fa8 ldrb w19, [x19, #3]
+        x20 = (uint)(unchecked(((uint)x20) + ((uint)x23))); // 71007c1fac add w20, w20, w23
+        x23 = (ulong)((x13 << (int)(x6 & 63))); // 71007c1fb0 lsl x23, x13, x6
+        x19 = (ulong)(unchecked(x26 + x19)); // 71007c1fb4 add x19, x26, x19
+        x23 = (ulong)((x23 >> (int)(x18 & 63))); // 71007c1fb8 lsr x23, x23, x18
+        x23 = (ulong)(unchecked(x17 + (x23 << 2))); // 71007c1fbc add x23, x17, x23, lsl #2
+        _ea = (x23 + 0x0UL); x24 = (uint)(*(ushort*)_ea); // 71007c1fc0 ldrh w24, [x23]
+        _ea = (x21 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x24); // 71007c1fc4 strh w24, [x21]
+        _ea = (x23 + 0x2UL); x24 = (uint)(*(byte*)_ea); // 71007c1fc8 ldrb w24, [x23, #2]
+        _ea = (x23 + 0x3UL); x23 = (uint)(*(byte*)_ea); // 71007c1fcc ldrb w23, [x23, #3]
+        x21 = (ulong)(unchecked(x21 + x23)); // 71007c1fd0 add x21, x21, x23
+        x23 = (ulong)((x22 << (int)(x0 & 63))); // 71007c1fd4 lsl x23, x22, x0
+        x6 = (uint)(unchecked(((uint)x6) + ((uint)x24))); // 71007c1fd8 add w6, w6, w24
+        x23 = (ulong)((x23 >> (int)(x18 & 63))); // 71007c1fdc lsr x23, x23, x18
+        x23 = (ulong)(unchecked(x17 + (x23 << 2))); // 71007c1fe0 add x23, x17, x23, lsl #2
+        _ea = (x23 + 0x0UL); x24 = (uint)(*(ushort*)_ea); // 71007c1fe4 ldrh w24, [x23]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x24); // 71007c1fe8 strh w24, [x8]
+        _ea = (x23 + 0x2UL); x24 = (uint)(*(byte*)_ea); // 71007c1fec ldrb w24, [x23, #2]
+        _ea = (x23 + 0x3UL); x23 = (uint)(*(byte*)_ea); // 71007c1ff0 ldrb w23, [x23, #3]
+        x8 = (ulong)(unchecked(x8 + x23)); // 71007c1ff4 add x8, x8, x23
+        x23 = (ulong)((x5 << (int)(x1 & 63))); // 71007c1ff8 lsl x23, x5, x1
+        x0 = (uint)(unchecked(((uint)x0) + ((uint)x24))); // 71007c1ffc add w0, w0, w24
+        x23 = (ulong)((x23 >> (int)(x18 & 63))); // 71007c2000 lsr x23, x23, x18
+        x23 = (ulong)(unchecked(x17 + (x23 << 2))); // 71007c2004 add x23, x17, x23, lsl #2
+        _ea = (x23 + 0x0UL); x24 = (uint)(*(ushort*)_ea); // 71007c2008 ldrh w24, [x23]
+        _ea = (x15 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x24); // 71007c200c strh w24, [x15]
+        _ea = (x23 + 0x2UL); x24 = (uint)(*(byte*)_ea); // 71007c2010 ldrb w24, [x23, #2]
+        _ea = (x23 + 0x3UL); x23 = (uint)(*(byte*)_ea); // 71007c2014 ldrb w23, [x23, #3]
+        x15 = (ulong)(unchecked(x15 + x23)); // 71007c2018 add x15, x15, x23
+        x23 = (ulong)((x16 << (int)(x20 & 63))); // 71007c201c lsl x23, x16, x20
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x24))); // 71007c2020 add w1, w1, w24
+        x23 = (ulong)((x23 >> (int)(x18 & 63))); // 71007c2024 lsr x23, x23, x18
+        x23 = (ulong)(unchecked(x17 + (x23 << 2))); // 71007c2028 add x23, x17, x23, lsl #2
+        _ea = (x23 + 0x0UL); x24 = (uint)(*(ushort*)_ea); // 71007c202c ldrh w24, [x23]
+        _ea = (x19 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x24); // 71007c2030 strh w24, [x19]
+        _ea = (x23 + 0x2UL); x24 = (uint)(*(byte*)_ea); // 71007c2034 ldrb w24, [x23, #2]
+        _ea = (x23 + 0x3UL); x23 = (uint)(*(byte*)_ea); // 71007c2038 ldrb w23, [x23, #3]
+        x19 = (ulong)(unchecked(x19 + x23)); // 71007c203c add x19, x19, x23
+        x23 = (ulong)((x13 << (int)(x6 & 63))); // 71007c2040 lsl x23, x13, x6
+        x20 = (uint)(unchecked(((uint)x20) + ((uint)x24))); // 71007c2044 add w20, w20, w24
+        x23 = (ulong)((x23 >> (int)(x18 & 63))); // 71007c2048 lsr x23, x23, x18
+        x23 = (ulong)(unchecked(x17 + (x23 << 2))); // 71007c204c add x23, x17, x23, lsl #2
+        _ea = (x23 + 0x0UL); x24 = (uint)(*(ushort*)_ea); // 71007c2050 ldrh w24, [x23]
+        _ea = (x21 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x24); // 71007c2054 strh w24, [x21]
+        _ea = (x23 + 0x2UL); x24 = (uint)(*(byte*)_ea); // 71007c2058 ldrb w24, [x23, #2]
+        _ea = (x23 + 0x3UL); x23 = (uint)(*(byte*)_ea); // 71007c205c ldrb w23, [x23, #3]
+        x23 = (ulong)(unchecked(x21 + x23)); // 71007c2060 add x23, x21, x23
+        x21 = (ulong)((x22 << (int)(x0 & 63))); // 71007c2064 lsl x21, x22, x0
+        x6 = (uint)(unchecked(((uint)x6) + ((uint)x24))); // 71007c2068 add w6, w6, w24
+        x21 = (ulong)((x21 >> (int)(x18 & 63))); // 71007c206c lsr x21, x21, x18
+        x21 = (ulong)(unchecked(x17 + (x21 << 2))); // 71007c2070 add x21, x17, x21, lsl #2
+        _ea = (x21 + 0x0UL); x24 = (uint)(*(ushort*)_ea); // 71007c2074 ldrh w24, [x21]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x24); // 71007c2078 strh w24, [x8]
+        _ea = (x21 + 0x2UL); x24 = (uint)(*(byte*)_ea); // 71007c207c ldrb w24, [x21, #2]
+        x24 = (uint)(unchecked(((uint)x0) + ((uint)x24))); // 71007c2080 add w24, w0, w24
+        _ea = (x21 + 0x3UL); x0 = (uint)(*(byte*)_ea); // 71007c2084 ldrb w0, [x21, #3]
+        x8 = (ulong)(unchecked(x8 + x0)); // 71007c2088 add x8, x8, x0
+        x0 = (ulong)((x5 << (int)(x1 & 63))); // 71007c208c lsl x0, x5, x1
+        x0 = (ulong)((x0 >> (int)(x18 & 63))); // 71007c2090 lsr x0, x0, x18
+        x21 = (ulong)(unchecked(x17 + (x0 << 2))); // 71007c2094 add x21, x17, x0, lsl #2
+        _ea = (x21 + 0x0UL); x0 = (uint)(*(ushort*)_ea); // 71007c2098 ldrh w0, [x21]
+        _ea = (x15 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x0); // 71007c209c strh w0, [x15]
+        _ea = (x21 + 0x2UL); x0 = (uint)(*(byte*)_ea); // 71007c20a0 ldrb w0, [x21, #2]
+        x0 = (uint)(unchecked(((uint)x1) + ((uint)x0))); // 71007c20a4 add w0, w1, w0
+        _ea = (x21 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c20a8 ldrb w1, [x21, #3]
+        x21 = (ulong)(unchecked(x15 + x1)); // 71007c20ac add x21, x15, x1
+        x15 = (ulong)((x16 << (int)(x20 & 63))); // 71007c20b0 lsl x15, x16, x20
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c20b4 lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c20b8 add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c20bc ldrh w1, [x15]
+        _ea = (x19 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c20c0 strh w1, [x19]
+        _ea = (x15 + 0x2UL); x1 = (uint)(*(byte*)_ea); // 71007c20c4 ldrb w1, [x15, #2]
+        _ea = (x15 + 0x3UL); x15 = (uint)(*(byte*)_ea); // 71007c20c8 ldrb w15, [x15, #3]
+        x26 = (ulong)(unchecked(x19 + x15)); // 71007c20cc add x26, x19, x15
+        x15 = (ulong)((x13 << (int)(x6 & 63))); // 71007c20d0 lsl x15, x13, x6
+        x20 = (uint)(unchecked(((uint)x20) + ((uint)x1))); // 71007c20d4 add w20, w20, w1
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c20d8 lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c20dc add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c20e0 ldrh w1, [x15]
+        _ea = (x23 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c20e4 strh w1, [x23]
+        _ea = (x15 + 0x2UL); x1 = (uint)(*(byte*)_ea); // 71007c20e8 ldrb w1, [x15, #2]
+        _ea = (x15 + 0x3UL); x15 = (uint)(*(byte*)_ea); // 71007c20ec ldrb w15, [x15, #3]
+        x29 = (ulong)(unchecked(x23 + x15)); // 71007c20f0 add x29, x23, x15
+        x15 = (ulong)((x22 << (int)(x24 & 63))); // 71007c20f4 lsl x15, x22, x24
+        x6 = (uint)(unchecked(((uint)x6) + ((uint)x1))); // 71007c20f8 add w6, w6, w1
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c20fc lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c2100 add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c2104 ldrh w1, [x15]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c2108 strh w1, [x8]
+        _ea = (x15 + 0x2UL); x1 = (uint)(*(byte*)_ea); // 71007c210c ldrb w1, [x15, #2]
+        _ea = (x15 + 0x3UL); x28 = (uint)(*(byte*)_ea); // 71007c2110 ldrb w28, [x15, #3]
+        x15 = (ulong)((x5 << (int)(x0 & 63))); // 71007c2114 lsl x15, x5, x0
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c2118 lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c211c add x15, x17, x15, lsl #2
+        x25 = (uint)(unchecked(((uint)x24) + ((uint)x1))); // 71007c2120 add w25, w24, w1
+        _ea = (x15 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c2124 ldrh w1, [x15]
+        { uint _a = ((uint)x25), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2128 cmp w25, #0x40
+        _ea = (x21 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c212c strh w1, [x21]
+        _ea = (x15 + 0x2UL); x19 = (uint)(*(byte*)_ea); // 71007c2130 ldrb w19, [x15, #2]
+        _ea = (x15 + 0x3UL); x30 = (uint)(*(byte*)_ea); // 71007c2134 ldrb w30, [x15, #3]
+        x15 = (ulong)((x16 << (int)(x20 & 63))); // 71007c2138 lsl x15, x16, x20
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c213c lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c2140 add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c2144 ldrh w1, [x15]
+        _ea = (x26 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c2148 strh w1, [x26]
+        x1 = (ulong)((x13 << (int)(x6 & 63))); // 71007c214c lsl x1, x13, x6
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2150 lsr x1, x1, x18
+        _ea = (x15 + 0x2UL); x27 = (uint)(*(byte*)_ea); // 71007c2154 ldrb w27, [x15, #2]
+        _ea = (x15 + 0x3UL); x15 = (uint)(*(byte*)_ea); // 71007c2158 ldrb w15, [x15, #3]
+        x23 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c215c add x23, x17, x1, lsl #2
+        _ea = (x23 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c2160 ldrh w1, [x23]
+        _ea = (x29 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c2164 strh w1, [x29]
+        if ((c && !z)) goto L_71007c2794; // 71007c2168 b.hi #0x71007c2794
+        { ulong _a = x9, _b = 0xeUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c216c cmp x9, #0xe
+        if ((n != v)) goto L_71007c2234; // 71007c2170 b.lt #0x71007c2234
+        x22 = (uint)((((uint)x25) >> 3)); // 71007c2174 lsr w22, w25, #3
+        x1 = (uint)(0U); // 71007c2178 mov w1, wzr
+        x25 = (uint)((((uint)x25) & 0x7U)); // 71007c217c and w25, w25, #7
+        L_71007c2180: x9 = (ulong)(unchecked(x9 - x22)); // 71007c2180 sub x9, x9, x22
+        _ea = (x2 + x9); x22 = (ulong)(*(ulong*)_ea); // 71007c2184 ldr x22, [x2, x9]
+        L_71007c2188: x24 = (uint)(unchecked(((uint)x0) + ((uint)x19))); // 71007c2188 add w24, w0, w19
+        _ea = (x23 + 0x2UL); x0 = (uint)(*(byte*)_ea); // 71007c218c ldrb w0, [x23, #2]
+        { uint _a = ((uint)x24), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2190 cmp w24, #0x40
+        _ea = (x23 + 0x3UL); x19 = (uint)(*(byte*)_ea); // 71007c2194 ldrb w19, [x23, #3]
+        if ((c && !z)) goto L_71007c279c; // 71007c2198 b.hi #0x71007c279c
+        { ulong _a = x7, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c219c cmp x7, #8
+        if ((n != v)) goto L_71007c2250; // 71007c21a0 b.lt #0x71007c2250
+        x5 = (uint)((((uint)x24) >> 3)); // 71007c21a4 lsr w5, w24, #3
+        x23 = (uint)(0U); // 71007c21a8 mov w23, wzr
+        x24 = (uint)((((uint)x24) & 0x7U)); // 71007c21ac and w24, w24, #7
+        L_71007c21b0: x7 = (ulong)(unchecked(x7 - x5)); // 71007c21b0 sub x7, x7, x5
+        _ea = (x10 + x7); x5 = (ulong)(*(ulong*)_ea); // 71007c21b4 ldr x5, [x10, x7]
+        L_71007c21b8: x20 = (uint)(unchecked(((uint)x20) + ((uint)x27))); // 71007c21b8 add w20, w20, w27
+        { uint _a = ((uint)x20), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c21bc cmp w20, #0x40
+        if ((c && !z)) goto L_71007c27a4; // 71007c21c0 b.hi #0x71007c27a4
+        { ulong _a = x3, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c21c4 cmp x3, #8
+        if ((n != v)) goto L_71007c2264; // 71007c21c8 b.lt #0x71007c2264
+        x16 = (uint)((((uint)x20) >> 3)); // 71007c21cc lsr w16, w20, #3
+        x27 = (uint)(0U); // 71007c21d0 mov w27, wzr
+        x20 = (uint)((((uint)x20) & 0x7U)); // 71007c21d4 and w20, w20, #7
+        L_71007c21d8: x3 = (ulong)(unchecked(x3 - x16)); // 71007c21d8 sub x3, x3, x16
+        _ea = (x11 + x3); x16 = (ulong)(*(ulong*)_ea); // 71007c21dc ldr x16, [x11, x3]
+        L_71007c21e0: x6 = (uint)(unchecked(((uint)x6) + ((uint)x0))); // 71007c21e0 add w6, w6, w0
+        { uint _a = ((uint)x6), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c21e4 cmp w6, #0x40
+        if ((c && !z)) goto L_71007c27ac; // 71007c21e8 b.hi #0x71007c27ac
+        { ulong _a = x14, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c21ec cmp x14, #8
+        if ((n != v)) goto L_71007c2278; // 71007c21f0 b.lt #0x71007c2278
+        x13 = (uint)((((uint)x6) >> 3)); // 71007c21f4 lsr w13, w6, #3
+        x0 = (uint)(0U); // 71007c21f8 mov w0, wzr
+        x6 = (uint)((((uint)x6) & 0x7U)); // 71007c21fc and w6, w6, #7
+        L_71007c2200: x14 = (ulong)(unchecked(x14 - x13)); // 71007c2200 sub x14, x14, x13
+        _ea = (x12 + x14); x13 = (ulong)(*(ulong*)_ea); // 71007c2204 ldr x13, [x12, x14]
+        L_71007c2208: x8 = (ulong)(unchecked(x8 + x28)); // 71007c2208 add x8, x8, x28
+        x28 = (ulong)(unchecked(x21 + x30)); // 71007c220c add x28, x21, x30
+        x21 = (ulong)(unchecked(x29 + x19)); // 71007c2210 add x21, x29, x19
+        x26 = (ulong)(unchecked(x26 + x15)); // 71007c2214 add x26, x26, x15
+        { ulong _a = x21, _b = x4, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2218 cmp x21, x4
+        if (c) goto L_71007c23cc; // 71007c221c b.hs #0x71007c23cc
+        x15 = (uint)((((uint)x23) | ((uint)x1))); // 71007c2220 orr w15, w23, w1
+        x15 = (uint)((((uint)x15) | ((uint)x27))); // 71007c2224 orr w15, w15, w27
+        x15 = (uint)((((uint)x15) | ((uint)x0))); // 71007c2228 orr w15, w15, w0
+        if (((uint)x15) == 0) goto L_71007c1f48; // 71007c222c cbz w15, #0x71007c1f48
+        goto L_71007c23cc; // 71007c2230 b #0x71007c23cc
+        L_71007c2234: { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2234 cmp x9, #6
+        if (!z) goto L_71007c228c; // 71007c2238 b.ne #0x71007c228c
+        { uint _a = ((uint)x25), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c223c cmp w25, #0x40
+        x9 = (uint)(0x1U); // 71007c2240 mov w9, #1
+        x1 = (uint)(c ? unchecked(((uint)x9) + 1) : ((uint)x9)); // 71007c2244 cinc w1, w9, hs
+        x9 = (uint)(0x6U); // 71007c2248 mov w9, #6
+        goto L_71007c2188; // 71007c224c b #0x71007c2188
+        L_71007c2250: if (x7 != 0) goto L_71007c22ac; // 71007c2250 cbnz x7, #0x71007c22ac
+        { uint _a = ((uint)x24), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2254 cmp w24, #0x40
+        x23 = (uint)(0x1U); // 71007c2258 mov w23, #1
+        x23 = (uint)(c ? unchecked(((uint)x23) + 1) : ((uint)x23)); // 71007c225c cinc w23, w23, hs
+        goto L_71007c21b8; // 71007c2260 b #0x71007c21b8
+        L_71007c2264: if (x3 != 0) goto L_71007c22c8; // 71007c2264 cbnz x3, #0x71007c22c8
+        { uint _a = ((uint)x20), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2268 cmp w20, #0x40
+        x27 = (uint)(0x1U); // 71007c226c mov w27, #1
+        x27 = (uint)(c ? unchecked(((uint)x27) + 1) : ((uint)x27)); // 71007c2270 cinc w27, w27, hs
+        goto L_71007c21e0; // 71007c2274 b #0x71007c21e0
+        L_71007c2278: if (x14 != 0) goto L_71007c22e4; // 71007c2278 cbnz x14, #0x71007c22e4
+        { uint _a = ((uint)x6), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c227c cmp w6, #0x40
+        x0 = (uint)(0x1U); // 71007c2280 mov w0, #1
+        x0 = (uint)(c ? unchecked(((uint)x0) + 1) : ((uint)x0)); // 71007c2284 cinc w0, w0, hs
+        goto L_71007c2208; // 71007c2288 b #0x71007c2208
+        L_71007c228c: x22 = (uint)((((uint)x25) >> 3)); // 71007c228c lsr w22, w25, #3
+        x24 = (uint)(unchecked(((uint)x9) - 0x6U)); // 71007c2290 sub w24, w9, #6
+        x1 = (ulong)(unchecked(x9 - x22)); // 71007c2294 sub x1, x9, x22
+        { ulong _a = x1, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2298 cmp x1, #6
+        x22 = (uint)((n != v) ? ((uint)x24) : ((uint)x22)); // 71007c229c csel w22, w24, w22, lt
+        x1 = (uint)((n != v) ? 1U : 0U); // 71007c22a0 cset w1, lt
+        x25 = (uint)(unchecked(((uint)x25) - (((uint)x22) << 3))); // 71007c22a4 sub w25, w25, w22, lsl #3
+        goto L_71007c2180; // 71007c22a8 b #0x71007c2180
+        L_71007c22ac: x5 = (uint)((((uint)x24) >> 3)); // 71007c22ac lsr w5, w24, #3
+        x23 = (ulong)(unchecked(x7 - x5)); // 71007c22b0 sub x23, x7, x5
+        { ulong _a = x23, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c22b4 cmp x23, #0
+        x23 = (ulong)((x23 >> 63)); // 71007c22b8 lsr x23, x23, #0x3f
+        x5 = (uint)((n != v) ? ((uint)x7) : ((uint)x5)); // 71007c22bc csel w5, w7, w5, lt
+        x24 = (uint)(unchecked(((uint)x24) - (((uint)x5) << 3))); // 71007c22c0 sub w24, w24, w5, lsl #3
+        goto L_71007c21b0; // 71007c22c4 b #0x71007c21b0
+        L_71007c22c8: x16 = (uint)((((uint)x20) >> 3)); // 71007c22c8 lsr w16, w20, #3
+        x27 = (ulong)(unchecked(x3 - x16)); // 71007c22cc sub x27, x3, x16
+        { ulong _a = x27, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c22d0 cmp x27, #0
+        x27 = (ulong)((x27 >> 63)); // 71007c22d4 lsr x27, x27, #0x3f
+        x16 = (uint)((n != v) ? ((uint)x3) : ((uint)x16)); // 71007c22d8 csel w16, w3, w16, lt
+        x20 = (uint)(unchecked(((uint)x20) - (((uint)x16) << 3))); // 71007c22dc sub w20, w20, w16, lsl #3
+        goto L_71007c21d8; // 71007c22e0 b #0x71007c21d8
+        L_71007c22e4: x13 = (uint)((((uint)x6) >> 3)); // 71007c22e4 lsr w13, w6, #3
+        x0 = (ulong)(unchecked(x14 - x13)); // 71007c22e8 sub x0, x14, x13
+        { ulong _a = x0, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c22ec cmp x0, #0
+        x0 = (ulong)((x0 >> 63)); // 71007c22f0 lsr x0, x0, #0x3f
+        x13 = (uint)((n != v) ? ((uint)x14) : ((uint)x13)); // 71007c22f4 csel w13, w14, w13, lt
+        x6 = (uint)(unchecked(((uint)x6) - (((uint)x13) << 3))); // 71007c22f8 sub w6, w6, w13, lsl #3
+        goto L_71007c2200; // 71007c22fc b #0x71007c2200
+        L_71007c2300: { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2300 cmp x9, #6
+        if (!z) goto L_71007c2358; // 71007c2304 b.ne #0x71007c2358
+        { uint _a = ((uint)x25), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2308 cmp w25, #0x40
+        x9 = (uint)(0x1U); // 71007c230c mov w9, #1
+        x15 = (uint)(c ? unchecked(((uint)x9) + 1) : ((uint)x9)); // 71007c2310 cinc w15, w9, hs
+        x9 = (uint)(0x6U); // 71007c2314 mov w9, #6
+        goto L_71007c1e88; // 71007c2318 b #0x71007c1e88
+        L_71007c231c: if (x7 != 0) goto L_71007c2378; // 71007c231c cbnz x7, #0x71007c2378
+        { uint _a = ((uint)x24), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2320 cmp w24, #0x40
+        x0 = (uint)(0x1U); // 71007c2324 mov w0, #1
+        x0 = (uint)(c ? unchecked(((uint)x0) + 1) : ((uint)x0)); // 71007c2328 cinc w0, w0, hs
+        goto L_71007c1eb4; // 71007c232c b #0x71007c1eb4
+        L_71007c2330: if (x3 != 0) goto L_71007c2390; // 71007c2330 cbnz x3, #0x71007c2390
+        { uint _a = ((uint)x20), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2334 cmp w20, #0x40
+        x19 = (uint)(0x1U); // 71007c2338 mov w19, #1
+        x21 = (uint)(c ? unchecked(((uint)x19) + 1) : ((uint)x19)); // 71007c233c cinc w21, w19, hs
+        goto L_71007c1ee0; // 71007c2340 b #0x71007c1ee0
+        L_71007c2344: if (x14 != 0) goto L_71007c23a8; // 71007c2344 cbnz x14, #0x71007c23a8
+        { uint _a = ((uint)x6), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2348 cmp w6, #0x40
+        x17 = (uint)(0x1U); // 71007c234c mov w17, #1
+        x19 = (uint)(c ? unchecked(((uint)x17) + 1) : ((uint)x17)); // 71007c2350 cinc w19, w17, hs
+        goto L_71007c1f0c; // 71007c2354 b #0x71007c1f0c
+        L_71007c2358: x0 = (uint)((((uint)x25) >> 3)); // 71007c2358 lsr w0, w25, #3
+        x19 = (uint)(unchecked(((uint)x9) - 0x6U)); // 71007c235c sub w19, w9, #6
+        x15 = (ulong)(unchecked(x9 - x0)); // 71007c2360 sub x15, x9, x0
+        { ulong _a = x15, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2364 cmp x15, #6
+        x0 = (uint)((n != v) ? ((uint)x19) : ((uint)x0)); // 71007c2368 csel w0, w19, w0, lt
+        x15 = (uint)((n != v) ? 1U : 0U); // 71007c236c cset w15, lt
+        x25 = (uint)(unchecked(((uint)x25) - (((uint)x0) << 3))); // 71007c2370 sub w25, w25, w0, lsl #3
+        goto L_71007c1e80; // 71007c2374 b #0x71007c1e80
+        L_71007c2378: x5 = (uint)((((uint)x24) >> 3)); // 71007c2378 lsr w5, w24, #3
+        { ulong _a = x7, _b = x5, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c237c cmp x7, x5
+        x5 = (uint)((n != v) ? ((uint)x7) : ((uint)x5)); // 71007c2380 csel w5, w7, w5, lt
+        x0 = (uint)((n != v) ? 1U : 0U); // 71007c2384 cset w0, lt
+        x24 = (uint)(unchecked(((uint)x24) - (((uint)x5) << 3))); // 71007c2388 sub w24, w24, w5, lsl #3
+        goto L_71007c1eac; // 71007c238c b #0x71007c1eac
+        L_71007c2390: x16 = (uint)((((uint)x20) >> 3)); // 71007c2390 lsr w16, w20, #3
+        { ulong _a = x3, _b = x16, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2394 cmp x3, x16
+        x16 = (uint)((n != v) ? ((uint)x3) : ((uint)x16)); // 71007c2398 csel w16, w3, w16, lt
+        x21 = (uint)((n != v) ? 1U : 0U); // 71007c239c cset w21, lt
+        x20 = (uint)(unchecked(((uint)x20) - (((uint)x16) << 3))); // 71007c23a0 sub w20, w20, w16, lsl #3
+        goto L_71007c1ed8; // 71007c23a4 b #0x71007c1ed8
+        L_71007c23a8: x13 = (uint)((((uint)x6) >> 3)); // 71007c23a8 lsr w13, w6, #3
+        x17 = (ulong)(unchecked(x14 - x13)); // 71007c23ac sub x17, x14, x13
+        { ulong _a = x17, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c23b0 cmp x17, #0
+        x19 = (ulong)((x17 >> 63)); // 71007c23b4 lsr x19, x17, #0x3f
+        x13 = (uint)((n != v) ? ((uint)x14) : ((uint)x13)); // 71007c23b8 csel w13, w14, w13, lt
+        x6 = (uint)(unchecked(((uint)x6) - (((uint)x13) << 3))); // 71007c23bc sub w6, w6, w13, lsl #3
+        goto L_71007c1f04; // 71007c23c0 b #0x71007c1f04
+        L_71007c23c4: _ea = (sp + 0x28UL); x28 = (ulong)(*(ulong*)_ea); // 71007c23c4 ldr x28, [sp, #0x28]
+        x21 = (ulong)(x27); // 71007c23c8 mov x21, x27
+        L_71007c23cc: _ea = (sp + 0x28UL); x15 = (ulong)(*(ulong*)_ea); // 71007c23cc ldr x15, [sp, #0x28]
+        x0 = (ulong)(0xffffffffffffffecUL); // 71007c23d0 mov x0, #-0x14
+        { ulong _a = x8, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c23d4 cmp x8, x15
+        if ((c && !z)) goto L_71007c2e80; // 71007c23d8 b.hi #0x71007c2e80
+        _ea = (sp + 0x20UL); x30 = (ulong)(*(ulong*)_ea); // 71007c23dc ldr x30, [sp, #0x20]
+        { ulong _a = x28, _b = x30, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c23e0 cmp x28, x30
+        if ((c && !z)) goto L_71007c2e80; // 71007c23e4 b.hi #0x71007c2e80
+        _ea = (sp + 0x10UL); x29 = (ulong)(*(ulong*)_ea); x27 = (ulong)(*(ulong*)(_ea + 8)); // 71007c23e8 ldp x29, x27, [sp, #0x10]
+        { ulong _a = x26, _b = x29, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c23ec cmp x26, x29
+        if ((c && !z)) goto L_71007c2e80; // 71007c23f0 b.hi #0x71007c2e80
+        { uint _a = ((uint)x25), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c23f4 cmp w25, #0x40
+        if ((c && !z)) goto L_71007c27b4; // 71007c23f8 b.hi #0x71007c27b4
+        _ea = (sp + 0x28UL); x15 = (ulong)(*(ulong*)_ea); // 71007c23fc ldr x15, [sp, #0x28]
+        x15 = (ulong)(unchecked(x15 - 0x7UL)); // 71007c2400 sub x15, x15, #7
+        L_71007c2404: { ulong _a = x9, _b = 0xeUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2404 cmp x9, #0xe
+        if ((n != v)) goto L_71007c24c8; // 71007c2408 b.lt #0x71007c24c8
+        x1 = (uint)(0U); // 71007c240c mov w1, wzr
+        x19 = (uint)((((uint)x25) >> 3)); // 71007c2410 lsr w19, w25, #3
+        x25 = (uint)((((uint)x25) & 0x7U)); // 71007c2414 and w25, w25, #7
+        L_71007c2418: x9 = (ulong)(unchecked(x9 - ((ulong)(uint)((uint)x19)))); // 71007c2418 sub x9, x9, w19, uxtw
+        { ulong _a = x8, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c241c cmp x8, x15
+        _ea = (x2 + x9); x22 = (ulong)(*(ulong*)_ea); // 71007c2420 ldr x22, [x2, x9]
+        if (c) goto L_71007c24e0; // 71007c2424 b.hs #0x71007c24e0
+        if (((uint)x1) != 0) goto L_71007c24e0; // 71007c2428 cbnz w1, #0x71007c24e0
+        x1 = (ulong)((x22 << (int)(x25 & 63))); // 71007c242c lsl x1, x22, x25
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2430 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2434 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x19 = (uint)(*(ushort*)_ea); // 71007c2438 ldrh w19, [x1]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x19); // 71007c243c strh w19, [x8]
+        _ea = (x1 + 0x2UL); x19 = (uint)(*(byte*)_ea); // 71007c2440 ldrb w19, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2444 ldrb w1, [x1, #3]
+        x19 = (uint)(unchecked(((uint)x25) + ((uint)x19))); // 71007c2448 add w19, w25, w19
+        x8 = (ulong)(unchecked(x8 + x1)); // 71007c244c add x8, x8, x1
+        x1 = (ulong)((x22 << (int)(x19 & 63))); // 71007c2450 lsl x1, x22, x19
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2454 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2458 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x23 = (uint)(*(ushort*)_ea); // 71007c245c ldrh w23, [x1]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x23); // 71007c2460 strh w23, [x8]
+        _ea = (x1 + 0x2UL); x23 = (uint)(*(byte*)_ea); // 71007c2464 ldrb w23, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2468 ldrb w1, [x1, #3]
+        x19 = (uint)(unchecked(((uint)x19) + ((uint)x23))); // 71007c246c add w19, w19, w23
+        x8 = (ulong)(unchecked(x8 + x1)); // 71007c2470 add x8, x8, x1
+        x1 = (ulong)((x22 << (int)(x19 & 63))); // 71007c2474 lsl x1, x22, x19
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2478 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c247c add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x23 = (uint)(*(ushort*)_ea); // 71007c2480 ldrh w23, [x1]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x23); // 71007c2484 strh w23, [x8]
+        _ea = (x1 + 0x2UL); x23 = (uint)(*(byte*)_ea); // 71007c2488 ldrb w23, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c248c ldrb w1, [x1, #3]
+        x19 = (uint)(unchecked(((uint)x19) + ((uint)x23))); // 71007c2490 add w19, w19, w23
+        x8 = (ulong)(unchecked(x8 + x1)); // 71007c2494 add x8, x8, x1
+        x1 = (ulong)((x22 << (int)(x19 & 63))); // 71007c2498 lsl x1, x22, x19
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c249c lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c24a0 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x23 = (uint)(*(ushort*)_ea); // 71007c24a4 ldrh w23, [x1]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x23); // 71007c24a8 strh w23, [x8]
+        _ea = (x1 + 0x2UL); x23 = (uint)(*(byte*)_ea); // 71007c24ac ldrb w23, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c24b0 ldrb w1, [x1, #3]
+        x25 = (uint)(unchecked(((uint)x19) + ((uint)x23))); // 71007c24b4 add w25, w19, w23
+        x8 = (ulong)(unchecked(x8 + x1)); // 71007c24b8 add x8, x8, x1
+        { uint _a = ((uint)x25), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c24bc cmp w25, #0x40
+        if ((!c || z)) goto L_71007c2404; // 71007c24c0 b.ls #0x71007c2404
+        goto L_71007c27b4; // 71007c24c4 b #0x71007c27b4
+        L_71007c24c8: { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c24c8 cmp x9, #6
+        if (!z) goto L_71007c251c; // 71007c24cc b.ne #0x71007c251c
+        _ea = (sp + 0x28UL); x9 = (ulong)(*(ulong*)_ea); // 71007c24d0 ldr x9, [sp, #0x28]
+        x15 = (ulong)(unchecked(x9 - 0x2UL)); // 71007c24d4 sub x15, x9, #2
+        x9 = (uint)(0x6U); // 71007c24d8 mov w9, #6
+        goto L_71007c24f0; // 71007c24dc b #0x71007c24f0
+        L_71007c24e0: _ea = (sp + 0x28UL); x15 = (ulong)(*(ulong*)_ea); // 71007c24e0 ldr x15, [sp, #0x28]
+        { uint _a = ((uint)x25), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c24e4 cmp w25, #0x40
+        x15 = (ulong)(unchecked(x15 - 0x2UL)); // 71007c24e8 sub x15, x15, #2
+        if ((c && !z)) goto L_71007c2518; // 71007c24ec b.hi #0x71007c2518
+        L_71007c24f0: { ulong _a = x9, _b = 0xeUL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c24f0 cmp x9, #0xe
+        if ((n != v)) goto L_71007c253c; // 71007c24f4 b.lt #0x71007c253c
+        x1 = (uint)(0U); // 71007c24f8 mov w1, wzr
+        x19 = (uint)((((uint)x25) >> 3)); // 71007c24fc lsr w19, w25, #3
+        x25 = (uint)((((uint)x25) & 0x7U)); // 71007c2500 and w25, w25, #7
+        L_71007c2504: x9 = (ulong)(unchecked(x9 - ((ulong)(uint)((uint)x19)))); // 71007c2504 sub x9, x9, w19, uxtw
+        { ulong _a = x8, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2508 cmp x8, x15
+        _ea = (x2 + x9); x22 = (ulong)(*(ulong*)_ea); // 71007c250c ldr x22, [x2, x9]
+        if ((c && !z)) goto L_71007c2518; // 71007c2510 b.hi #0x71007c2518
+        if (((uint)x1) == 0) goto L_71007c256c; // 71007c2514 cbz w1, #0x71007c256c
+        L_71007c2518: goto L_71007c27e4; // 71007c2518 b #0x71007c27e4
+        L_71007c251c: x19 = (uint)((((uint)x25) >> 3)); // 71007c251c lsr w19, w25, #3
+        x22 = (uint)(unchecked(((uint)x9) - 0x6U)); // 71007c2520 sub w22, w9, #6
+        x1 = (ulong)(unchecked(x9 - x19)); // 71007c2524 sub x1, x9, x19
+        { ulong _a = x1, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2528 cmp x1, #6
+        x19 = (uint)((n != v) ? ((uint)x22) : ((uint)x19)); // 71007c252c csel w19, w22, w19, lt
+        x1 = (uint)((n != v) ? 1U : 0U); // 71007c2530 cset w1, lt
+        x25 = (uint)(unchecked(((uint)x25) - (((uint)x19) << 3))); // 71007c2534 sub w25, w25, w19, lsl #3
+        goto L_71007c2418; // 71007c2538 b #0x71007c2418
+        L_71007c253c: { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c253c cmp x9, #6
+        if (z) goto L_71007c27e4; // 71007c2540 b.eq #0x71007c27e4
+        x19 = (uint)((((uint)x25) >> 3)); // 71007c2544 lsr w19, w25, #3
+        x22 = (uint)(unchecked(((uint)x9) - 0x6U)); // 71007c2548 sub w22, w9, #6
+        x1 = (ulong)(unchecked(x9 - x19)); // 71007c254c sub x1, x9, x19
+        { ulong _a = x1, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2550 cmp x1, #6
+        x19 = (uint)((n != v) ? ((uint)x22) : ((uint)x19)); // 71007c2554 csel w19, w22, w19, lt
+        x1 = (uint)((n != v) ? 1U : 0U); // 71007c2558 cset w1, lt
+        x25 = (uint)(unchecked(((uint)x25) - (((uint)x19) << 3))); // 71007c255c sub w25, w25, w19, lsl #3
+        goto L_71007c2504; // 71007c2560 b #0x71007c2504
+        L_71007c2564: x0 = (ulong)(0xffffffffffffffffUL); // 71007c2564 mov x0, #-1
+        goto L_71007c2e80; // 71007c2568 b #0x71007c2e80
+        L_71007c256c: x1 = (ulong)((x22 << (int)(x25 & 63))); // 71007c256c lsl x1, x22, x25
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2570 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2574 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x19 = (uint)(*(ushort*)_ea); // 71007c2578 ldrh w19, [x1]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x19); // 71007c257c strh w19, [x8]
+        _ea = (x1 + 0x2UL); x19 = (uint)(*(byte*)_ea); // 71007c2580 ldrb w19, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2584 ldrb w1, [x1, #3]
+        x25 = (uint)(unchecked(((uint)x25) + ((uint)x19))); // 71007c2588 add w25, w25, w19
+        x8 = (ulong)(unchecked(x8 + x1)); // 71007c258c add x8, x8, x1
+        { uint _a = ((uint)x25), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2590 cmp w25, #0x40
+        if ((!c || z)) goto L_71007c24f0; // 71007c2594 b.ls #0x71007c24f0
+        goto L_71007c27e4; // 71007c2598 b #0x71007c27e4
+        L_71007c259c: x0 = (ulong)(0xffffffffffffffb8UL); // 71007c259c mov x0, #-0x48
+        goto L_71007c2e80; // 71007c25a0 b #0x71007c2e80
+        L_71007c25a4: _ea = (x13 + 0x0UL); x22 = (uint)(*(byte*)_ea); // 71007c25a4 ldrb w22, [x13]
+        x9 = (uint)(unchecked(((uint)x10) - 0x2U)); // 71007c25a8 sub w9, w10, #2
+        { uint _a = ((uint)x9), _b = 0x5U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c25ac cmp w9, #5
+        if ((c && !z)) goto L_71007c25fc; // 71007c25b0 b.hi #0x71007c25fc
+        x14 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c25b4 adrp x14, #0x7103842000
+        x14 = (ulong)(unchecked(x14 + 0x3acUL)); // 71007c25b8 add x14, x14, #0x3ac
+        x15 = (ulong)(0x71007c25ccUL); // 71007c25bc adr x15, #0x71007c25cc
+        _ea = (x14 + x9); x16 = (uint)(*(byte*)_ea); // 71007c25c0 ldrb w16, [x14, x9]
+        x15 = (ulong)(unchecked(x15 + (x16 << 2))); // 71007c25c4 add x15, x15, x16, lsl #2
+        switch (x15) { case 0x71007c25ccUL: goto L_71007c25cc; case 0x71007c25d4UL: goto L_71007c25d4; case 0x71007c25dcUL: goto L_71007c25dc; case 0x71007c25e4UL: goto L_71007c25e4; case 0x71007c25ecUL: goto L_71007c25ec; case 0x71007c25f4UL: goto L_71007c25f4; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c25c8 (corrupt stream; the exe would run garbage)"); } // 71007c25c8 br x15
+        L_71007c25cc: _ea = (x2 + 0xcUL); x9 = (uint)(*(byte*)_ea); // 71007c25cc ldrb w9, [x2, #0xc]
+        x22 = (ulong)((x22 & 0xff00ffffffffffffUL) | ((x9 & 0xffUL) << 48)); // 71007c25d0 bfi x22, x9, #0x30, #8
+        L_71007c25d4: _ea = (x2 + 0xbUL); x9 = (uint)(*(byte*)_ea); // 71007c25d4 ldrb w9, [x2, #0xb]
+        x22 = (ulong)(unchecked(x22 + (x9 << 40))); // 71007c25d8 add x22, x22, x9, lsl #40
+        L_71007c25dc: _ea = (x2 + 0xaUL); x9 = (uint)(*(byte*)_ea); // 71007c25dc ldrb w9, [x2, #0xa]
+        x22 = (ulong)(unchecked(x22 + (x9 << 32))); // 71007c25e0 add x22, x22, x9, lsl #32
+        L_71007c25e4: _ea = (x2 + 0x9UL); x9 = (uint)(*(byte*)_ea); // 71007c25e4 ldrb w9, [x2, #9]
+        x22 = (ulong)(unchecked(x22 + (x9 << 24))); // 71007c25e8 add x22, x22, x9, lsl #24
+        L_71007c25ec: _ea = (x2 + 0x8UL); x9 = (uint)(*(byte*)_ea); // 71007c25ec ldrb w9, [x2, #8]
+        x22 = (ulong)(unchecked(x22 + (x9 << 16))); // 71007c25f0 add x22, x22, x9, lsl #16
+        L_71007c25f4: _ea = (x2 + 0x7UL); x9 = (uint)(*(byte*)_ea); // 71007c25f4 ldrb w9, [x2, #7]
+        x22 = (ulong)(unchecked(x22 + (x9 << 8))); // 71007c25f8 add x22, x22, x9, lsl #8
+        L_71007c25fc: x9 = (ulong)(unchecked(x10 + x13)); // 71007c25fc add x9, x10, x13
+        _ea = (x9 - 0x1UL); x9 = (uint)(*(byte*)_ea); // 71007c2600 ldurb w9, [x9, #-1]
+        if (((uint)x9) == 0) goto L_71007c278c; // 71007c2604 cbz w9, #0x71007c278c
+        x9 = (uint)(BitOperations.LeadingZeroCount(((uint)x9))); // 71007c2608 clz w9, w9
+        x9 = (uint)(unchecked(((uint)x9) - (((uint)x10) << 3))); // 71007c260c sub w9, w9, w10, lsl #3
+        x25 = (uint)(unchecked(((uint)x9) + 0x29U)); // 71007c2610 add w25, w9, #0x29
+        x9 = (uint)(0x6U); // 71007c2614 mov w9, #6
+        goto L_71007c1dd8; // 71007c2618 b #0x71007c1dd8
+        L_71007c261c: _ea = (x10 + 0x0UL); x5 = (uint)(*(byte*)_ea); // 71007c261c ldrb w5, [x10]
+        x13 = (uint)(unchecked(((uint)x11) - 0x2U)); // 71007c2620 sub w13, w11, #2
+        { uint _a = ((uint)x13), _b = 0x5U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2624 cmp w13, #5
+        if ((c && !z)) goto L_71007c2674; // 71007c2628 b.hi #0x71007c2674
+        x14 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c262c adrp x14, #0x7103842000
+        x14 = (ulong)(unchecked(x14 + 0x3b2UL)); // 71007c2630 add x14, x14, #0x3b2
+        x15 = (ulong)(0x71007c2644UL); // 71007c2634 adr x15, #0x71007c2644
+        _ea = (x14 + x13); x16 = (uint)(*(byte*)_ea); // 71007c2638 ldrb w16, [x14, x13]
+        x15 = (ulong)(unchecked(x15 + (x16 << 2))); // 71007c263c add x15, x15, x16, lsl #2
+        switch (x15) { case 0x71007c2644UL: goto L_71007c2644; case 0x71007c264cUL: goto L_71007c264c; case 0x71007c2654UL: goto L_71007c2654; case 0x71007c265cUL: goto L_71007c265c; case 0x71007c2664UL: goto L_71007c2664; case 0x71007c266cUL: goto L_71007c266c; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c2640 (corrupt stream; the exe would run garbage)"); } // 71007c2640 br x15
+        L_71007c2644: _ea = (x10 + 0x6UL); x13 = (uint)(*(byte*)_ea); // 71007c2644 ldrb w13, [x10, #6]
+        x5 = (ulong)((x5 & 0xff00ffffffffffffUL) | ((x13 & 0xffUL) << 48)); // 71007c2648 bfi x5, x13, #0x30, #8
+        L_71007c264c: _ea = (x10 + 0x5UL); x13 = (uint)(*(byte*)_ea); // 71007c264c ldrb w13, [x10, #5]
+        x5 = (ulong)(unchecked(x5 + (x13 << 40))); // 71007c2650 add x5, x5, x13, lsl #40
+        L_71007c2654: _ea = (x10 + 0x4UL); x13 = (uint)(*(byte*)_ea); // 71007c2654 ldrb w13, [x10, #4]
+        x5 = (ulong)(unchecked(x5 + (x13 << 32))); // 71007c2658 add x5, x5, x13, lsl #32
+        L_71007c265c: _ea = (x10 + 0x3UL); x13 = (uint)(*(byte*)_ea); // 71007c265c ldrb w13, [x10, #3]
+        x5 = (ulong)(unchecked(x5 + (x13 << 24))); // 71007c2660 add x5, x5, x13, lsl #24
+        L_71007c2664: _ea = (x10 + 0x2UL); x13 = (uint)(*(byte*)_ea); // 71007c2664 ldrb w13, [x10, #2]
+        x5 = (ulong)(unchecked(x5 + (x13 << 16))); // 71007c2668 add x5, x5, x13, lsl #16
+        L_71007c266c: _ea = (x10 + 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c266c ldrb w13, [x10, #1]
+        x5 = (ulong)(unchecked(x5 + (x13 << 8))); // 71007c2670 add x5, x5, x13, lsl #8
+        L_71007c2674: x13 = (ulong)(unchecked(x11 + x10)); // 71007c2674 add x13, x11, x10
+        _ea = (x13 - 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c2678 ldurb w13, [x13, #-1]
+        if (((uint)x13) == 0) goto L_71007c278c; // 71007c267c cbz w13, #0x71007c278c
+        x13 = (uint)(BitOperations.LeadingZeroCount(((uint)x13))); // 71007c2680 clz w13, w13
+        x7 = (ulong)(0UL); // 71007c2684 mov x7, xzr
+        x13 = (uint)(unchecked(((uint)x13) - (((uint)x11) << 3))); // 71007c2688 sub w13, w13, w11, lsl #3
+        x24 = (uint)(unchecked(((uint)x13) + 0x29U)); // 71007c268c add w24, w13, #0x29
+        goto L_71007c1e04; // 71007c2690 b #0x71007c1e04
+        L_71007c2694: _ea = (x11 + 0x0UL); x16 = (uint)(*(byte*)_ea); // 71007c2694 ldrb w16, [x11]
+        x13 = (uint)(unchecked(((uint)x12) - 0x2U)); // 71007c2698 sub w13, w12, #2
+        { uint _a = ((uint)x13), _b = 0x5U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c269c cmp w13, #5
+        if ((c && !z)) goto L_71007c26ec; // 71007c26a0 b.hi #0x71007c26ec
+        x14 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c26a4 adrp x14, #0x7103842000
+        x14 = (ulong)(unchecked(x14 + 0x3b8UL)); // 71007c26a8 add x14, x14, #0x3b8
+        x15 = (ulong)(0x71007c26bcUL); // 71007c26ac adr x15, #0x71007c26bc
+        _ea = (x14 + x13); x17 = (uint)(*(byte*)_ea); // 71007c26b0 ldrb w17, [x14, x13]
+        x15 = (ulong)(unchecked(x15 + (x17 << 2))); // 71007c26b4 add x15, x15, x17, lsl #2
+        switch (x15) { case 0x71007c26bcUL: goto L_71007c26bc; case 0x71007c26c4UL: goto L_71007c26c4; case 0x71007c26ccUL: goto L_71007c26cc; case 0x71007c26d4UL: goto L_71007c26d4; case 0x71007c26dcUL: goto L_71007c26dc; case 0x71007c26e4UL: goto L_71007c26e4; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c26b8 (corrupt stream; the exe would run garbage)"); } // 71007c26b8 br x15
+        L_71007c26bc: _ea = (x11 + 0x6UL); x13 = (uint)(*(byte*)_ea); // 71007c26bc ldrb w13, [x11, #6]
+        x16 = (ulong)((x16 & 0xff00ffffffffffffUL) | ((x13 & 0xffUL) << 48)); // 71007c26c0 bfi x16, x13, #0x30, #8
+        L_71007c26c4: _ea = (x11 + 0x5UL); x13 = (uint)(*(byte*)_ea); // 71007c26c4 ldrb w13, [x11, #5]
+        x16 = (ulong)(unchecked(x16 + (x13 << 40))); // 71007c26c8 add x16, x16, x13, lsl #40
+        L_71007c26cc: _ea = (x11 + 0x4UL); x13 = (uint)(*(byte*)_ea); // 71007c26cc ldrb w13, [x11, #4]
+        x16 = (ulong)(unchecked(x16 + (x13 << 32))); // 71007c26d0 add x16, x16, x13, lsl #32
+        L_71007c26d4: _ea = (x11 + 0x3UL); x13 = (uint)(*(byte*)_ea); // 71007c26d4 ldrb w13, [x11, #3]
+        x16 = (ulong)(unchecked(x16 + (x13 << 24))); // 71007c26d8 add x16, x16, x13, lsl #24
+        L_71007c26dc: _ea = (x11 + 0x2UL); x13 = (uint)(*(byte*)_ea); // 71007c26dc ldrb w13, [x11, #2]
+        x16 = (ulong)(unchecked(x16 + (x13 << 16))); // 71007c26e0 add x16, x16, x13, lsl #16
+        L_71007c26e4: _ea = (x11 + 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c26e4 ldrb w13, [x11, #1]
+        x16 = (ulong)(unchecked(x16 + (x13 << 8))); // 71007c26e8 add x16, x16, x13, lsl #8
+        L_71007c26ec: x13 = (ulong)(unchecked(x12 + x11)); // 71007c26ec add x13, x12, x11
+        _ea = (x13 - 0x1UL); x13 = (uint)(*(byte*)_ea); // 71007c26f0 ldurb w13, [x13, #-1]
+        if (((uint)x13) == 0) goto L_71007c278c; // 71007c26f4 cbz w13, #0x71007c278c
+        x13 = (uint)(BitOperations.LeadingZeroCount(((uint)x13))); // 71007c26f8 clz w13, w13
+        x3 = (ulong)(0UL); // 71007c26fc mov x3, xzr
+        x13 = (uint)(unchecked(((uint)x13) - (((uint)x12) << 3))); // 71007c2700 sub w13, w13, w12, lsl #3
+        x20 = (uint)(unchecked(((uint)x13) + 0x29U)); // 71007c2704 add w20, w13, #0x29
+        goto L_71007c1e30; // 71007c2708 b #0x71007c1e30
+        L_71007c270c: _ea = (x12 + 0x0UL); x13 = (uint)(*(byte*)_ea); // 71007c270c ldrb w13, [x12]
+        x14 = (ulong)(unchecked(x0 - 0x2UL)); // 71007c2710 sub x14, x0, #2
+        x19 = (ulong)(x1); // 71007c2714 mov x19, x1
+        { ulong _a = x14, _b = 0x5UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2718 cmp x14, #5
+        if ((c && !z)) goto L_71007c2768; // 71007c271c b.hi #0x71007c2768
+        x15 = (ulong)((ulong)(Ro + Ro_7103842000)); // 71007c2720 adrp x15, #0x7103842000
+        x15 = (ulong)(unchecked(x15 + 0x3beUL)); // 71007c2724 add x15, x15, #0x3be
+        x17 = (ulong)(0x71007c2738UL); // 71007c2728 adr x17, #0x71007c2738
+        _ea = (x15 + x14); x1 = (uint)(*(byte*)_ea); // 71007c272c ldrb w1, [x15, x14]
+        x17 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2730 add x17, x17, x1, lsl #2
+        switch (x17) { case 0x71007c2738UL: goto L_71007c2738; case 0x71007c2740UL: goto L_71007c2740; case 0x71007c2748UL: goto L_71007c2748; case 0x71007c2750UL: goto L_71007c2750; case 0x71007c2758UL: goto L_71007c2758; case 0x71007c2760UL: goto L_71007c2760; default: throw new ResourceLoadException("mc: jump out of table at 0x71007c2734 (corrupt stream; the exe would run garbage)"); } // 71007c2734 br x17
+        L_71007c2738: _ea = (x12 + 0x6UL); x14 = (uint)(*(byte*)_ea); // 71007c2738 ldrb w14, [x12, #6]
+        x13 = (ulong)((x13 & 0xff00ffffffffffffUL) | ((x14 & 0xffUL) << 48)); // 71007c273c bfi x13, x14, #0x30, #8
+        L_71007c2740: _ea = (x12 + 0x5UL); x14 = (uint)(*(byte*)_ea); // 71007c2740 ldrb w14, [x12, #5]
+        x13 = (ulong)(unchecked(x13 + (x14 << 40))); // 71007c2744 add x13, x13, x14, lsl #40
+        L_71007c2748: _ea = (x12 + 0x4UL); x14 = (uint)(*(byte*)_ea); // 71007c2748 ldrb w14, [x12, #4]
+        x13 = (ulong)(unchecked(x13 + (x14 << 32))); // 71007c274c add x13, x13, x14, lsl #32
+        L_71007c2750: _ea = (x12 + 0x3UL); x14 = (uint)(*(byte*)_ea); // 71007c2750 ldrb w14, [x12, #3]
+        x13 = (ulong)(unchecked(x13 + (x14 << 24))); // 71007c2754 add x13, x13, x14, lsl #24
+        L_71007c2758: _ea = (x12 + 0x2UL); x14 = (uint)(*(byte*)_ea); // 71007c2758 ldrb w14, [x12, #2]
+        x13 = (ulong)(unchecked(x13 + (x14 << 16))); // 71007c275c add x13, x13, x14, lsl #16
+        L_71007c2760: _ea = (x12 + 0x1UL); x14 = (uint)(*(byte*)_ea); // 71007c2760 ldrb w14, [x12, #1]
+        x13 = (ulong)(unchecked(x13 + (x14 << 8))); // 71007c2764 add x13, x13, x14, lsl #8
+        L_71007c2768: x14 = (ulong)(unchecked(x0 + x12)); // 71007c2768 add x14, x0, x12
+        _ea = (x14 - 0x1UL); x15 = (uint)(*(byte*)_ea); // 71007c276c ldurb w15, [x14, #-1]
+        if (((uint)x15) == 0) goto L_71007c278c; // 71007c2770 cbz w15, #0x71007c278c
+        x15 = (uint)(BitOperations.LeadingZeroCount(((uint)x15))); // 71007c2774 clz w15, w15
+        x14 = (ulong)(0UL); // 71007c2778 mov x14, xzr
+        x15 = (uint)(unchecked(((uint)x15) - (((uint)x0) << 3))); // 71007c277c sub w15, w15, w0, lsl #3
+        x1 = (ulong)(x19); // 71007c2780 mov x1, x19
+        x6 = (uint)(unchecked(((uint)x15) + 0x29U)); // 71007c2784 add w6, w15, #0x29
+        goto L_71007c1e60; // 71007c2788 b #0x71007c1e60
+        L_71007c278c: x0 = (ulong)(0xffffffffffffffecUL); // 71007c278c mov x0, #-0x14
+        goto L_71007c2e80; // 71007c2790 b #0x71007c2e80
+        L_71007c2794: x1 = (uint)(0x3U); // 71007c2794 mov w1, #3
+        goto L_71007c2188; // 71007c2798 b #0x71007c2188
+        L_71007c279c: x23 = (uint)(0x3U); // 71007c279c mov w23, #3
+        goto L_71007c21b8; // 71007c27a0 b #0x71007c21b8
+        L_71007c27a4: x27 = (uint)(0x3U); // 71007c27a4 mov w27, #3
+        goto L_71007c21e0; // 71007c27a8 b #0x71007c21e0
+        L_71007c27ac: x0 = (uint)(0x3U); // 71007c27ac mov w0, #3
+        goto L_71007c2208; // 71007c27b0 b #0x71007c2208
+        L_71007c27b4: _ea = (sp + 0x28UL); x15 = (ulong)(*(ulong*)_ea); // 71007c27b4 ldr x15, [sp, #0x28]
+        x15 = (ulong)(unchecked(x15 - 0x2UL)); // 71007c27b8 sub x15, x15, #2
+        goto L_71007c27e4; // 71007c27bc b #0x71007c27e4
+        L_71007c27c0: x1 = (ulong)((x22 << (int)(x25 & 63))); // 71007c27c0 lsl x1, x22, x25
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c27c4 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c27c8 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(ushort*)_ea); // 71007c27cc ldrh w2, [x1]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x2); // 71007c27d0 strh w2, [x8]
+        _ea = (x1 + 0x2UL); x2 = (uint)(*(byte*)_ea); // 71007c27d4 ldrb w2, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c27d8 ldrb w1, [x1, #3]
+        x25 = (uint)(unchecked(((uint)x25) + ((uint)x2))); // 71007c27dc add w25, w25, w2
+        x8 = (ulong)(unchecked(x8 + x1)); // 71007c27e0 add x8, x8, x1
+        L_71007c27e4: { ulong _a = x8, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c27e4 cmp x8, x15
+        if ((!c || z)) goto L_71007c27c0; // 71007c27e8 b.ls #0x71007c27c0
+        _ea = (sp + 0x28UL); x15 = (ulong)(*(ulong*)_ea); // 71007c27ec ldr x15, [sp, #0x28]
+        { ulong _a = x8, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c27f0 cmp x8, x15
+        if (c) goto L_71007c2820; // 71007c27f4 b.hs #0x71007c2820
+        x15 = (ulong)((x22 << (int)(x25 & 63))); // 71007c27f8 lsl x15, x22, x25
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c27fc lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c2800 add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x1 = (uint)(*(byte*)_ea); // 71007c2804 ldrb w1, [x15]
+        _ea = (x8 + 0x0UL); *(byte*)_ea = (byte)((uint)x1); // 71007c2808 strb w1, [x8]
+        _ea = (x15 + 0x3UL); x8 = (uint)(*(byte*)_ea); // 71007c280c ldrb w8, [x15, #3]
+        { uint _a = ((uint)x8), _b = 0x1U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2810 cmp w8, #1
+        if (!z) goto L_71007c295c; // 71007c2814 b.ne #0x71007c295c
+        _ea = (x15 + 0x2UL); x8 = (uint)(*(byte*)_ea); // 71007c2818 ldrb w8, [x15, #2]
+        x25 = (uint)(unchecked(((uint)x25) + ((uint)x8))); // 71007c281c add w25, w25, w8
+        L_71007c2820: { uint _a = ((uint)x24), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2820 cmp w24, #0x40
+        if ((c && !z)) goto L_71007c29cc; // 71007c2824 b.hi #0x71007c29cc
+        x15 = (ulong)(unchecked(x30 - 0x7UL)); // 71007c2828 sub x15, x30, #7
+        L_71007c282c: { ulong _a = x7, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c282c cmp x7, #8
+        if ((n != v)) goto L_71007c28f4; // 71007c2830 b.lt #0x71007c28f4
+        x1 = (uint)(0U); // 71007c2834 mov w1, wzr
+        x8 = (uint)((((uint)x24) >> 3)); // 71007c2838 lsr w8, w24, #3
+        x24 = (uint)((((uint)x24) & 0x7U)); // 71007c283c and w24, w24, #7
+        L_71007c2840: x7 = (ulong)(unchecked(x7 - ((ulong)(uint)((uint)x8)))); // 71007c2840 sub x7, x7, w8, uxtw
+        { ulong _a = x28, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2844 cmp x28, x15
+        x8 = (ulong)(unchecked(x10 + x7)); // 71007c2848 add x8, x10, x7
+        _ea = (x8 + 0x0UL); x5 = (ulong)(*(ulong*)_ea); // 71007c284c ldr x5, [x8]
+        if (c) goto L_71007c2904; // 71007c2850 b.hs #0x71007c2904
+        if (((uint)x1) != 0) goto L_71007c2904; // 71007c2854 cbnz w1, #0x71007c2904
+        x8 = (ulong)((x5 << (int)(x24 & 63))); // 71007c2858 lsl x8, x5, x24
+        x8 = (ulong)((x8 >> (int)(x18 & 63))); // 71007c285c lsr x8, x8, x18
+        x8 = (ulong)(unchecked(x17 + (x8 << 2))); // 71007c2860 add x8, x17, x8, lsl #2
+        _ea = (x8 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c2864 ldrh w1, [x8]
+        _ea = (x28 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c2868 strh w1, [x28]
+        _ea = (x8 + 0x2UL); x1 = (uint)(*(byte*)_ea); // 71007c286c ldrb w1, [x8, #2]
+        _ea = (x8 + 0x3UL); x8 = (uint)(*(byte*)_ea); // 71007c2870 ldrb w8, [x8, #3]
+        x1 = (uint)(unchecked(((uint)x24) + ((uint)x1))); // 71007c2874 add w1, w24, w1
+        x8 = (ulong)(unchecked(x28 + x8)); // 71007c2878 add x8, x28, x8
+        x2 = (ulong)((x5 << (int)(x1 & 63))); // 71007c287c lsl x2, x5, x1
+        x2 = (ulong)((x2 >> (int)(x18 & 63))); // 71007c2880 lsr x2, x2, x18
+        x2 = (ulong)(unchecked(x17 + (x2 << 2))); // 71007c2884 add x2, x17, x2, lsl #2
+        _ea = (x2 + 0x0UL); x19 = (uint)(*(ushort*)_ea); // 71007c2888 ldrh w19, [x2]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x19); // 71007c288c strh w19, [x8]
+        _ea = (x2 + 0x2UL); x19 = (uint)(*(byte*)_ea); // 71007c2890 ldrb w19, [x2, #2]
+        _ea = (x2 + 0x3UL); x2 = (uint)(*(byte*)_ea); // 71007c2894 ldrb w2, [x2, #3]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x19))); // 71007c2898 add w1, w1, w19
+        x8 = (ulong)(unchecked(x8 + x2)); // 71007c289c add x8, x8, x2
+        x2 = (ulong)((x5 << (int)(x1 & 63))); // 71007c28a0 lsl x2, x5, x1
+        x2 = (ulong)((x2 >> (int)(x18 & 63))); // 71007c28a4 lsr x2, x2, x18
+        x2 = (ulong)(unchecked(x17 + (x2 << 2))); // 71007c28a8 add x2, x17, x2, lsl #2
+        _ea = (x2 + 0x0UL); x19 = (uint)(*(ushort*)_ea); // 71007c28ac ldrh w19, [x2]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x19); // 71007c28b0 strh w19, [x8]
+        _ea = (x2 + 0x2UL); x19 = (uint)(*(byte*)_ea); // 71007c28b4 ldrb w19, [x2, #2]
+        _ea = (x2 + 0x3UL); x2 = (uint)(*(byte*)_ea); // 71007c28b8 ldrb w2, [x2, #3]
+        x1 = (uint)(unchecked(((uint)x1) + ((uint)x19))); // 71007c28bc add w1, w1, w19
+        x8 = (ulong)(unchecked(x8 + x2)); // 71007c28c0 add x8, x8, x2
+        x2 = (ulong)((x5 << (int)(x1 & 63))); // 71007c28c4 lsl x2, x5, x1
+        x2 = (ulong)((x2 >> (int)(x18 & 63))); // 71007c28c8 lsr x2, x2, x18
+        x2 = (ulong)(unchecked(x17 + (x2 << 2))); // 71007c28cc add x2, x17, x2, lsl #2
+        _ea = (x2 + 0x0UL); x19 = (uint)(*(ushort*)_ea); // 71007c28d0 ldrh w19, [x2]
+        _ea = (x8 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x19); // 71007c28d4 strh w19, [x8]
+        _ea = (x2 + 0x2UL); x19 = (uint)(*(byte*)_ea); // 71007c28d8 ldrb w19, [x2, #2]
+        x24 = (uint)(unchecked(((uint)x1) + ((uint)x19))); // 71007c28dc add w24, w1, w19
+        _ea = (x2 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c28e0 ldrb w1, [x2, #3]
+        { uint _a = ((uint)x24), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c28e4 cmp w24, #0x40
+        x28 = (ulong)(unchecked(x8 + x1)); // 71007c28e8 add x28, x8, x1
+        if ((!c || z)) goto L_71007c282c; // 71007c28ec b.ls #0x71007c282c
+        goto L_71007c29cc; // 71007c28f0 b #0x71007c29cc
+        L_71007c28f4: if (x7 != 0) goto L_71007c2940; // 71007c28f4 cbnz x7, #0x71007c2940
+        x15 = (ulong)(unchecked(x30 - 0x2UL)); // 71007c28f8 sub x15, x30, #2
+        x8 = (ulong)(x10); // 71007c28fc mov x8, x10
+        goto L_71007c2910; // 71007c2900 b #0x71007c2910
+        L_71007c2904: x15 = (ulong)(unchecked(x30 - 0x2UL)); // 71007c2904 sub x15, x30, #2
+        { uint _a = ((uint)x24), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2908 cmp w24, #0x40
+        if ((c && !z)) goto L_71007c293c; // 71007c290c b.hi #0x71007c293c
+        L_71007c2910: { ulong _a = x7, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2910 cmp x7, #8
+        if ((n != v)) goto L_71007c297c; // 71007c2914 b.lt #0x71007c297c
+        x1 = (uint)(0U); // 71007c2918 mov w1, wzr
+        x8 = (uint)((((uint)x24) >> 3)); // 71007c291c lsr w8, w24, #3
+        x24 = (uint)((((uint)x24) & 0x7U)); // 71007c2920 and w24, w24, #7
+        L_71007c2924: x7 = (ulong)(unchecked(x7 - ((ulong)(uint)((uint)x8)))); // 71007c2924 sub x7, x7, w8, uxtw
+        { ulong _a = x28, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2928 cmp x28, x15
+        x8 = (ulong)(unchecked(x10 + x7)); // 71007c292c add x8, x10, x7
+        _ea = (x8 + 0x0UL); x5 = (ulong)(*(ulong*)_ea); // 71007c2930 ldr x5, [x8]
+        if ((c && !z)) goto L_71007c293c; // 71007c2934 b.hi #0x71007c293c
+        if (((uint)x1) == 0) goto L_71007c299c; // 71007c2938 cbz w1, #0x71007c299c
+        L_71007c293c: goto L_71007c29fc; // 71007c293c b #0x71007c29fc
+        L_71007c2940: x8 = (uint)((((uint)x24) >> 3)); // 71007c2940 lsr w8, w24, #3
+        x1 = (ulong)(unchecked(x7 - x8)); // 71007c2944 sub x1, x7, x8
+        { ulong _a = x1, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2948 cmp x1, #0
+        x1 = (ulong)((x1 >> 63)); // 71007c294c lsr x1, x1, #0x3f
+        x8 = (uint)((n != v) ? ((uint)x7) : ((uint)x8)); // 71007c2950 csel w8, w7, w8, lt
+        x24 = (uint)(unchecked(((uint)x24) - (((uint)x8) << 3))); // 71007c2954 sub w24, w24, w8, lsl #3
+        goto L_71007c2840; // 71007c2958 b #0x71007c2840
+        L_71007c295c: { uint _a = ((uint)x25), _b = 0x3fU, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c295c cmp w25, #0x3f
+        if ((c && !z)) goto L_71007c2820; // 71007c2960 b.hi #0x71007c2820
+        _ea = (x15 + 0x2UL); x8 = (uint)(*(byte*)_ea); // 71007c2964 ldrb w8, [x15, #2]
+        x15 = (uint)(0x40U); // 71007c2968 mov w15, #0x40
+        x8 = (uint)(unchecked(((uint)x25) + ((uint)x8))); // 71007c296c add w8, w25, w8
+        { uint _a = ((uint)x8), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2970 cmp w8, #0x40
+        x25 = (uint)(!c ? ((uint)x8) : ((uint)x15)); // 71007c2974 csel w25, w8, w15, lo
+        goto L_71007c2820; // 71007c2978 b #0x71007c2820
+        L_71007c297c: if (x7 == 0) goto L_71007c29fc; // 71007c297c cbz x7, #0x71007c29fc
+        x2 = (uint)((((uint)x24) >> 3)); // 71007c2980 lsr w2, w24, #3
+        x8 = (ulong)(unchecked(x8 - x2)); // 71007c2984 sub x8, x8, x2
+        { ulong _a = x8, _b = x10, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2988 cmp x8, x10
+        x8 = (uint)(!c ? ((uint)x7) : ((uint)x2)); // 71007c298c csel w8, w7, w2, lo
+        x1 = (uint)(!c ? 1U : 0U); // 71007c2990 cset w1, lo
+        x24 = (uint)(unchecked(((uint)x24) - (((uint)x8) << 3))); // 71007c2994 sub w24, w24, w8, lsl #3
+        goto L_71007c2924; // 71007c2998 b #0x71007c2924
+        L_71007c299c: x1 = (ulong)((x5 << (int)(x24 & 63))); // 71007c299c lsl x1, x5, x24
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c29a0 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c29a4 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(ushort*)_ea); // 71007c29a8 ldrh w2, [x1]
+        _ea = (x28 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x2); // 71007c29ac strh w2, [x28]
+        _ea = (x1 + 0x2UL); x2 = (uint)(*(byte*)_ea); // 71007c29b0 ldrb w2, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c29b4 ldrb w1, [x1, #3]
+        x24 = (uint)(unchecked(((uint)x24) + ((uint)x2))); // 71007c29b8 add w24, w24, w2
+        x28 = (ulong)(unchecked(x28 + x1)); // 71007c29bc add x28, x28, x1
+        { uint _a = ((uint)x24), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c29c0 cmp w24, #0x40
+        if ((!c || z)) goto L_71007c2910; // 71007c29c4 b.ls #0x71007c2910
+        goto L_71007c29fc; // 71007c29c8 b #0x71007c29fc
+        L_71007c29cc: x15 = (ulong)(unchecked(x30 - 0x2UL)); // 71007c29cc sub x15, x30, #2
+        x8 = (ulong)(unchecked(x10 + x7)); // 71007c29d0 add x8, x10, x7
+        goto L_71007c29fc; // 71007c29d4 b #0x71007c29fc
+        L_71007c29d8: x1 = (ulong)((x5 << (int)(x24 & 63))); // 71007c29d8 lsl x1, x5, x24
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c29dc lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c29e0 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(ushort*)_ea); // 71007c29e4 ldrh w2, [x1]
+        _ea = (x28 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x2); // 71007c29e8 strh w2, [x28]
+        _ea = (x1 + 0x2UL); x2 = (uint)(*(byte*)_ea); // 71007c29ec ldrb w2, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c29f0 ldrb w1, [x1, #3]
+        x24 = (uint)(unchecked(((uint)x24) + ((uint)x2))); // 71007c29f4 add w24, w24, w2
+        x28 = (ulong)(unchecked(x28 + x1)); // 71007c29f8 add x28, x28, x1
+        L_71007c29fc: { ulong _a = x28, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c29fc cmp x28, x15
+        if ((!c || z)) goto L_71007c29d8; // 71007c2a00 b.ls #0x71007c29d8
+        { ulong _a = x28, _b = x30, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2a04 cmp x28, x30
+        if (c) goto L_71007c2a34; // 71007c2a08 b.hs #0x71007c2a34
+        x15 = (ulong)((x5 << (int)(x24 & 63))); // 71007c2a0c lsl x15, x5, x24
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c2a10 lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c2a14 add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x1 = (uint)(*(byte*)_ea); // 71007c2a18 ldrb w1, [x15]
+        _ea = (x28 + 0x0UL); *(byte*)_ea = (byte)((uint)x1); // 71007c2a1c strb w1, [x28]
+        _ea = (x15 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2a20 ldrb w1, [x15, #3]
+        { uint _a = ((uint)x1), _b = 0x1U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2a24 cmp w1, #1
+        if (!z) goto L_71007c2b70; // 71007c2a28 b.ne #0x71007c2b70
+        _ea = (x15 + 0x2UL); x15 = (uint)(*(byte*)_ea); // 71007c2a2c ldrb w15, [x15, #2]
+        x24 = (uint)(unchecked(((uint)x24) + ((uint)x15))); // 71007c2a30 add w24, w24, w15
+        L_71007c2a34: { uint _a = ((uint)x20), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2a34 cmp w20, #0x40
+        if ((c && !z)) goto L_71007c2be0; // 71007c2a38 b.hi #0x71007c2be0
+        x15 = (ulong)(unchecked(x29 - 0x7UL)); // 71007c2a3c sub x15, x29, #7
+        L_71007c2a40: { ulong _a = x3, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2a40 cmp x3, #8
+        if ((n != v)) goto L_71007c2b08; // 71007c2a44 b.lt #0x71007c2b08
+        x1 = (uint)(0U); // 71007c2a48 mov w1, wzr
+        x16 = (uint)((((uint)x20) >> 3)); // 71007c2a4c lsr w16, w20, #3
+        x20 = (uint)((((uint)x20) & 0x7U)); // 71007c2a50 and w20, w20, #7
+        L_71007c2a54: x3 = (ulong)(unchecked(x3 - ((ulong)(uint)((uint)x16)))); // 71007c2a54 sub x3, x3, w16, uxtw
+        { ulong _a = x26, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2a58 cmp x26, x15
+        x2 = (ulong)(unchecked(x11 + x3)); // 71007c2a5c add x2, x11, x3
+        _ea = (x2 + 0x0UL); x16 = (ulong)(*(ulong*)_ea); // 71007c2a60 ldr x16, [x2]
+        if (c) goto L_71007c2b18; // 71007c2a64 b.hs #0x71007c2b18
+        if (((uint)x1) != 0) goto L_71007c2b18; // 71007c2a68 cbnz w1, #0x71007c2b18
+        x1 = (ulong)((x16 << (int)(x20 & 63))); // 71007c2a6c lsl x1, x16, x20
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2a70 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2a74 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x2 = (uint)(*(ushort*)_ea); // 71007c2a78 ldrh w2, [x1]
+        _ea = (x26 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x2); // 71007c2a7c strh w2, [x26]
+        _ea = (x1 + 0x2UL); x2 = (uint)(*(byte*)_ea); // 71007c2a80 ldrb w2, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2a84 ldrb w1, [x1, #3]
+        x2 = (uint)(unchecked(((uint)x20) + ((uint)x2))); // 71007c2a88 add w2, w20, w2
+        x1 = (ulong)(unchecked(x26 + x1)); // 71007c2a8c add x1, x26, x1
+        x5 = (ulong)((x16 << (int)(x2 & 63))); // 71007c2a90 lsl x5, x16, x2
+        x5 = (ulong)((x5 >> (int)(x18 & 63))); // 71007c2a94 lsr x5, x5, x18
+        x5 = (ulong)(unchecked(x17 + (x5 << 2))); // 71007c2a98 add x5, x17, x5, lsl #2
+        _ea = (x5 + 0x0UL); x7 = (uint)(*(ushort*)_ea); // 71007c2a9c ldrh w7, [x5]
+        _ea = (x1 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x7); // 71007c2aa0 strh w7, [x1]
+        _ea = (x5 + 0x2UL); x7 = (uint)(*(byte*)_ea); // 71007c2aa4 ldrb w7, [x5, #2]
+        _ea = (x5 + 0x3UL); x5 = (uint)(*(byte*)_ea); // 71007c2aa8 ldrb w5, [x5, #3]
+        x2 = (uint)(unchecked(((uint)x2) + ((uint)x7))); // 71007c2aac add w2, w2, w7
+        x1 = (ulong)(unchecked(x1 + x5)); // 71007c2ab0 add x1, x1, x5
+        x5 = (ulong)((x16 << (int)(x2 & 63))); // 71007c2ab4 lsl x5, x16, x2
+        x5 = (ulong)((x5 >> (int)(x18 & 63))); // 71007c2ab8 lsr x5, x5, x18
+        x5 = (ulong)(unchecked(x17 + (x5 << 2))); // 71007c2abc add x5, x17, x5, lsl #2
+        _ea = (x5 + 0x0UL); x7 = (uint)(*(ushort*)_ea); // 71007c2ac0 ldrh w7, [x5]
+        _ea = (x1 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x7); // 71007c2ac4 strh w7, [x1]
+        _ea = (x5 + 0x2UL); x7 = (uint)(*(byte*)_ea); // 71007c2ac8 ldrb w7, [x5, #2]
+        _ea = (x5 + 0x3UL); x5 = (uint)(*(byte*)_ea); // 71007c2acc ldrb w5, [x5, #3]
+        x2 = (uint)(unchecked(((uint)x2) + ((uint)x7))); // 71007c2ad0 add w2, w2, w7
+        x1 = (ulong)(unchecked(x1 + x5)); // 71007c2ad4 add x1, x1, x5
+        x5 = (ulong)((x16 << (int)(x2 & 63))); // 71007c2ad8 lsl x5, x16, x2
+        x5 = (ulong)((x5 >> (int)(x18 & 63))); // 71007c2adc lsr x5, x5, x18
+        x5 = (ulong)(unchecked(x17 + (x5 << 2))); // 71007c2ae0 add x5, x17, x5, lsl #2
+        _ea = (x5 + 0x0UL); x7 = (uint)(*(ushort*)_ea); // 71007c2ae4 ldrh w7, [x5]
+        _ea = (x1 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x7); // 71007c2ae8 strh w7, [x1]
+        _ea = (x5 + 0x2UL); x7 = (uint)(*(byte*)_ea); // 71007c2aec ldrb w7, [x5, #2]
+        x20 = (uint)(unchecked(((uint)x2) + ((uint)x7))); // 71007c2af0 add w20, w2, w7
+        _ea = (x5 + 0x3UL); x2 = (uint)(*(byte*)_ea); // 71007c2af4 ldrb w2, [x5, #3]
+        { uint _a = ((uint)x20), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2af8 cmp w20, #0x40
+        x26 = (ulong)(unchecked(x1 + x2)); // 71007c2afc add x26, x1, x2
+        if ((!c || z)) goto L_71007c2a40; // 71007c2b00 b.ls #0x71007c2a40
+        goto L_71007c2be0; // 71007c2b04 b #0x71007c2be0
+        L_71007c2b08: if (x3 != 0) goto L_71007c2b54; // 71007c2b08 cbnz x3, #0x71007c2b54
+        x15 = (ulong)(unchecked(x29 - 0x2UL)); // 71007c2b0c sub x15, x29, #2
+        x2 = (ulong)(x11); // 71007c2b10 mov x2, x11
+        goto L_71007c2b24; // 71007c2b14 b #0x71007c2b24
+        L_71007c2b18: x15 = (ulong)(unchecked(x29 - 0x2UL)); // 71007c2b18 sub x15, x29, #2
+        { uint _a = ((uint)x20), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2b1c cmp w20, #0x40
+        if ((c && !z)) goto L_71007c2b50; // 71007c2b20 b.hi #0x71007c2b50
+        L_71007c2b24: { ulong _a = x3, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2b24 cmp x3, #8
+        if ((n != v)) goto L_71007c2b90; // 71007c2b28 b.lt #0x71007c2b90
+        x1 = (uint)(0U); // 71007c2b2c mov w1, wzr
+        x16 = (uint)((((uint)x20) >> 3)); // 71007c2b30 lsr w16, w20, #3
+        x20 = (uint)((((uint)x20) & 0x7U)); // 71007c2b34 and w20, w20, #7
+        L_71007c2b38: x3 = (ulong)(unchecked(x3 - ((ulong)(uint)((uint)x16)))); // 71007c2b38 sub x3, x3, w16, uxtw
+        { ulong _a = x26, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2b3c cmp x26, x15
+        x2 = (ulong)(unchecked(x11 + x3)); // 71007c2b40 add x2, x11, x3
+        _ea = (x2 + 0x0UL); x16 = (ulong)(*(ulong*)_ea); // 71007c2b44 ldr x16, [x2]
+        if ((c && !z)) goto L_71007c2b50; // 71007c2b48 b.hi #0x71007c2b50
+        if (((uint)x1) == 0) goto L_71007c2bb0; // 71007c2b4c cbz w1, #0x71007c2bb0
+        L_71007c2b50: goto L_71007c2c10; // 71007c2b50 b #0x71007c2c10
+        L_71007c2b54: x16 = (uint)((((uint)x20) >> 3)); // 71007c2b54 lsr w16, w20, #3
+        x1 = (ulong)(unchecked(x3 - x16)); // 71007c2b58 sub x1, x3, x16
+        { ulong _a = x1, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2b5c cmp x1, #0
+        x1 = (ulong)((x1 >> 63)); // 71007c2b60 lsr x1, x1, #0x3f
+        x16 = (uint)((n != v) ? ((uint)x3) : ((uint)x16)); // 71007c2b64 csel w16, w3, w16, lt
+        x20 = (uint)(unchecked(((uint)x20) - (((uint)x16) << 3))); // 71007c2b68 sub w20, w20, w16, lsl #3
+        goto L_71007c2a54; // 71007c2b6c b #0x71007c2a54
+        L_71007c2b70: { uint _a = ((uint)x24), _b = 0x3fU, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2b70 cmp w24, #0x3f
+        if ((c && !z)) goto L_71007c2a34; // 71007c2b74 b.hi #0x71007c2a34
+        _ea = (x15 + 0x2UL); x15 = (uint)(*(byte*)_ea); // 71007c2b78 ldrb w15, [x15, #2]
+        x1 = (uint)(0x40U); // 71007c2b7c mov w1, #0x40
+        x15 = (uint)(unchecked(((uint)x24) + ((uint)x15))); // 71007c2b80 add w15, w24, w15
+        { uint _a = ((uint)x15), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2b84 cmp w15, #0x40
+        x24 = (uint)(!c ? ((uint)x15) : ((uint)x1)); // 71007c2b88 csel w24, w15, w1, lo
+        goto L_71007c2a34; // 71007c2b8c b #0x71007c2a34
+        L_71007c2b90: if (x3 == 0) goto L_71007c2c10; // 71007c2b90 cbz x3, #0x71007c2c10
+        x16 = (uint)((((uint)x20) >> 3)); // 71007c2b94 lsr w16, w20, #3
+        x1 = (ulong)(unchecked(x2 - x16)); // 71007c2b98 sub x1, x2, x16
+        { ulong _a = x1, _b = x11, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2b9c cmp x1, x11
+        x16 = (uint)(!c ? ((uint)x3) : ((uint)x16)); // 71007c2ba0 csel w16, w3, w16, lo
+        x1 = (uint)(!c ? 1U : 0U); // 71007c2ba4 cset w1, lo
+        x20 = (uint)(unchecked(((uint)x20) - (((uint)x16) << 3))); // 71007c2ba8 sub w20, w20, w16, lsl #3
+        goto L_71007c2b38; // 71007c2bac b #0x71007c2b38
+        L_71007c2bb0: x1 = (ulong)((x16 << (int)(x20 & 63))); // 71007c2bb0 lsl x1, x16, x20
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2bb4 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2bb8 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x5 = (uint)(*(ushort*)_ea); // 71007c2bbc ldrh w5, [x1]
+        _ea = (x26 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x5); // 71007c2bc0 strh w5, [x26]
+        _ea = (x1 + 0x2UL); x5 = (uint)(*(byte*)_ea); // 71007c2bc4 ldrb w5, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2bc8 ldrb w1, [x1, #3]
+        x20 = (uint)(unchecked(((uint)x20) + ((uint)x5))); // 71007c2bcc add w20, w20, w5
+        x26 = (ulong)(unchecked(x26 + x1)); // 71007c2bd0 add x26, x26, x1
+        { uint _a = ((uint)x20), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2bd4 cmp w20, #0x40
+        if ((!c || z)) goto L_71007c2b24; // 71007c2bd8 b.ls #0x71007c2b24
+        goto L_71007c2c10; // 71007c2bdc b #0x71007c2c10
+        L_71007c2be0: x15 = (ulong)(unchecked(x29 - 0x2UL)); // 71007c2be0 sub x15, x29, #2
+        x2 = (ulong)(unchecked(x11 + x3)); // 71007c2be4 add x2, x11, x3
+        goto L_71007c2c10; // 71007c2be8 b #0x71007c2c10
+        L_71007c2bec: x1 = (ulong)((x16 << (int)(x20 & 63))); // 71007c2bec lsl x1, x16, x20
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2bf0 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2bf4 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x3 = (uint)(*(ushort*)_ea); // 71007c2bf8 ldrh w3, [x1]
+        _ea = (x26 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x3); // 71007c2bfc strh w3, [x26]
+        _ea = (x1 + 0x2UL); x3 = (uint)(*(byte*)_ea); // 71007c2c00 ldrb w3, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2c04 ldrb w1, [x1, #3]
+        x20 = (uint)(unchecked(((uint)x20) + ((uint)x3))); // 71007c2c08 add w20, w20, w3
+        x26 = (ulong)(unchecked(x26 + x1)); // 71007c2c0c add x26, x26, x1
+        L_71007c2c10: { ulong _a = x26, _b = x15, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2c10 cmp x26, x15
+        if ((!c || z)) goto L_71007c2bec; // 71007c2c14 b.ls #0x71007c2bec
+        { ulong _a = x26, _b = x29, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2c18 cmp x26, x29
+        if (c) goto L_71007c2c48; // 71007c2c1c b.hs #0x71007c2c48
+        x15 = (ulong)((x16 << (int)(x20 & 63))); // 71007c2c20 lsl x15, x16, x20
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c2c24 lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c2c28 add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x16 = (uint)(*(byte*)_ea); // 71007c2c2c ldrb w16, [x15]
+        _ea = (x26 + 0x0UL); *(byte*)_ea = (byte)((uint)x16); // 71007c2c30 strb w16, [x26]
+        _ea = (x15 + 0x3UL); x16 = (uint)(*(byte*)_ea); // 71007c2c34 ldrb w16, [x15, #3]
+        { uint _a = ((uint)x16), _b = 0x1U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2c38 cmp w16, #1
+        if (!z) goto L_71007c2d7c; // 71007c2c3c b.ne #0x71007c2d7c
+        _ea = (x15 + 0x2UL); x15 = (uint)(*(byte*)_ea); // 71007c2c40 ldrb w15, [x15, #2]
+        x20 = (uint)(unchecked(((uint)x20) + ((uint)x15))); // 71007c2c44 add w20, w20, w15
+        L_71007c2c48: _ea = (sp + 0x8UL); x5 = (ulong)(*(ulong*)_ea); // 71007c2c48 ldr x5, [sp, #8]
+        L_71007c2c4c: { uint _a = ((uint)x6), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2c4c cmp w6, #0x40
+        if ((c && !z)) goto L_71007c2df0; // 71007c2c50 b.hi #0x71007c2df0
+        { ulong _a = x14, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2c54 cmp x14, #8
+        if ((n != v)) goto L_71007c2d14; // 71007c2c58 b.lt #0x71007c2d14
+        x16 = (uint)(0U); // 71007c2c5c mov w16, wzr
+        x13 = (uint)((((uint)x6) >> 3)); // 71007c2c60 lsr w13, w6, #3
+        x6 = (uint)((((uint)x6) & 0x7U)); // 71007c2c64 and w6, w6, #7
+        L_71007c2c68: x14 = (ulong)(unchecked(x14 - ((ulong)(uint)((uint)x13)))); // 71007c2c68 sub x14, x14, w13, uxtw
+        { ulong _a = x21, _b = x4, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2c6c cmp x21, x4
+        x15 = (ulong)(unchecked(x12 + x14)); // 71007c2c70 add x15, x12, x14
+        _ea = (x15 + 0x0UL); x13 = (ulong)(*(ulong*)_ea); // 71007c2c74 ldr x13, [x15]
+        if (c) goto L_71007c2d24; // 71007c2c78 b.hs #0x71007c2d24
+        if (((uint)x16) != 0) goto L_71007c2d24; // 71007c2c7c cbnz w16, #0x71007c2d24
+        x15 = (ulong)((x13 << (int)(x6 & 63))); // 71007c2c80 lsl x15, x13, x6
+        x15 = (ulong)((x15 >> (int)(x18 & 63))); // 71007c2c84 lsr x15, x15, x18
+        x15 = (ulong)(unchecked(x17 + (x15 << 2))); // 71007c2c88 add x15, x17, x15, lsl #2
+        _ea = (x15 + 0x0UL); x16 = (uint)(*(ushort*)_ea); // 71007c2c8c ldrh w16, [x15]
+        _ea = (x21 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x16); // 71007c2c90 strh w16, [x21]
+        _ea = (x15 + 0x2UL); x16 = (uint)(*(byte*)_ea); // 71007c2c94 ldrb w16, [x15, #2]
+        _ea = (x15 + 0x3UL); x15 = (uint)(*(byte*)_ea); // 71007c2c98 ldrb w15, [x15, #3]
+        x16 = (uint)(unchecked(((uint)x6) + ((uint)x16))); // 71007c2c9c add w16, w6, w16
+        x15 = (ulong)(unchecked(x21 + x15)); // 71007c2ca0 add x15, x21, x15
+        x1 = (ulong)((x13 << (int)(x16 & 63))); // 71007c2ca4 lsl x1, x13, x16
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2ca8 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2cac add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x3 = (uint)(*(ushort*)_ea); // 71007c2cb0 ldrh w3, [x1]
+        _ea = (x15 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x3); // 71007c2cb4 strh w3, [x15]
+        _ea = (x1 + 0x2UL); x3 = (uint)(*(byte*)_ea); // 71007c2cb8 ldrb w3, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2cbc ldrb w1, [x1, #3]
+        x16 = (uint)(unchecked(((uint)x16) + ((uint)x3))); // 71007c2cc0 add w16, w16, w3
+        x15 = (ulong)(unchecked(x15 + x1)); // 71007c2cc4 add x15, x15, x1
+        x1 = (ulong)((x13 << (int)(x16 & 63))); // 71007c2cc8 lsl x1, x13, x16
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2ccc lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2cd0 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x3 = (uint)(*(ushort*)_ea); // 71007c2cd4 ldrh w3, [x1]
+        _ea = (x15 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x3); // 71007c2cd8 strh w3, [x15]
+        _ea = (x1 + 0x2UL); x3 = (uint)(*(byte*)_ea); // 71007c2cdc ldrb w3, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2ce0 ldrb w1, [x1, #3]
+        x16 = (uint)(unchecked(((uint)x16) + ((uint)x3))); // 71007c2ce4 add w16, w16, w3
+        x15 = (ulong)(unchecked(x15 + x1)); // 71007c2ce8 add x15, x15, x1
+        x1 = (ulong)((x13 << (int)(x16 & 63))); // 71007c2cec lsl x1, x13, x16
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2cf0 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2cf4 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x3 = (uint)(*(ushort*)_ea); // 71007c2cf8 ldrh w3, [x1]
+        _ea = (x15 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x3); // 71007c2cfc strh w3, [x15]
+        _ea = (x1 + 0x2UL); x3 = (uint)(*(byte*)_ea); // 71007c2d00 ldrb w3, [x1, #2]
+        x6 = (uint)(unchecked(((uint)x16) + ((uint)x3))); // 71007c2d04 add w6, w16, w3
+        _ea = (x1 + 0x3UL); x16 = (uint)(*(byte*)_ea); // 71007c2d08 ldrb w16, [x1, #3]
+        x21 = (ulong)(unchecked(x15 + x16)); // 71007c2d0c add x21, x15, x16
+        goto L_71007c2c4c; // 71007c2d10 b #0x71007c2c4c
+        L_71007c2d14: if (x14 != 0) goto L_71007c2d60; // 71007c2d14 cbnz x14, #0x71007c2d60
+        x16 = (ulong)(unchecked(x5 - 0x2UL)); // 71007c2d18 sub x16, x5, #2
+        x15 = (ulong)(x12); // 71007c2d1c mov x15, x12
+        goto L_71007c2d30; // 71007c2d20 b #0x71007c2d30
+        L_71007c2d24: x16 = (ulong)(unchecked(x5 - 0x2UL)); // 71007c2d24 sub x16, x5, #2
+        { uint _a = ((uint)x6), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2d28 cmp w6, #0x40
+        if ((c && !z)) goto L_71007c2d5c; // 71007c2d2c b.hi #0x71007c2d5c
+        L_71007c2d30: { ulong _a = x14, _b = 0x8UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2d30 cmp x14, #8
+        if ((n != v)) goto L_71007c2da0; // 71007c2d34 b.lt #0x71007c2da0
+        x1 = (uint)(0U); // 71007c2d38 mov w1, wzr
+        x13 = (uint)((((uint)x6) >> 3)); // 71007c2d3c lsr w13, w6, #3
+        x6 = (uint)((((uint)x6) & 0x7U)); // 71007c2d40 and w6, w6, #7
+        L_71007c2d44: x14 = (ulong)(unchecked(x14 - ((ulong)(uint)((uint)x13)))); // 71007c2d44 sub x14, x14, w13, uxtw
+        { ulong _a = x21, _b = x16, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2d48 cmp x21, x16
+        x15 = (ulong)(unchecked(x12 + x14)); // 71007c2d4c add x15, x12, x14
+        _ea = (x15 + 0x0UL); x13 = (ulong)(*(ulong*)_ea); // 71007c2d50 ldr x13, [x15]
+        if ((c && !z)) goto L_71007c2d5c; // 71007c2d54 b.hi #0x71007c2d5c
+        if (((uint)x1) == 0) goto L_71007c2dc0; // 71007c2d58 cbz w1, #0x71007c2dc0
+        L_71007c2d5c: goto L_71007c2e20; // 71007c2d5c b #0x71007c2e20
+        L_71007c2d60: x13 = (uint)((((uint)x6) >> 3)); // 71007c2d60 lsr w13, w6, #3
+        x15 = (ulong)(unchecked(x14 - x13)); // 71007c2d64 sub x15, x14, x13
+        { ulong _a = x15, _b = 0x0UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2d68 cmp x15, #0
+        x16 = (ulong)((x15 >> 63)); // 71007c2d6c lsr x16, x15, #0x3f
+        x13 = (uint)((n != v) ? ((uint)x14) : ((uint)x13)); // 71007c2d70 csel w13, w14, w13, lt
+        x6 = (uint)(unchecked(((uint)x6) - (((uint)x13) << 3))); // 71007c2d74 sub w6, w6, w13, lsl #3
+        goto L_71007c2c68; // 71007c2d78 b #0x71007c2c68
+        L_71007c2d7c: _ea = (sp + 0x8UL); x5 = (ulong)(*(ulong*)_ea); // 71007c2d7c ldr x5, [sp, #8]
+        { uint _a = ((uint)x20), _b = 0x3fU, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2d80 cmp w20, #0x3f
+        if ((c && !z)) goto L_71007c2c4c; // 71007c2d84 b.hi #0x71007c2c4c
+        _ea = (x15 + 0x2UL); x15 = (uint)(*(byte*)_ea); // 71007c2d88 ldrb w15, [x15, #2]
+        x16 = (uint)(0x40U); // 71007c2d8c mov w16, #0x40
+        x15 = (uint)(unchecked(((uint)x20) + ((uint)x15))); // 71007c2d90 add w15, w20, w15
+        { uint _a = ((uint)x15), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2d94 cmp w15, #0x40
+        x20 = (uint)(!c ? ((uint)x15) : ((uint)x16)); // 71007c2d98 csel w20, w15, w16, lo
+        goto L_71007c2c4c; // 71007c2d9c b #0x71007c2c4c
+        L_71007c2da0: if (x14 == 0) goto L_71007c2e20; // 71007c2da0 cbz x14, #0x71007c2e20
+        x13 = (uint)((((uint)x6) >> 3)); // 71007c2da4 lsr w13, w6, #3
+        x15 = (ulong)(unchecked(x15 - x13)); // 71007c2da8 sub x15, x15, x13
+        { ulong _a = x15, _b = x12, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2dac cmp x15, x12
+        x13 = (uint)(!c ? ((uint)x14) : ((uint)x13)); // 71007c2db0 csel w13, w14, w13, lo
+        x1 = (uint)(!c ? 1U : 0U); // 71007c2db4 cset w1, lo
+        x6 = (uint)(unchecked(((uint)x6) - (((uint)x13) << 3))); // 71007c2db8 sub w6, w6, w13, lsl #3
+        goto L_71007c2d44; // 71007c2dbc b #0x71007c2d44
+        L_71007c2dc0: x1 = (ulong)((x13 << (int)(x6 & 63))); // 71007c2dc0 lsl x1, x13, x6
+        x1 = (ulong)((x1 >> (int)(x18 & 63))); // 71007c2dc4 lsr x1, x1, x18
+        x1 = (ulong)(unchecked(x17 + (x1 << 2))); // 71007c2dc8 add x1, x17, x1, lsl #2
+        _ea = (x1 + 0x0UL); x3 = (uint)(*(ushort*)_ea); // 71007c2dcc ldrh w3, [x1]
+        _ea = (x21 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x3); // 71007c2dd0 strh w3, [x21]
+        _ea = (x1 + 0x2UL); x3 = (uint)(*(byte*)_ea); // 71007c2dd4 ldrb w3, [x1, #2]
+        _ea = (x1 + 0x3UL); x1 = (uint)(*(byte*)_ea); // 71007c2dd8 ldrb w1, [x1, #3]
+        x6 = (uint)(unchecked(((uint)x6) + ((uint)x3))); // 71007c2ddc add w6, w6, w3
+        x21 = (ulong)(unchecked(x21 + x1)); // 71007c2de0 add x21, x21, x1
+        { uint _a = ((uint)x6), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2de4 cmp w6, #0x40
+        if ((!c || z)) goto L_71007c2d30; // 71007c2de8 b.ls #0x71007c2d30
+        goto L_71007c2e20; // 71007c2dec b #0x71007c2e20
+        L_71007c2df0: x16 = (ulong)(unchecked(x5 - 0x2UL)); // 71007c2df0 sub x16, x5, #2
+        x15 = (ulong)(unchecked(x12 + x14)); // 71007c2df4 add x15, x12, x14
+        goto L_71007c2e20; // 71007c2df8 b #0x71007c2e20
+        L_71007c2dfc: x14 = (ulong)((x13 << (int)(x6 & 63))); // 71007c2dfc lsl x14, x13, x6
+        x14 = (ulong)((x14 >> (int)(x18 & 63))); // 71007c2e00 lsr x14, x14, x18
+        x14 = (ulong)(unchecked(x17 + (x14 << 2))); // 71007c2e04 add x14, x17, x14, lsl #2
+        _ea = (x14 + 0x0UL); x1 = (uint)(*(ushort*)_ea); // 71007c2e08 ldrh w1, [x14]
+        _ea = (x21 + 0x0UL); *(ushort*)_ea = (ushort)((uint)x1); // 71007c2e0c strh w1, [x21]
+        _ea = (x14 + 0x2UL); x1 = (uint)(*(byte*)_ea); // 71007c2e10 ldrb w1, [x14, #2]
+        _ea = (x14 + 0x3UL); x14 = (uint)(*(byte*)_ea); // 71007c2e14 ldrb w14, [x14, #3]
+        x6 = (uint)(unchecked(((uint)x6) + ((uint)x1))); // 71007c2e18 add w6, w6, w1
+        x21 = (ulong)(unchecked(x21 + x14)); // 71007c2e1c add x21, x21, x14
+        L_71007c2e20: { ulong _a = x21, _b = x16, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2e20 cmp x21, x16
+        if ((!c || z)) goto L_71007c2dfc; // 71007c2e24 b.ls #0x71007c2dfc
+        { ulong _a = x21, _b = x5, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71007c2e28 cmp x21, x5
+        if (c) goto L_71007c2e58; // 71007c2e2c b.hs #0x71007c2e58
+        x13 = (ulong)((x13 << (int)(x6 & 63))); // 71007c2e30 lsl x13, x13, x6
+        x13 = (ulong)((x13 >> (int)(x18 & 63))); // 71007c2e34 lsr x13, x13, x18
+        x13 = (ulong)(unchecked(x17 + (x13 << 2))); // 71007c2e38 add x13, x17, x13, lsl #2
+        _ea = (x13 + 0x0UL); x14 = (uint)(*(byte*)_ea); // 71007c2e3c ldrb w14, [x13]
+        _ea = (x21 + 0x0UL); *(byte*)_ea = (byte)((uint)x14); // 71007c2e40 strb w14, [x21]
+        _ea = (x13 + 0x3UL); x14 = (uint)(*(byte*)_ea); // 71007c2e44 ldrb w14, [x13, #3]
+        { uint _a = ((uint)x14), _b = 0x1U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2e48 cmp w14, #1
+        if (!z) goto L_71007c2ea0; // 71007c2e4c b.ne #0x71007c2ea0
+        _ea = (x13 + 0x2UL); x13 = (uint)(*(byte*)_ea); // 71007c2e50 ldrb w13, [x13, #2]
+        x6 = (uint)(unchecked(((uint)x6) + ((uint)x13))); // 71007c2e54 add w6, w6, w13
+        L_71007c2e58: { uint _a = ((uint)x6), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2e58 cmp w6, #0x40
+        if (z) { ulong _a = x15, _b = x12, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c2e5c ccmp x15, x12, #0, eq
+        x12 = (uint)(0x40U); // 71007c2e60 mov w12, #0x40
+        if (z) { uint _a = ((uint)x20), _b = ((uint)x12), _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c2e64 ccmp w20, w12, #0, eq
+        if (z) { ulong _a = x2, _b = x11, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c2e68 ccmp x2, x11, #0, eq
+        if (z) { uint _a = ((uint)x24), _b = ((uint)x12), _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c2e6c ccmp w24, w12, #0, eq
+        if (z) { ulong _a = x8, _b = x10, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c2e70 ccmp x8, x10, #0, eq
+        if (z) { uint _a = ((uint)x25), _b = ((uint)x12), _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c2e74 ccmp w25, w12, #0, eq
+        if (z) { ulong _a = x9, _b = 0x6UL, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } else { n = false; z = false; c = false; v = false; } // 71007c2e78 ccmp x9, #6, #0, eq
+        x0 = (ulong)(z ? x27 : x0); // 71007c2e7c csel x0, x27, x0, eq
+        L_71007c2e80: _ea = (sp + 0x80UL); x20 = (ulong)(*(ulong*)_ea); x19 = (ulong)(*(ulong*)(_ea + 8)); // 71007c2e80 ldp x20, x19, [sp, #0x80]
+        _ea = (sp + 0x70UL); x22 = (ulong)(*(ulong*)_ea); x21 = (ulong)(*(ulong*)(_ea + 8)); // 71007c2e84 ldp x22, x21, [sp, #0x70]
+        _ea = (sp + 0x60UL); x24 = (ulong)(*(ulong*)_ea); x23 = (ulong)(*(ulong*)(_ea + 8)); // 71007c2e88 ldp x24, x23, [sp, #0x60]
+        _ea = (sp + 0x50UL); x26 = (ulong)(*(ulong*)_ea); x25 = (ulong)(*(ulong*)(_ea + 8)); // 71007c2e8c ldp x26, x25, [sp, #0x50]
+        _ea = (sp + 0x40UL); x28 = (ulong)(*(ulong*)_ea); x27 = (ulong)(*(ulong*)(_ea + 8)); // 71007c2e90 ldp x28, x27, [sp, #0x40]
+        _ea = (sp + 0x30UL); x29 = (ulong)(*(ulong*)_ea); x30 = (ulong)(*(ulong*)(_ea + 8)); // 71007c2e94 ldp x29, x30, [sp, #0x30]
+        sp = (ulong)(unchecked(sp + 0x90UL)); // 71007c2e98 add sp, sp, #0x90
+        goto Ret; // 71007c2e9c ret 
+        L_71007c2ea0: { uint _a = ((uint)x6), _b = 0x3fU, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2ea0 cmp w6, #0x3f
+        if ((c && !z)) goto L_71007c2e58; // 71007c2ea4 b.hi #0x71007c2e58
+        _ea = (x13 + 0x2UL); x13 = (uint)(*(byte*)_ea); // 71007c2ea8 ldrb w13, [x13, #2]
+        x14 = (uint)(0x40U); // 71007c2eac mov w14, #0x40
+        x13 = (uint)(unchecked(((uint)x6) + ((uint)x13))); // 71007c2eb0 add w13, w6, w13
+        { uint _a = ((uint)x13), _b = 0x40U, _r = unchecked(_a - _b); n = (int)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 31) != 0; _t = _r; } // 71007c2eb4 cmp w13, #0x40
+        x6 = (uint)(!c ? ((uint)x13) : ((uint)x14)); // 71007c2eb8 csel w6, w13, w14, lo
+        goto L_71007c2e58; // 71007c2ebc b #0x71007c2e58
+        L_71007c2ec0: x15 = (uint)(0x3U); // 71007c2ec0 mov w15, #3
+        goto L_71007c1e88; // 71007c2ec4 b #0x71007c1e88
+        L_71007c2ec8: x0 = (uint)(0x3U); // 71007c2ec8 mov w0, #3
+        goto L_71007c1eb4; // 71007c2ecc b #0x71007c1eb4
+        L_71007c2ed0: x21 = (uint)(0x3U); // 71007c2ed0 mov w21, #3
+        goto L_71007c1ee0; // 71007c2ed4 b #0x71007c1ee0
+        L_71007c2ed8: x19 = (uint)(0x3U); // 71007c2ed8 mov w19, #3
+        goto L_71007c1f0c; // 71007c2edc b #0x71007c1f0c
+        L_71021cc970: sp = (ulong)(sp - 0x60UL); *(ulong*)(sp) = (ulong)x29; *(ulong*)((sp) + 8) = (ulong)x30; // 71021cc970 stp x29, x30, [sp, #-0x60]!
         _ea = (sp + 0x10UL); *(ulong*)_ea = (ulong)x28; *(ulong*)(_ea + 8) = (ulong)x27; // 71021cc974 stp x28, x27, [sp, #0x10]
         x29 = (ulong)(sp); // 71021cc978 mov x29, sp
         _ea = (sp + 0x20UL); *(ulong*)_ea = (ulong)x26; *(ulong*)(_ea + 8) = (ulong)x25; // 71021cc97c stp x26, x25, [sp, #0x20]
@@ -37180,7 +41579,7 @@ internal sealed unsafe partial class McMachine
         x2 = (ulong)(unchecked(sp + 0x10cUL)); // 71021cca28 add x2, sp, #0x10c
         x3 = (ulong)(x27); // 71021cca2c mov x3, x27
         x4 = (ulong)(x26); // 71021cca30 mov x4, x26
-        x30 = 0x71021cca38UL; R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[5] = x5; R[6] = x6; R[8] = x8; R[9] = x9; R[10] = x10; R[11] = x11; R[12] = x12; R[13] = x13; R[14] = x14; R[15] = x15; R[16] = x16; R[17] = x17; R[18] = x18; R[19] = x19; R[20] = x20; R[21] = x21; R[22] = x22; R[23] = x23; R[24] = x24; R[25] = x25; R[26] = x26; R[27] = x27; R[28] = x28; R[29] = x29; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v); F_71007bf4d0(R); sp = R[31]; x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x5 = R[5]; x6 = R[6]; x8 = R[8]; x9 = R[9]; x10 = R[10]; x11 = R[11]; x12 = R[12]; x13 = R[13]; x14 = R[14]; x15 = R[15]; x16 = R[16]; x17 = R[17]; x18 = R[18]; x19 = R[19]; x20 = R[20]; x21 = R[21]; x22 = R[22]; x23 = R[23]; x24 = R[24]; x25 = R[25]; x26 = R[26]; x27 = R[27]; x28 = R[28]; x29 = R[29]; x30 = R[30]; A64.UnpackNzcv(R[96], out n, out z, out c, out v); // 71021cca34 bl #0x71007bf4d0
+        x30 = 0x71021cca38UL; R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[5] = x5; R[6] = x6; R[7] = x7; R[8] = x8; R[9] = x9; R[10] = x10; R[11] = x11; R[12] = x12; R[13] = x13; R[14] = x14; R[15] = x15; R[16] = x16; R[17] = x17; R[18] = x18; R[19] = x19; R[20] = x20; R[21] = x21; R[22] = x22; R[23] = x23; R[24] = x24; R[25] = x25; R[26] = x26; R[27] = x27; R[28] = x28; R[29] = x29; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v); F_71007bf4d0(R); sp = R[31]; x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x5 = R[5]; x6 = R[6]; x7 = R[7]; x8 = R[8]; x9 = R[9]; x10 = R[10]; x11 = R[11]; x12 = R[12]; x13 = R[13]; x14 = R[14]; x15 = R[15]; x16 = R[16]; x17 = R[17]; x18 = R[18]; x19 = R[19]; x20 = R[20]; x21 = R[21]; x22 = R[22]; x23 = R[23]; x24 = R[24]; x25 = R[25]; x26 = R[26]; x27 = R[27]; x28 = R[28]; x29 = R[29]; x30 = R[30]; A64.UnpackNzcv(R[96], out n, out z, out c, out v); // 71021cca34 bl #0x71007bf4d0
         { ulong _a = x0, _b = 0x78UL, _r = unchecked(_a + _b); n = (long)_r < 0; z = _r == 0; c = _r < _a; v = ((~(_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71021cca38 cmn x0, #0x78
         if ((c && !z)) goto L_71021ccbcc; // 71021cca3c b.hi #0x71021ccbcc
         _ea = (sp + 0x10cUL); x10 = (uint)(*(uint*)_ea); // 71021cca40 ldr w10, [sp, #0x10c]
@@ -37383,7 +41782,7 @@ internal sealed unsafe partial class McMachine
         x4 = (ulong)(unchecked(sp + 0x4UL)); // 71021ccd54 add x4, sp, #4
         x0 = (ulong)(x25); // 71021ccd58 mov x0, x25
         x1 = (uint)(0xffU); // 71021ccd5c mov w1, #0xff
-        x30 = 0x71021ccd64UL; R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[5] = x5; R[6] = x6; R[8] = x8; R[9] = x9; R[10] = x10; R[11] = x11; R[12] = x12; R[13] = x13; R[14] = x14; R[15] = x15; R[16] = x16; R[17] = x17; R[18] = x18; R[19] = x19; R[20] = x20; R[21] = x21; R[22] = x22; R[23] = x23; R[24] = x24; R[25] = x25; R[26] = x26; R[27] = x27; R[28] = x28; R[29] = x29; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v); F_71007c09f0(R); sp = R[31]; x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x5 = R[5]; x6 = R[6]; x8 = R[8]; x9 = R[9]; x10 = R[10]; x11 = R[11]; x12 = R[12]; x13 = R[13]; x14 = R[14]; x15 = R[15]; x16 = R[16]; x17 = R[17]; x18 = R[18]; x19 = R[19]; x20 = R[20]; x21 = R[21]; x22 = R[22]; x23 = R[23]; x24 = R[24]; x25 = R[25]; x26 = R[26]; x27 = R[27]; x28 = R[28]; x29 = R[29]; x30 = R[30]; A64.UnpackNzcv(R[96], out n, out z, out c, out v); // 71021ccd60 bl #0x71007c09f0
+        x30 = 0x71021ccd64UL; R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[5] = x5; R[6] = x6; R[7] = x7; R[8] = x8; R[9] = x9; R[10] = x10; R[11] = x11; R[12] = x12; R[13] = x13; R[14] = x14; R[15] = x15; R[16] = x16; R[17] = x17; R[18] = x18; R[19] = x19; R[20] = x20; R[21] = x21; R[22] = x22; R[23] = x23; R[24] = x24; R[25] = x25; R[26] = x26; R[27] = x27; R[28] = x28; R[29] = x29; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v); F_71007c09f0(R); sp = R[31]; x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x5 = R[5]; x6 = R[6]; x7 = R[7]; x8 = R[8]; x9 = R[9]; x10 = R[10]; x11 = R[11]; x12 = R[12]; x13 = R[13]; x14 = R[14]; x15 = R[15]; x16 = R[16]; x17 = R[17]; x18 = R[18]; x19 = R[19]; x20 = R[20]; x21 = R[21]; x22 = R[22]; x23 = R[23]; x24 = R[24]; x25 = R[25]; x26 = R[26]; x27 = R[27]; x28 = R[28]; x29 = R[29]; x30 = R[30]; A64.UnpackNzcv(R[96], out n, out z, out c, out v); // 71021ccd60 bl #0x71007c09f0
         goto L_71021ccbcc; // 71021ccd64 b #0x71021ccbcc
         L_71021ccd68: x12 = (ulong)(0UL); // 71021ccd68 mov x12, xzr
         x11 = (uint)(0U); // 71021ccd6c mov w11, wzr
@@ -37445,13 +41844,13 @@ internal sealed unsafe partial class McMachine
         _ea = (sp + 0x20UL); x26 = (ulong)(*(ulong*)_ea); x25 = (ulong)(*(ulong*)(_ea + 8)); // 71021cce4c ldp x26, x25, [sp, #0x20]
         _ea = (sp + 0x10UL); x28 = (ulong)(*(ulong*)_ea); x27 = (ulong)(*(ulong*)(_ea + 8)); // 71021cce50 ldp x28, x27, [sp, #0x10]
         _ea = sp; x29 = (ulong)(*(ulong*)_ea); x30 = (ulong)(*(ulong*)(_ea + 8)); sp = (ulong)(sp + 0x60UL); // 71021cce54 ldp x29, x30, [sp], #0x60
-        R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[5] = x5; R[6] = x6; R[8] = x8; R[9] = x9; R[10] = x10; R[11] = x11; R[12] = x12; R[13] = x13; R[14] = x14; R[15] = x15; R[16] = x16; R[17] = x17; R[18] = x18; R[19] = x19; R[20] = x20; R[21] = x21; R[22] = x22; R[23] = x23; R[24] = x24; R[25] = x25; R[26] = x26; R[27] = x27; R[28] = x28; R[29] = x29; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v); F_71007bfd30(R); return; // 71021cce58 b #0x71007bfd30
+        goto L_71007bfd30; // 71021cce58 b #0x71007bfd30
         L_71021cce5c: x0 = (ulong)(x19); // 71021cce5c mov x0, x19
         x1 = (ulong)(x23); // 71021cce60 mov x1, x23
         x2 = (ulong)(x21); // 71021cce64 mov x2, x21
         x3 = (ulong)(x24); // 71021cce68 mov x3, x24
         x4 = (ulong)(x6); // 71021cce6c mov x4, x6
-        x30 = 0x71021cce74UL; R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[5] = x5; R[6] = x6; R[8] = x8; R[9] = x9; R[10] = x10; R[11] = x11; R[12] = x12; R[13] = x13; R[14] = x14; R[15] = x15; R[16] = x16; R[17] = x17; R[18] = x18; R[19] = x19; R[20] = x20; R[21] = x21; R[22] = x22; R[23] = x23; R[24] = x24; R[25] = x25; R[26] = x26; R[27] = x27; R[28] = x28; R[29] = x29; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v); F_71007c18c0(R); sp = R[31]; x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x5 = R[5]; x6 = R[6]; x8 = R[8]; x9 = R[9]; x10 = R[10]; x11 = R[11]; x12 = R[12]; x13 = R[13]; x14 = R[14]; x15 = R[15]; x16 = R[16]; x17 = R[17]; x18 = R[18]; x19 = R[19]; x20 = R[20]; x21 = R[21]; x22 = R[22]; x23 = R[23]; x24 = R[24]; x25 = R[25]; x26 = R[26]; x27 = R[27]; x28 = R[28]; x29 = R[29]; x30 = R[30]; A64.UnpackNzcv(R[96], out n, out z, out c, out v); // 71021cce70 bl #0x71007c18c0
+        x30 = 0x71021cce74UL; R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[5] = x5; R[6] = x6; R[7] = x7; R[8] = x8; R[9] = x9; R[10] = x10; R[11] = x11; R[12] = x12; R[13] = x13; R[14] = x14; R[15] = x15; R[16] = x16; R[17] = x17; R[18] = x18; R[19] = x19; R[20] = x20; R[21] = x21; R[22] = x22; R[23] = x23; R[24] = x24; R[25] = x25; R[26] = x26; R[27] = x27; R[28] = x28; R[29] = x29; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v); F_71007c18c0(R); sp = R[31]; x0 = R[0]; x1 = R[1]; x2 = R[2]; x3 = R[3]; x4 = R[4]; x5 = R[5]; x6 = R[6]; x7 = R[7]; x8 = R[8]; x9 = R[9]; x10 = R[10]; x11 = R[11]; x12 = R[12]; x13 = R[13]; x14 = R[14]; x15 = R[15]; x16 = R[16]; x17 = R[17]; x18 = R[18]; x19 = R[19]; x20 = R[20]; x21 = R[21]; x22 = R[22]; x23 = R[23]; x24 = R[24]; x25 = R[25]; x26 = R[26]; x27 = R[27]; x28 = R[28]; x29 = R[29]; x30 = R[30]; A64.UnpackNzcv(R[96], out n, out z, out c, out v); // 71021cce70 bl #0x71007c18c0
         x8 = (ulong)(x0); // 71021cce74 mov x8, x0
         { ulong _a = x0, _b = 0x78UL, _r = unchecked(_a + _b); n = (long)_r < 0; z = _r == 0; c = _r < _a; v = ((~(_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71021cce78 cmn x0, #0x78
         if ((c && !z)) goto L_71021ccce8; // 71021cce7c b.hi #0x71021ccce8
@@ -37469,7 +41868,7 @@ internal sealed unsafe partial class McMachine
         _ea = (sp + 0x20UL); x26 = (ulong)(*(ulong*)_ea); x25 = (ulong)(*(ulong*)(_ea + 8)); // 71021cceac ldp x26, x25, [sp, #0x20]
         _ea = (sp + 0x10UL); x28 = (ulong)(*(ulong*)_ea); x27 = (ulong)(*(ulong*)(_ea + 8)); // 71021cceb0 ldp x28, x27, [sp, #0x10]
         _ea = sp; x29 = (ulong)(*(ulong*)_ea); x30 = (ulong)(*(ulong*)(_ea + 8)); sp = (ulong)(sp + 0x60UL); // 71021cceb4 ldp x29, x30, [sp], #0x60
-        R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[5] = x5; R[6] = x6; R[8] = x8; R[9] = x9; R[10] = x10; R[11] = x11; R[12] = x12; R[13] = x13; R[14] = x14; R[15] = x15; R[16] = x16; R[17] = x17; R[18] = x18; R[19] = x19; R[20] = x20; R[21] = x21; R[22] = x22; R[23] = x23; R[24] = x24; R[25] = x25; R[26] = x26; R[27] = x27; R[28] = x28; R[29] = x29; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v); F_71007c1d60(R); return; // 71021cceb8 b #0x71007c1d60
+        goto L_71007c1d60; // 71021cceb8 b #0x71007c1d60
         L_71021ccebc: x8 = (ulong)(unchecked(x26 - 0x7eUL)); // 71021ccebc sub x8, x26, #0x7e
         x8 = (ulong)((x8 >> 1)); // 71021ccec0 lsr x8, x8, #1
         { ulong _a = x8, _b = x21, _r = unchecked(_a - _b); n = (long)_r < 0; z = _r == 0; c = _a >= _b; v = (((_a ^ _b) & (_a ^ _r)) >> 63) != 0; _t = _r; } // 71021ccec4 cmp x8, x21
@@ -37521,7 +41920,7 @@ internal sealed unsafe partial class McMachine
         L_71021ccf7c: x0 = (ulong)(0xffffffffffffffd2UL); // 71021ccf7c mov x0, #-0x2e
         goto L_71021ccbcc; // 71021ccf80 b #0x71021ccbcc
     Ret:
-        R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[5] = x5; R[6] = x6; R[8] = x8; R[9] = x9; R[10] = x10; R[11] = x11; R[12] = x12; R[13] = x13; R[14] = x14; R[15] = x15; R[16] = x16; R[17] = x17; R[18] = x18; R[19] = x19; R[20] = x20; R[21] = x21; R[22] = x22; R[23] = x23; R[24] = x24; R[25] = x25; R[26] = x26; R[27] = x27; R[28] = x28; R[29] = x29; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v);
+        R[31] = sp; R[0] = x0; R[1] = x1; R[2] = x2; R[3] = x3; R[4] = x4; R[5] = x5; R[6] = x6; R[7] = x7; R[8] = x8; R[9] = x9; R[10] = x10; R[11] = x11; R[12] = x12; R[13] = x13; R[14] = x14; R[15] = x15; R[16] = x16; R[17] = x17; R[18] = x18; R[19] = x19; R[20] = x20; R[21] = x21; R[22] = x22; R[23] = x23; R[24] = x24; R[25] = x25; R[26] = x26; R[27] = x27; R[28] = x28; R[29] = x29; R[30] = x30; R[96] = A64.PackNzcv(n, z, c, v);
     }
 
     /// <summary>Lifted from 0x71021ccf90 (57 instructions).</summary>

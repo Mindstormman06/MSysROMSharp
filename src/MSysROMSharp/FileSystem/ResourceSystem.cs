@@ -5,12 +5,15 @@ using MSysROMSharp.AI;
 using MSysROMSharp.Archive;
 using MSysROMSharp.Banc;
 using MSysROMSharp.Byml;
+using MSysROMSharp.Caves;
 using MSysROMSharp.Compression;
+using MSysROMSharp.Events;
 using MSysROMSharp.IO;
 using MSysROMSharp.Models;
 using MSysROMSharp.Physics;
 using MSysROMSharp.Param;
 using MSysROMSharp.Resource;
+using MSysROMSharp.Stats;
 using MSysROMSharp.Terrain;
 using MSysROMSharp.Textures;
 
@@ -110,7 +113,7 @@ public sealed class ResourceSystem
     public ResourceSystem(IFileDevice device, ResourceTypeTable? types = null, ResourceFactoryTable? factories = null)
     {
         Device = device;
-        Types = types ?? ResourceTypeTable.CreateEngineDefault();
+        Types = types ?? ResourceTypeTable.CreateGameDefault();
         Factories = factories ?? ResourceFactoryTable.CreateEngineDefault();
     }
 
@@ -529,6 +532,54 @@ public sealed class ResourceSystem
         if (TerrainImage.GetPath(scene, area, info) is not { } path || !Device.Exists(path)) return [];
         return TerrainImage.Read(area, info, Device.TryRead(path, out var file) ? file : throw new ResourceLoadException($"'{path}' can't be read"));
     }
+
+    /// <summary>A cave (.crbin): Cave/cave017/Cave_Akkala_0010/C.crbin. <see cref="RuntimePath.Cave"/> has the path for that of an actor.</summary>
+    public CaveFile LoadCave(string path, LoadOptions? options = null) => new(path, Load(path, options).Data);
+    /// <summary>A page of <see cref="CaveFile.Chunks"/>.</summary>
+    public CavePage LoadCaveChunk(CaveFile cave, CavePageInfo page) => LoadCavePage(cave, CavePage.GetChunkPath(cave, page));
+    /// <summary>A page of <see cref="CaveFile.Quads"/>.</summary>
+    public CavePage LoadCaveQuad(CaveFile cave, CavePageInfo page) => LoadCavePage(cave, CavePage.GetQuadPath(cave, page));
+    // tera's reader of files gives them as they are
+    private CavePage LoadCavePage(CaveFile cave, string path) =>
+        CavePage.Read(cave.Packing, Device.TryRead(path, out var file) ? file.Span : throw new ResourceNotFoundException(path, Device.Name));
+    /// <summary>The boxes that the inside of a cave is in: CaveBounding/MainField/006c1a8b9d0c2f11.vsts, named after the hash of the cave's actor.</summary>
+    public CaveBounding LoadCaveBounding(string path, LoadOptions? options = null) => new(Load(path, options).Data);
+
+    /// <summary>Where grass can grow in a scene: "MainField". <paramref name="worldSize"/>: how large the world is that cells are counted in.</summary>
+    public GrassStatsScene LoadGrassStats(string name, float worldSize = 10000) =>
+        new(name, GrassStatsScene.HasContext(name) ? Load(GrassStatsScene.GetContextPath(name)).Data : null, worldSize);
+    /// <summary>A part of it; null if there is none there.</summary>
+    public GrassStatsUnit? LoadGrassStatsUnit(GrassStatsScene scene, int x, int z) => scene.IsInGrid(x, z) && Exists(scene.GetUnitPath(x, z)) ? new(Load(scene.GetUnitPath(x, z)).Data) : null;
+
+    /// <summary>What is known of the space of a scene, from the name of its folder (<see cref="VolumeStatsWorld.GetName"/>). The surface is <see cref="VolumeStatsWorld.MainField"/>.</summary>
+    public VolumeStatsWorld LoadVolumeStats(string name) => new(name, Load(VolumeStatsWorld.GetContextPath(name)).Data);
+    /// <summary>A part of it; null if there is none there. <paramref name="partials"/>: the changes to the surface that have happened, from <see cref="LoadVolumeStatsPartials"/>.</summary>
+    public VolumeStatsUnit? LoadVolumeStatsUnit(VolumeStatsWorld world, int x, int z, IReadOnlyList<VolumeStatsPartial?>? partials = null) =>
+        world.IsInGrid(x, 0, z) && world.GetUnitPath(x, z, partials) is var path && Exists(path) ? new(world, x, z, Load(path).Data) : null;
+    /// <summary>The changes to the surface that there can be, by the story.</summary>
+    public IReadOnlyList<VolumeStatsPartial> LoadVolumeStatsPartials(GeneralFormatCache? cache = null) =>
+        [.. ((LoadGeneralFormat("VolumeStats/WorldParam/MainField.game__vstats__WorldParam.bgyml", null, cache ?? new(ChallengeDocuments)).Root.GetComposite("PartialList") as ParamList)?.Elements ?? []).Select(p =>
+            new VolumeStatsPartial(p.Read("GameData").Value as string ?? "", p.Read("IsDefaultOnly").Value is true, Int(p.Read("AreaMin")), Int(p.Read("AreaMax"))))];
+    private static Int3 Int(ByamlNode n) => new(Convert.ToInt32(n["X"]?.Value), Convert.ToInt32(n["Y"]?.Value), Convert.ToInt32(n["Z"]?.Value));
+
+    /// <summary>The settings of all events, and the names of their files.</summary>
+    public EventTable Events => LazyInitializer.EnsureInitialized(ref _events, ref _eventsLock, () => new EventTable(this));
+    private EventTable? _events;
+    private object? _eventsLock;
+
+    /// <summary>Loads a ".bfevfl" by its path. <see cref="EventTable.GetFilePath"/> makes it from the name of a flowchart or a timeline.</summary>
+    public EventFlowFile LoadEventFlow(string path, LoadOptions? options = null) => new(Load(path, options).Data);
+
+    /// <summary>
+    /// The flowcharts of an event of the type <see cref="EventFileType.Flowchart"/>. The game plays no event of which a file is missing; this throws a <see cref="ResourceNotFoundException"/> then.
+    /// </summary>
+    public FlowchartSet LoadEventFlowcharts(EventSetting setting) => new([.. setting.FlowchartNames.Select(n => LoadEventFlow(Events.GetFilePath(n)).Flowchart ?? throw new ResourceLoadException($"'{n}' has no flowchart"))]);
+
+    /// <summary>The timelines of an event of the type <see cref="EventFileType.Timeline"/>: its own, then those that go along with it. For a missing file see <see cref="LoadEventFlowcharts"/>.</summary>
+    public IReadOnlyList<Timeline> LoadEventTimelines(EventSetting setting) => [.. setting.TimelineNames.Select(n => LoadEventFlow(Events.GetFilePath(n)).Timeline ?? throw new ResourceLoadException($"'{n}' has no timeline"))];
+
+    /// <summary>Loads a ".cutinfo" (<see cref="EventSetting.CutInfoPath"/>).</summary>
+    public CutInfoFile LoadCutInfo(string path, LoadOptions? options = null) => new(Load(path, options).Data);
 
     /// <summary>A collision mesh (.bphsh).</summary>
     public ShapeFile LoadShape(string path, LoadOptions? options = null) => new(Load(path, options).Data);

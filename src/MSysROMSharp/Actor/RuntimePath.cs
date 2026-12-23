@@ -41,6 +41,20 @@ public static class RuntimePath
     }
 
     /// <summary>
+    /// <c>game::resource::FixResourcePath</c> (0x71008104e0), which the game puts in front of <see cref="Format"/>: a path that starts with "Cave/Data/" (or that after "/" or "Work/", not both) is that of a cave,
+    /// "Cave/cave017/&lt;the folders that follow&gt;/C.crbin". Everything else goes to <see cref="Format"/>.
+    /// </summary>
+    public static string Fix(string path, int maxLength = 255)
+    {
+        string p = path.StartsWith('/') ? path[1..] : path.StartsWith("Work/", StringComparison.Ordinal) ? path[5..] : path;
+        if (!p.StartsWith("Cave/Data/", StringComparison.Ordinal)) return Format(path, maxLength);
+        p = p[10..]; int end = p.LastIndexOf('/'); return Cut($"Cave/cave017/{(end < 0 ? p : p[..end])}/C.crbin", maxLength);
+    }
+
+    /// <summary>The file of a cave, from the path that its actor has (game::cave::CaveModule::createCave, 0x7100fd2bb8, and the loader after it). Empty: it has none.</summary>
+    public static string Cave(string path) => Fix(Cut(path, 255).Replace("MinusField_", "MinusField/", StringComparison.Ordinal));
+
+    /// <summary>
     /// The file that a name of the AI system stands for (engine::ai::AIControllerSet::initialize, 0x71007a3dc0): "AI/", the file name
     /// without folders and what follows the last dot, ".ainb". See <see cref="FileSystem.ResourceSystem.GetAIFilePath"/> for what comes after.
     /// </summary>

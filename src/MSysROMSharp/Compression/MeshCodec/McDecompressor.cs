@@ -94,14 +94,14 @@ internal static unsafe class McDecompressor
         if (fmshSize < 0x22) throw new ResourceLoadException("FMSH header truncated");
         uint workSize = *(uint*)(fmsh + 8);
         if (workSize > EngineWorkSize) throw new ResourceLoadException($"FMSH work size 0x{workSize:x} is larger than the engine's work buffer (0x{EngineWorkSize:x})");
-        CheckBlockChain(fmsh, fmshSize);
+        CheckBlockChain(fmsh, fmshSize, 0x22);
     }
 
     /// <summary>Walks the block sizes (readable without decoding) the way DecompressBlock (0x71010cb160) reads them.</summary>
-    private static void CheckBlockChain(byte* fmsh, long size)
+    /// <remarks><paramref name="pos"/>: where the first block is. The six bytes before it have its two sizes.</remarks>
+    internal static void CheckBlockChain(byte* fmsh, long size, long pos)
     {
-        long pos = 0x22;
-        uint block = (uint)(fmsh[0x1c] | fmsh[0x1d] << 8 | fmsh[0x1e] << 16) + (uint)(fmsh[0x1f] | fmsh[0x20] << 8 | fmsh[0x21] << 16);
+        byte* h = fmsh + pos - 6; uint block = (uint)(h[0] | h[1] << 8 | h[2] << 16) + (uint)(h[3] | h[4] << 8 | h[5] << 16);
         while (block != 0)
         {
             // the exe treats a next-block size with bit 31 set as an error code and stops

@@ -27,12 +27,16 @@ For `.szs` (Yaz0; TotK has the decoder but no such file):
   assembly routine `decodeSZSNxAsm64_` (0x710225b7cc), larger ones the thread body 0x710225bf34 with its state machine 0x710225b47c;
 - 0x7100880584, `sead::GetSzsDecompressedSize`.
 
+For the pages of caves (`.chunk`):
+
+- 0x7100f8c320, `game::cave::DecompressMeshCodec`: nn::mc without the header of a `.mc` file.
+
 This folder holds the generator, the reference oracle and the differential fuzzers.
 
 | file | what it does |
 |---|---|
 | `nso2bin.py` | unpacks `exefs/main` (NSO, lz4) and applies its relocations at base 0x7100000000 → `<prefix>.bin`, `<prefix>.imports.json` |
-| `lift.py` | discovers every function reachable from those entry points, resolves jump tables and `blr` tables from the exe, and writes one C# method per function (269 functions) |
+| `lift.py` | discovers every function reachable from those entry points, resolves jump tables and `blr` tables from the exe, and writes one C# method per function (270 functions) |
 | `mcref.py` | runs the exe's own decoding of every `.bfres.mc` under Unicorn, file in and buffer out, and writes `path sha256` lines. Files larger than one read chunk (0x6fff8 bytes) also go through the exe's second path, the worker thread 0x71010caa2c, and both must agree |
 | `mcframes.py` | the same for the outside of the file: builds packages with every kind of zstd frame, broken frames and broken headers |
 | `mcfuzz.py` | builds FMSH blocks for the paths no romfs file uses, runs them through the exe under Unicorn, and writes cases with the exe's result code and output hash |
