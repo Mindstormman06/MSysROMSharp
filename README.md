@@ -18,8 +18,9 @@ A C# (.NET 10) library that reads Module System romfs files accurately to the ac
 | `Models/` | `ModelFile` (`.bfres`): models (bones, shapes, vertices, materials), their animations with the values at any frame, and cameras; see `tools/ModelFiles` |
 | `Banc/` | `BancFile` (`.bcett.byml`, a map: its actors with their places, links, rails, AI groups and what they stand on, as the game has them after loading), `BancScene` (which map files a scene loads, at the start and around a position), `BancPath`; see `tools/BancFiles` |
 | `Physics/` | `ShapeFile` (`.bphsh`, collision meshes with their triangles), `StaticCompoundFile` (`.bphsc`, the baked ground of a map, with the shapes and the bodies that the game makes of it and its water), `NavMeshFile` (`.bphnm`), `ClothFile` (`.bphcl`), `HelperBoneFile` (`.bphhb`), and `HavokFile` (the Havok data in them: every object and member, by the types that the exe has); see `tools/PhysicsFiles` |
+| `Textures/` | `TextureFile` (`.txtg`), `TextureArchive` (`.bntx`), `Texture` (size, format and memory as the game gives them to the graphics chip, and each image row by row); see `tools/TextureFiles` |
 | `FileSystem/` | `ResourceSystem` (the load pipeline, checked against the exe by `tools/LoadCases`; also the address tables and the pack of global AI files), `RomfsDevice` (layered romfs), `ArchiveDevice`, `LoadedResource` |
-| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump`, `--actor-info`, `--banc`, `--banc-cases`, `--banc-scenes`, `--banc-functions`, `--banc-text`, `--physics`, `--physics-cases`, `--physics-text`, `--physics-dump` modes too) |
+| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump`, `--actor-info`, `--banc`, `--banc-cases`, `--banc-scenes`, `--banc-functions`, `--banc-text`, `--physics`, `--physics-cases`, `--physics-text`, `--physics-dump`, `--textures`, `--texture-cases` modes too) |
 
 The library has no package dependencies.
 
@@ -65,6 +66,10 @@ foreach (var m in ground.ExternalMeshes)
 foreach (var b in ground.RigidBodies) Console.WriteLine($"{b.Name} {b.Kind} {b.Index} {b.Transform.Translation}");   // the bodies the game makes: b.Index counts in ground.Bodies, .WaterBoxShapes, …
 var nav   = sys.LoadNavMesh("Phive/NavMesh/Dungeon121.Nin_NX_NVN.bphnm");
 var faces = nav.NavMesh!.Value["faces"];                              // Havok objects by member name: .Count, [i], .Elements, .Target for a pointer, .Span<T>() for plain data
+
+var texture = sys.LoadTexture("Armor_116_Belt_B_Alb");                // by name, as a material asks for it; sys.LoadTextures("UI/….bntx") for the pictures of menus
+var chip    = texture!.Memory;                                        // as the graphics chip reads it, in texture.Format
+var image   = texture.ReadTexels(layer: 0, level: 0);                 // one image row by row, still in that format
 ```
 
 ## Where a file is looked up
@@ -77,4 +82,19 @@ AI files come from the pack of global AI files first (`ResourceSystem.GlobalAI`)
 
 ## What it does not read
 
-Textures (`.txtg`), shaders (`.bfsha`) and effect and sound links (`.belnk`) are found and loaded, with the size the game reserves for them, but what is in them is not read. The limits of each part are in the README of its folder in `tools/`.
+These files are found and loaded, with the size the game reserves for them, but what is in them is not read:
+
+| What | Files |
+|---|---|
+| Terrain | `.ta`, `.tscb` (`TerrainArc/`) |
+| Caves | `.crbin`, `.chunk`, `.quad`, and one `.rar` (`Cave/`), `.vsts` (`CaveBounding/`, `GrassStats/`, `VolumeStats/`) |
+| Events | `.bfevfl` (their flow), `.cutinfo` |
+| Text | the messages in `Mals/`, fonts (`.bfarc`) |
+| Menus | the layouts in `.blarc` (their textures are read), `.bhtmp` (heights of the map) |
+| Shaders | `.bfsha`, and the shader archives in `Lib/` and `Shader/` |
+| Effects | the files in `Effect/`, `.belnk` (effect links) |
+| Sound | the samples of `.bwav` are not decoded; `.bslnk` (sound links), `.baatarc`, `.bagst` |
+| Light and what is visible | `.bcul`, and what is in the archives `.bkres` (baked light) and `.genvb` (`SarcArchive` opens them) |
+| Other | rumble (`Rumble/`), `.bstar` (lists for loading ahead), `.blwp` (`Forest/`), `.beco` (`Ecosystem/`), `.dpi`, `.cai` (`Game/`), `.wbr` (`Effect/`) |
+
+Films and pictures in common formats (`.webm`, `.png`, `.jpg`) are for other libraries. The limits of each part are in the README of its folder in `tools/`.

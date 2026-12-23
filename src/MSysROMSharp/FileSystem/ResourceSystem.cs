@@ -11,6 +11,7 @@ using MSysROMSharp.Models;
 using MSysROMSharp.Physics;
 using MSysROMSharp.Param;
 using MSysROMSharp.Resource;
+using MSysROMSharp.Textures;
 
 namespace MSysROMSharp.FileSystem;
 
@@ -493,6 +494,26 @@ public sealed class ResourceSystem
         return new ModelFile(data, ModelFile.NeedsExternalStrings(data.Span) ? LazyInitializer.EnsureInitialized(ref _externalStrings, () => Load(ModelFile.ExternalStringPath)).Data : default);
     }
     private LoadedResource? _externalStrings;
+
+    /// <summary>
+    /// The texture with a name, as models and effects ask for it (game::gfx::TexToGoMgr::loadTexture, 0x7100865d84): TexToGo/NAME.txtg, or TexToGo/NAME.bntx if
+    /// there is none. For a .txtg that can't be used the game asks for Tex/NAME.bntx, a folder it does not have. Null: the game goes without.
+    /// </summary>
+    /// <remarks>The textures for a material's ground come with a table, a parameter file: System/GameGraphics/TextureUserData/NAME.game__gfx__TextureUserData.bgyml.</remarks>
+    public Texture? LoadTexture(string name)
+    {
+        string path;
+        if (Exists($"TexToGo/{name}.txtg"))
+        {
+            var data = Load($"TexToGo/{name}.txtg").Data;
+            try { return TextureFile.Read(name, data); }
+            catch (UnusableTextureException) { path = $"Tex/{name}.bntx"; }
+        }
+        else path = $"TexToGo/{name}.bntx";
+        return Exists(path) && LoadTextures(path).Textures is [var first, ..] ? first : null;
+    }
+    /// <summary>The textures of a .bntx file: pictures of menus (UI/Tex, UI/Map), some of TexToGo, and timg/__Combined.bntx in the layout archives.</summary>
+    public TextureArchive LoadTextures(string path, LoadOptions? options = null) => new(Load(path, options).Data);
 
     /// <summary>A collision mesh (.bphsh).</summary>
     public ShapeFile LoadShape(string path, LoadOptions? options = null) => new(Load(path, options).Data);

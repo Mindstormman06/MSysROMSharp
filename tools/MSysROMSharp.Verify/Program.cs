@@ -49,6 +49,8 @@ if (args.Length > 0 && args[0] == "--physics") return PhysicsCheck.Run(args);
 if (args.Length > 0 && args[0] == "--physics-cases") return PhysicsCheck.Cases(args);
 if (args.Length > 0 && args[0] == "--physics-text") return PhysicsCheck.Print(args);
 if (args.Length > 0 && args[0] == "--physics-dump") return PhysicsCheck.Dump(args);
+if (args.Length > 0 && args[0] == "--textures") return TextureCheck.Run(args);
+if (args.Length > 0 && args[0] == "--texture-cases") return TextureCheck.Cases(args);
 if (args.Length > 0 && args[0] == "--model-cases") return ModelCheck.Cases(args);
 if (args.Length > 0 && args[0] == "--model-text") return ModelCheck.Print(args);
 if (args.Length > 0 && args[0] == "--model-dump") return ModelCheck.Dump(args);
