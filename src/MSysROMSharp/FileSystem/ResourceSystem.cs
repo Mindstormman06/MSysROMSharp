@@ -11,6 +11,7 @@ using MSysROMSharp.Models;
 using MSysROMSharp.Physics;
 using MSysROMSharp.Param;
 using MSysROMSharp.Resource;
+using MSysROMSharp.Terrain;
 using MSysROMSharp.Textures;
 
 namespace MSysROMSharp.FileSystem;
@@ -514,6 +515,20 @@ public sealed class ResourceSystem
     }
     /// <summary>The textures of a .bntx file: pictures of menus (UI/Tex, UI/Map), some of TexToGo, and timg/__Combined.bntx in the layout archives.</summary>
     public TextureArchive LoadTextures(string path, LoadOptions? options = null) => new(Load(path, options).Data);
+
+    /// <summary>The ground of a place (.tscb): TerrainArc/MainField.tscb.</summary>
+    public TerrainScene LoadTerrainScene(string path, LoadOptions? options = null) => new(path, Load(path, options).Data);
+    /// <summary>
+    /// An image of an area of the ground, with those that share its file (tera::ImageResourceMgr::loadResource, 0x7100c235a4): the game keeps them all. Empty if
+    /// the area does not have the image, there are no files of the kind (<see cref="TerrainImageInfo.HasFiles"/>), or this one is missing; the game then fills
+    /// the image with <see cref="TerrainImageInfo.ClearColor"/>.
+    /// </summary>
+    public IReadOnlyList<TerrainImage> LoadTerrainImages(TerrainScene scene, TerrainArea area, TerrainImageInfo info)
+    {
+        // the game's reader for these gives the file as it is; the terrain library unpacks it, without a dictionary
+        if (TerrainImage.GetPath(scene, area, info) is not { } path || !Device.Exists(path)) return [];
+        return TerrainImage.Read(area, info, Device.TryRead(path, out var file) ? file : throw new ResourceLoadException($"'{path}' can't be read"));
+    }
 
     /// <summary>A collision mesh (.bphsh).</summary>
     public ShapeFile LoadShape(string path, LoadOptions? options = null) => new(Load(path, options).Data);

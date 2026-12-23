@@ -33,6 +33,16 @@ internal readonly struct TextureLayout
         else { int h = Rows(height); h += h >> 1; _blockHeight = h > 127 ? 4 : h > 63 ? 3 : h > 31 ? 2 : h > 15 ? 1 : 0; }
     }
 
+    /// <summary>
+    /// How the driver lays out an image that is to be small (the flag MINIMAL_LAYOUT of nvnTextureBuilderSetFlags, 0x442af0): in memory blocks one unit high,
+    /// but as always if that takes no more.
+    /// </summary>
+    public static TextureLayout Smallest(TextureFormatInfo format, int width, int height, int levels, out long size, out int blockHeight)
+    {
+        TextureLayout usual = new(format, width, height, 0, null), low = new(format, width, height, 0, 0); size = low.LayerSize(levels, false);
+        var best = usual.LayerSize(levels, false) == size ? usual : low; blockHeight = best._blockHeight; return best;
+    }
+
     private int Rows(int height) => (int)(((long)height + _format.BlockHeight - 1) / _format.BlockHeight);
 
     /// <summary>A memory block no larger than the image needs: halved while half of it is enough.</summary>

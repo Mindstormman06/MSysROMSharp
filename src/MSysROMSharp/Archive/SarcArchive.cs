@@ -52,7 +52,7 @@ public sealed class SarcArchive
 
         int sfat = headerSize;
         if (!s.Slice(sfat, 4).SequenceEqual("SFAT"u8) || Endian.U16(s, sfat + 4, be) != 0xC)
-            throw new ResourceLoadException("bad SFAT block");
+            throw Endian.U16(s, sfat + 6, be) == 0 ? new NamesException("bad SFAT block", []) : new ResourceLoadException("bad SFAT block");
         ushort nodeWord = Endian.U16(s, sfat + 6, be);
         if ((nodeWord >> 14 & 3) != 0) throw new ResourceLoadException("SFAT node count has reserved bits set");
         int nodeCount = nodeWord;
@@ -60,11 +60,18 @@ public sealed class SarcArchive
         int nodes = sfat + 0xC; // header size of SFAT is 0xC
 
         int sfnt = nodes + nodeCount * 0x10;
-        if (!s.Slice(sfnt, 4).SequenceEqual("SFNT"u8) || Endian.U16(s, sfnt + 4, be) != 8)
-            throw new ResourceLoadException("bad SFNT block");
+        if (sfnt + 6 > s.Length || !s.Slice(sfnt, 4).SequenceEqual("SFNT"u8) || Endian.U16(s, sfnt + 4, be) != 8)
+            throw new NamesException("bad SFNT block", Nameless(s));
         _nameTable = sfnt + 8;
         _dataOffset = (int)Endian.U32(s, 0xC, be);
-        if (_nameTable > _dataOffset) throw new ResourceLoadException("SFNT starts past the data offset");
+        if (_dataOffset < 0) throw new ResourceLoadException("the data offset is outside of the SARC");
+        if (_nameTable > _dataOffset) throw new NamesException("SFNT starts past the data offset", Nameless(s));
+
+        uint[] Nameless(ReadOnlySpan<byte> d)
+        {
+            var hashes = new List<uint>(); for (int i = 0; i < nodeCount && nodes + i * 0x10 + 8 <= d.Length; i++) if (Endian.U32(d, nodes + i * 0x10 + 4, be) == 0) hashes.Add(Endian.U32(d, nodes + i * 0x10, be));
+            return hashes.ToArray();
+        }
 
         _entries = new Entry[nodeCount];
         for (int i = 0; i < nodeCount; i++)
@@ -152,6 +159,26 @@ public sealed class SarcArchive
         file = _data.Slice(_dataOffset + e.DataStart, e.DataEnd - e.DataStart);
         return true;
     }
+
+    /// <summary>
+    /// The name of a file as a listing of the archive gives it (readDirectoryImpl_, 0x71022290a0): its hash if it has none, and nothing if the name is past the
+    /// place of the data (which the exe compares without the step of four that names have).
+    /// </summary>
+    internal ReadOnlySpan<byte> ListedName(Entry e)
+    {
+        uint at = e.Attributes & 0xFFFFFF; if (e.Attributes == 0) return Encoding.ASCII.GetBytes(e.Hash.ToString("x8")); if ((uint)_dataOffset < _nameTable + at) return default;
+        var s = _data.Span[(int)Math.Min(_nameTable + 4 * at, _data.Length)..]; int end = s.IndexOf((byte)0); return end >= 0 ? s[..end] : throw new ResourceLoadException("a name of the SARC has no end");
+    }
+
+    /// <summary>The archive has no names, or no files: 0x7102a46758 turns it down, but knows its files already, and a listing goes on with empty names.</summary>
+    internal sealed class NamesException(string message, uint[] nameless) : ResourceLoadException(message)
+    {
+        /// <summary>Those files that a listing names by their hash. The exe stops when one is read.</summary>
+        internal readonly uint[] Nameless = nameless;
+    }
+
+    /// <summary>All there is from the start of a file on, for what does not look at the file's size.</summary>
+    internal ReadOnlyMemory<byte> From(Entry e) => _dataOffset + (long)(uint)e.DataStart is var at && at <= _data.Length ? _data[(int)at..] : default;
 
     public bool TryGetFile(string path, out ReadOnlyMemory<byte> file) => TryGetFile(ConvertPathToEntryId(path), out file);
 
