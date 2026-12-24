@@ -7,6 +7,9 @@ using MSysROMSharp.Banc;
 using MSysROMSharp.Byml;
 using MSysROMSharp.Caves;
 using MSysROMSharp.Compression;
+using MSysROMSharp.Culling;
+using MSysROMSharp.Ecosystem;
+using MSysROMSharp.Forest;
 using MSysROMSharp.Effects;
 using MSysROMSharp.Events;
 using MSysROMSharp.Fonts;
@@ -594,6 +597,32 @@ public sealed class ResourceSystem
 
     /// <summary>The timelines of an event of the type <see cref="EventFileType.Timeline"/>: its own, then those that go along with it. For a missing file see <see cref="LoadEventFlowcharts"/>.</summary>
     public IReadOnlyList<Timeline> LoadEventTimelines(EventSetting setting) => [.. setting.TimelineNames.Select(n => LoadEventFlow(Events.GetFilePath(n)).Timeline ?? throw new ResourceLoadException($"'{n}' has no timeline"))];
+
+    /// <summary>The heights of a square kilometre for the map screen: <see cref="MapHeightFile.GetPath"/>.</summary>
+    public MapHeightFile LoadMapHeights(string path, LoadOptions? options = null) => new(Load(path, options).Data);
+    /// <summary>What is loaded ahead of time, Preload/NAME.bstar.</summary>
+    public PreloadList LoadPreloadList(string path, LoadOptions? options = null) => new(Load(path, options).Data);
+    /// <summary>How the pieces of something hold together, Game/DestructiblePiece/NAME.dpi.</summary>
+    public DestructiblePieceFile LoadDestructiblePieces(string path, LoadOptions? options = null) => new(Load(path, options).Data);
+    /// <summary>A blueprint for Autobuild, Game/BluePrint/CombinedActorInfo/NAME.cai.</summary>
+    public CombinedActorInfo LoadCombinedActorInfo(string path, LoadOptions? options = null) => new(Load(path, options).Data);
+
+    /// <summary>The kinds of trees of a map.</summary>
+    public TreeInfoFile LoadTreeInfo(ForestMap map) => new(Load(ForestFile.GetPath(map, "TreeInfo")).Data);
+    /// <summary>Where the trees are: one of <see cref="ForestFile.GetPlacementNames"/>.</summary>
+    public TreePlacementFile LoadTrees(ForestMap map, string name) => new(Load(ForestFile.GetPath(map, name)).Data);
+    /// <summary>How they look from far away: one of <see cref="ForestFile.GetModelNames"/>.</summary>
+    public TreeModelFile LoadTreeModels(ForestMap map, string name) => new(Load(ForestFile.GetPath(map, name)).Data);
+
+    /// <summary>Which area each place is in.</summary>
+    public FieldMapAreaFile LoadFieldMapAreas(FieldMapAreaLayer layer) => new(Load(FieldMapAreaFile.GetPath(layer)).Data);
+    /// <summary>From which height on one is up in the sky. It is in the boot pack.</summary>
+    public AreaHeightFile LoadAreaHeights() => new(Load(AreaHeightFile.Path, new() { Archive = OpenArchive(BootupArchivePath) }).Data);
+
+    /// <summary>Which visibility file is for which place. It is in the boot pack.</summary>
+    public CullAreas LoadCullAreas() => new(LoadGeneralFormat(CullAreas.ParameterPath, OpenArchive(BootupArchivePath)).MergedWithDefaults);
+    /// <summary>What can be seen in an area. Null if there is no file: then nothing is known, and the game shows everything.</summary>
+    public CullFile? LoadCull(CullArea area) => Exists(area.Path) ? new(Load(area.Path).Data, area.LayerCount) : null;
 
     /// <summary>Loads a ".cutinfo" (<see cref="EventSetting.CutInfoPath"/>).</summary>
     public CutInfoFile LoadCutInfo(string path, LoadOptions? options = null) => new(Load(path, options).Data);
