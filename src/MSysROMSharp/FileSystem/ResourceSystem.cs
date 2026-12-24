@@ -579,6 +579,15 @@ public sealed class ResourceSystem
     public Rumble.RumbleLibrary Rumble => LazyInitializer.EnsureInitialized(ref _rumble, ref _rumbleLock, () => new Rumble.RumbleLibrary(new SarcArchive(Load(MSysROMSharp.Rumble.VibrationFile.ArchivePath).Data), LoadByml(LookupAddress("RSDB/RumbleCall.Product.rstbl.byml"))));
     private Rumble.RumbleLibrary? _rumble; private object? _rumbleLock;
 
+    /// <summary>The groups that all sounds are sorted into, for the sound settings that the game uses.</summary>
+    public Audio.SoundGroupFile SoundGroups => LazyInitializer.EnsureInitialized(ref _soundGroups, ref _soundGroupsLock, () => new Audio.SoundGroupFile(Load(Audio.SoundGroupFile.PathOf(SoundConfig)).Data));
+    private Audio.SoundGroupFile? _soundGroups; private object? _soundGroupsLock;
+
+    /// <summary>How the sounds change with the distance, for the sound settings that the game uses.</summary>
+    public Audio.AttenuationFile Attenuations => LazyInitializer.EnsureInitialized(ref _attenuations, ref _attenuationsLock, () => new Audio.AttenuationFile(Load(Audio.AttenuationFile.PathOf(SoundConfig)).Data));
+    private Audio.AttenuationFile? _attenuations; private object? _attenuationsLock;
+    private const string SoundConfig = "Product.110";       // the name of the game's alto__AltoConfig
+
     private ByamlIter Rsdb(string path) => LoadByml(LookupAddress(path)).Root;
 
     /// <summary>The links of all effects (EffectModule::prepare_ 0x7100df2cbc).</summary>

@@ -29,14 +29,28 @@ public static class SdkMath
     private static readonly double L0 = D(0x40227616c9496e0b), L1 = D(0xc0271969a075c67a), L2 = D(0x402ec70a6ca7badd), L3 = D(0xc037154748bef6c8), L4 = D(0x40471547652ab82b),
         E0 = D(0x3ebc6af84b912394), E1 = D(0x3f2ebfce50fac4f3), E2 = D(0x3f962e42ff0c52d6);
 
-    /// <summary>powf, as far as the game needs it here: for x from 0 to 1 (0, or not below 2^-24) and y from 1 to 4.</summary>
+    private static readonly double PerExp = D(0x40471547652b82fe), PowLimit = D(0x40afffffffd1d571);
+
+    /// <summary>powf (0x5aac30), for an x that is not below 0.</summary>
     internal static float Pow(float x, float y)
     {
-        if (x == 0) return 0;
+        if (float.IsSubnormal(x)) x = 0; if (float.IsSubnormal(y)) y = 0;
+        if (y == 1) return x; if (y == -1) return (GameFloat)1 / x; if (y == 0 || x == 1) return 1; if (float.IsNaN(x) || float.IsNaN(y)) return x + y; if (x < 0) throw new ArgumentOutOfRangeException(nameof(x));
+        if (float.IsInfinity(y)) return x < 1 == y > 0 ? 0 : float.PositiveInfinity; if (x == 0 || float.IsInfinity(x)) return x == 0 == y > 0 ? 0 : float.PositiveInfinity;
         uint bits = BitConverter.SingleToUInt32Bits(x), t = bits - 0x3f330000, top = t & 0xff800000; int i = (int)(t >> 19 & 15), k = (int)top >> 18;
         double r = BitConverter.UInt32BitsToSingle(bits - top) * InverseC[i] - 1, y0 = LogC[i] + k, r2 = r * r, log = (L0 * r + L1) * (r2 * r2) + ((L2 * r + L3) * r2 + (L4 * r + y0));
-        double e = y * log, n = Math.Round(e, MidpointRounding.AwayFromZero); long whole = (long)n; r = e - n;
-        return (float)(((E0 * r + E1) * (r * r) + (E2 * r + 1)) * BitConverter.UInt64BitsToDouble(PowerOf2[whole & 31] + ((ulong)whole << 47)));
+        double e = y * log; return e > PowLimit ? float.PositiveInfinity : e <= -4800 ? 0 : PowerOf2By32(e, false);
+    }
+
+    /// <summary>expf (0x5a67d0).</summary>
+    internal static float Exp(float x) => float.IsNaN(x) ? x : x > 88.72283172607422f ? float.PositiveInfinity : x < -103.97207641601562f ? 0 : PowerOf2By32(PerExp * x, true);
+
+    // 2^(e / 32), added up in the order of each of the two
+    private static float PowerOf2By32(double e, bool exp)
+    {
+        double n = Math.Round(e, MidpointRounding.AwayFromZero), r = e - n; long whole = (long)n; double p = exp ? E1 + E0 * r : E0 * r + E1;
+        return FlushToZero(r * r * p + (E2 * r + 1), BitConverter.UInt64BitsToDouble(PowerOf2[whole & 31] + ((ulong)whole << 47)));
+        static float FlushToZero(double a, double b) { double v = a * b; return Math.Abs(v) < 1.17549435082228750797e-38 ? 0 : (float)v; }
     }
 
     private static float Calc(float f, int cos)

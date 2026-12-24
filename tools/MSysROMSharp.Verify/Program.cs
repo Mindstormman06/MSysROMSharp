@@ -65,6 +65,7 @@ if (args.Length > 0 && args[0] == "--shader-cases") return ShaderCheck.Cases(arg
 if (args.Length > 0 && args[0] == "--bake") return BakeCheck.Run(args);
 if (args.Length > 0 && args[0] == "--bake-cases") return BakeCheck.Cases(args);
 if (args.Length > 0 && args[0] == "--rumble") return RumbleCheck.Run(args);
+if (args.Length > 0 && args[0] == "--sound") return SoundCheck.Run(args);
 if (args.Length > 0 && args[0] == "--scenes") return SceneCheck.Run(args);
 if (args.Length > 0 && args[0] == "--small") return SmallCheck.Run(args);
 if (args.Length > 0 && args[0] == "--effects") return EffectCheck.Run(args);
