@@ -53,10 +53,13 @@ public sealed class Material
     public string ShaderArchive => _reflection?.Archive ?? "";
     public string ShadingModel => _reflection?.Model ?? "";
     /// <summary>
-    /// The options the shader is picked by (gsys::ModelShader::calcShaderOption 0x7100764814). Those the material does not set are not here.
+    /// The options the shader is picked by (gsys::ModelShader::calcShaderOption 0x7100764814). Those the material does not set are not here; some more come from <see cref="RenderState.ShaderOptions"/>.
     /// </summary>
     public IReadOnlyList<KeyValuePair<string, string>> ShaderOptions { get; } = [];
     public IReadOnlyList<RenderInfo> RenderInfos { get; } = [];
+    /// <summary>What the game makes of <see cref="RenderInfos"/>.</summary>
+    public RenderState RenderState => _state ??= new(this);
+    private RenderState? _state;
     public IReadOnlyList<ShaderParameter> Parameters { get; } = [];
     public IReadOnlyList<MaterialTexture> Textures { get; }
     /// <summary>For an attribute of the shader: which <see cref="VertexAttribute"/> it gets (gsys::G3dResShapeEx::bindShader 0x7100767568).</summary>

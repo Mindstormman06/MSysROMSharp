@@ -18,6 +18,7 @@ using MSysROMSharp.Models;
 using MSysROMSharp.Physics;
 using MSysROMSharp.Param;
 using MSysROMSharp.Resource;
+using MSysROMSharp.Shaders;
 using MSysROMSharp.Stats;
 using MSysROMSharp.Terrain;
 using MSysROMSharp.Textures;
@@ -672,6 +673,16 @@ public sealed class ResourceSystem
     /// <summary>The file whose shaders others use, the last one of <see cref="EffectFileList.ResidentFileNames"/>.</summary>
     public EffectFile ResidentEffects => LazyInitializer.EnsureInitialized(ref _residentEffects, () => LoadEffectFile(EffectFileList.GetFilePath(EffectFiles.ResidentFileNames[^1])));
     private EffectFile? _residentEffects;
+
+    /// <summary>
+    /// The shaders that materials name by <see cref="Material.ShaderArchive"/>: "material" is "Shader/material.Product.product.Nin_NX_NVN.bfsha", which the address table gives the version
+    /// (engine::graphics::GraphicsModule::loadShaders 0x710110c094).
+    /// </summary>
+    public ShaderArchive LoadShaders(string name, LoadOptions? options = null) => new(Load(LookupAddress($"Shader/{name}.Product.product.Nin_NX_NVN.bfsha"), options).Data);
+    /// <summary>The game's shaders for everything that is not a model, and settings that go with them.</summary>
+    public ApplicationPackage LoadApplicationPackage() => new(OpenArchive(ApplicationPackage.FilePath));
+    /// <summary>Shaders of the engine, by their archive (<see cref="AglShaderArchive.EnginePath"/> and the like) and file name ("agl_common.sharcb").</summary>
+    public AglShaderArchive LoadEngineShaders(string archivePath, string fileName) => new(OpenArchive(archivePath).GetFile(fileName));
 
     /// <summary>The languages that this copy of the game allows ("System/RegionLangMask.txt"), and which of them it uses on a console.</summary>
     public RegionLanguageMask RegionLanguages => LazyInitializer.EnsureInitialized(ref _regionLanguages, () => Device.TryRead("System/RegionLangMask.txt", out var file) ? new(file.Span) : new());

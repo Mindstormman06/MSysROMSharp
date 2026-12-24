@@ -74,6 +74,8 @@ public sealed class NameTable : IReadOnlyList<string>
     internal NameTable(List<(int, ushort, ushort)> nodes, List<string> names) { _nodes = nodes; _names = names; }
 
     public int Count => _names.Count;
+    /// <summary>The file has the table, even if it is empty.</summary>
+    internal bool HasTree => _nodes.Count != 0;
     public string this[int index] => _names[index];
     public IEnumerator<string> GetEnumerator() => _names.GetEnumerator();
     System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => _names.GetEnumerator();

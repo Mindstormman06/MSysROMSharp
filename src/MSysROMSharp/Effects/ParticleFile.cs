@@ -1,5 +1,6 @@
 using System.Numerics;
 using MSysROMSharp.Models;
+using MSysROMSharp.Shaders;
 
 namespace MSysROMSharp.Effects;
 
@@ -104,6 +105,9 @@ public sealed class ParticleShaders
     }
     /// <summary>The compiled shaders (.bnsh). Empty: the file has none.</summary>
     public ReadOnlyMemory<byte> File { get; }
+    /// <summary>The compiled shaders, read. Null: the file has none.</summary>
+    public ShaderFile? Programs { get { lock (this) return File.IsEmpty ? null : _programs ??= new(File); } }
+    private ShaderFile? _programs;
     /// <summary>The keys of the shaders in <see cref="File"/>. Only the file of the resident effects has them.</summary>
     public ShaderKeys? OwnKeys { get; }
     /// <summary>The keys of shaders that the emitters take from the file of the resident effects.</summary>

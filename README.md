@@ -29,7 +29,8 @@ A C# (.NET 10) library that reads Module System romfs files accurately to the ac
 | `Links/` | `LinkFile` (`.belnk`, `.bslnk`: which effects and sounds an actor has, and when they start), `LinkUser`, `LinkPropertyTables`, `LinkInstance` (which of them the game takes, and with what numbers); see `tools/LinkFiles` |
 | `Layouts/` | `LayoutArchive` (`.blarc`), `LayoutBuilder` (builds a menu as the game does when it opens), `Layout` and `LayoutPane` (its panes, texts, pictures and materials), `LayoutAnimator` (its animations at any frame); see `tools/LayoutFiles` |
 | `Effects/` | `EffectFile` (`.esetb.byml`: particle effects), `ParticleFile`, `EmitterSet`, `Emitter` (all numbers of an emitter by name, and its curves), `EffectFileList`, `SwordBlurFile` (`.wbr`: the way of a weapon in each attack); see `tools/EffectFiles` |
-| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump`, `--actor-info`, `--banc`, `--banc-cases`, `--banc-scenes`, `--banc-functions`, `--banc-text`, `--physics`, `--physics-cases`, `--physics-text`, `--physics-dump`, `--textures`, `--texture-cases`, `--terrain`, `--terrain-cases`, `--caves`, `--cave-cases`, `--events`, `--event-cases`, `--text`, `--text-cases`, `--links`, `--link-cases`, `--layouts`, `--layout-cases`, `--effects`, `--effect-cases`, `--blur` modes too) |
+| `Shaders/` | `ShaderArchive` (`.bfsha`: the shaders of models), `ShadingModel` and `ShaderSelection` (which program a material gets), `ShaderFile` (the programs, with the code for the graphics chip as it is), `AglShaderArchive` (`.sharcb`: the shaders of the engine), `ApplicationPackage`; see `tools/ShaderFiles` |
+| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump`, `--actor-info`, `--banc`, `--banc-cases`, `--banc-scenes`, `--banc-functions`, `--banc-text`, `--physics`, `--physics-cases`, `--physics-text`, `--physics-dump`, `--textures`, `--texture-cases`, `--terrain`, `--terrain-cases`, `--caves`, `--cave-cases`, `--events`, `--event-cases`, `--text`, `--text-cases`, `--links`, `--link-cases`, `--layouts`, `--layout-cases`, `--effects`, `--effect-cases`, `--blur`, `--shaders`, `--shader-cases`, `--materials` modes too) |
 
 The library has no package dependencies.
 
@@ -130,6 +131,11 @@ var file = sys.LoadEffects("BombFruit");          // EffectFiles.Names has all n
 foreach (var set in file.Particles.EmitterSets)
     foreach (var e in set.AllEmitters)                    // with those that other particles let out
         Console.WriteLine($"{set.Name}: {e.Name}, {e.MaxEmissionRate} at a time, {string.Join(", ", e.Textures.Where(t => t.Id != null).Select(t => file.GetTextureName(t.Id!.Value)))}");
+
+var skin    = sys.LoadModel("Model/Enemy_Bokoblin.Bokoblin_Red.bfres").Models[0].Materials[0];
+var shading = sys.LoadShaders(skin.ShaderArchive).Find(skin)!;
+var choice  = new ShaderSelection(shading, skin);         // the options of the material, and those that the game makes of its render state
+Console.WriteLine($"{skin}: {skin.RenderState.Mode}, {choice.FindPrograms().Count()} programs");   // one for each pass and number of bones
 ```
 
 ## Where a file is looked up
@@ -148,7 +154,6 @@ These files are found and loaded, with the size the game reserves for them, but 
 |---|---|
 | Text | the outlines in the font files, which are ordinary `.ttf` and `.otf` once they are unscrambled |
 | Maps in menus | `.bhtmp` (heights of the map) |
-| Shaders | `.bfsha`, the shader archives in `Lib/` and `Shader/`, and those of the menus (`bgsh/` in `.blarc`) |
 | Sound | the samples of `.bwav` are not decoded; `.baatarc`, `.bagst` |
 | Light and what is visible | `.bcul`, and what is in the archives `.bkres` (baked light) and `.genvb` (`SarcArchive` opens them) |
 | Other | rumble (`Rumble/`), `.bstar` (lists for loading ahead), `.blwp` (`Forest/`), `.beco` (`Ecosystem/`), `.dpi`, `.cai` (`Game/`) |
