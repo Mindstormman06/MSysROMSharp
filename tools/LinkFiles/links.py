@@ -31,6 +31,7 @@ f32 = lambda v: struct.unpack('<f', struct.pack('<I', v & 0xffffffff))[0]
 bits = lambda v: struct.unpack('<I', struct.pack('<f', v if abs(v) < 3.4028235677973366e38 or v != v else math.copysign(math.inf, v)))[0]
 
 class Links(Exe):
+    LIMIT = 30000000
     def __init__(s, sdk=None):
         super().__init__(); s.log = []; s.hash = None; s.register()
         if sdk:
@@ -69,7 +70,7 @@ class Links(Exe):
         for i, v in enumerate(a): s.u.reg_write(X[i], v & 0xffffffffffffffff)
         for i, v in enumerate(floats): s.u.reg_write(UC_ARM64_REG_S0 + i, v)
         s.u.reg_write(UC_ARM64_REG_SP, STACK + 0x1ff000); s.u.reg_write(UC_ARM64_REG_LR, RET)
-        try: s.u.emu_start(f, RET, count=30000000)
+        try: s.u.emu_start(f, RET, count=s.LIMIT)
         except UcError as e: raise Exception('%s: %s, pc %x' % (e, s.why, s.u.reg_read(UC_ARM64_REG_PC)))
         if s.u.reg_read(UC_ARM64_REG_PC) != RET: raise Exception('goes on for ever')
         return s.u.reg_read(X[0])

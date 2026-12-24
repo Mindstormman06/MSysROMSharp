@@ -28,7 +28,8 @@ A C# (.NET 10) library that reads Module System romfs files accurately to the ac
 | `Fonts/` | `FontArchive` (`.bfarc`: font files, unscrambled), `ComplexFont` (`.bfcpx`: which font file is used for which characters); see `tools/TextFiles` |
 | `Links/` | `LinkFile` (`.belnk`, `.bslnk`: which effects and sounds an actor has, and when they start), `LinkUser`, `LinkPropertyTables`, `LinkInstance` (which of them the game takes, and with what numbers); see `tools/LinkFiles` |
 | `Layouts/` | `LayoutArchive` (`.blarc`), `LayoutBuilder` (builds a menu as the game does when it opens), `Layout` and `LayoutPane` (its panes, texts, pictures and materials), `LayoutAnimator` (its animations at any frame); see `tools/LayoutFiles` |
-| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump`, `--actor-info`, `--banc`, `--banc-cases`, `--banc-scenes`, `--banc-functions`, `--banc-text`, `--physics`, `--physics-cases`, `--physics-text`, `--physics-dump`, `--textures`, `--texture-cases`, `--terrain`, `--terrain-cases`, `--caves`, `--cave-cases`, `--events`, `--event-cases`, `--text`, `--text-cases`, `--links`, `--link-cases`, `--layouts`, `--layout-cases` modes too) |
+| `Effects/` | `EffectFile` (`.esetb.byml`: particle effects), `ParticleFile`, `EmitterSet`, `Emitter` (all numbers of an emitter by name, and its curves), `EffectFileList`, `SwordBlurFile` (`.wbr`: the way of a weapon in each attack); see `tools/EffectFiles` |
+| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump`, `--actor-info`, `--banc`, `--banc-cases`, `--banc-scenes`, `--banc-functions`, `--banc-text`, `--physics`, `--physics-cases`, `--physics-text`, `--physics-dump`, `--textures`, `--texture-cases`, `--terrain`, `--terrain-cases`, `--caves`, `--cave-cases`, `--events`, `--event-cases`, `--text`, `--text-cases`, `--links`, `--link-cases`, `--layouts`, `--layout-cases`, `--effects`, `--effect-cases`, `--blur` modes too) |
 
 The library has no package dependencies.
 
@@ -124,6 +125,11 @@ foreach (var pane in over.Panes.OfType<LayoutTextPane>())                       
     if (pane.MessageLabel is { } label) Console.WriteLine($"{pane.Name}: {texts.FindLayoutSet(over.Name)?.Find(label).ToPlainText()}");
 over.In?.Animate(over.In.File.FrameCount);                // the end of the animation that opens the menu
 foreach (var pane in over.Panes.OfType<LayoutPicture>()) Console.WriteLine($"{pane.Name} {pane.IsVisible} {pane.Alpha} {pane.Size} {pane.Material.Textures.FirstOrDefault()?.Texture}");   // menus.Textures!.Find(…) has the texture
+
+var file = sys.LoadEffects("BombFruit");          // EffectFiles.Names has all names
+foreach (var set in file.Particles.EmitterSets)
+    foreach (var e in set.AllEmitters)                    // with those that other particles let out
+        Console.WriteLine($"{set.Name}: {e.Name}, {e.MaxEmissionRate} at a time, {string.Join(", ", e.Textures.Where(t => t.Id != null).Select(t => file.GetTextureName(t.Id!.Value)))}");
 ```
 
 ## Where a file is looked up
@@ -143,9 +149,8 @@ These files are found and loaded, with the size the game reserves for them, but 
 | Text | the outlines in the font files, which are ordinary `.ttf` and `.otf` once they are unscrambled |
 | Maps in menus | `.bhtmp` (heights of the map) |
 | Shaders | `.bfsha`, the shader archives in `Lib/` and `Shader/`, and those of the menus (`bgsh/` in `.blarc`) |
-| Effects | the files in `Effect/` |
 | Sound | the samples of `.bwav` are not decoded; `.baatarc`, `.bagst` |
 | Light and what is visible | `.bcul`, and what is in the archives `.bkres` (baked light) and `.genvb` (`SarcArchive` opens them) |
-| Other | rumble (`Rumble/`), `.bstar` (lists for loading ahead), `.blwp` (`Forest/`), `.beco` (`Ecosystem/`), `.dpi`, `.cai` (`Game/`), `.wbr` (`Effect/`) |
+| Other | rumble (`Rumble/`), `.bstar` (lists for loading ahead), `.blwp` (`Forest/`), `.beco` (`Ecosystem/`), `.dpi`, `.cai` (`Game/`) |
 
 Films and pictures in common formats (`.webm`, `.png`, `.jpg`) are for other libraries. The limits of each part are in the README of its folder in `tools/`.

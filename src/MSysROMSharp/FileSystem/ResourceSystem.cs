@@ -7,6 +7,7 @@ using MSysROMSharp.Banc;
 using MSysROMSharp.Byml;
 using MSysROMSharp.Caves;
 using MSysROMSharp.Compression;
+using MSysROMSharp.Effects;
 using MSysROMSharp.Events;
 using MSysROMSharp.Fonts;
 using MSysROMSharp.IO;
@@ -658,6 +659,19 @@ public sealed class ResourceSystem
     /// which the address table gives the version. What to do with them: <see cref="Layouts.LayoutBuilder"/>.
     /// </summary>
     public LayoutArchive LoadLayoutArchive(string name) => new(OpenArchive(LookupAddress($"UI/LayoutArchive/{name}.Product.Nin_NX_NVN.blarc")));
+
+    /// <summary>The list of the effect files, and those of them that the game always has.</summary>
+    public EffectFileList EffectFiles => LazyInitializer.EnsureInitialized(ref _effectFiles, () => new(LoadByml(LookupAddress("Effect/EffectFileInfo.Product.Nin_NX_NVN.byml"))));
+    private EffectFileList? _effectFiles;
+    /// <summary>The effects with a name of the list, "BombFruit" (shaft::effect::EsetbResource::initialize 0x7100eab678).</summary>
+    public EffectFile LoadEffects(string name) => LoadEffectFile(EffectFiles.GetPath(name) ?? throw new ResourceNotFoundException(name, "Effect/EffectFileInfo"));
+    /// <summary>An effect file by its path, Effect/NAME.Nin_NX_NVN.esetb.byml.</summary>
+    public EffectFile LoadEffectFile(string path, LoadOptions? options = null) => new(LoadByml(path, options));
+    /// <summary>The ways of an actor's weapons, Effect/Blur/NAME.wbr (game::component::EffectBlur::initialize 0x71015cb814: the path is in the parameters of the actor).</summary>
+    public SwordBlurFile LoadSwordBlur(string path, LoadOptions? options = null) => new(Load(path, options).Data);
+    /// <summary>The file whose shaders others use, the last one of <see cref="EffectFileList.ResidentFileNames"/>.</summary>
+    public EffectFile ResidentEffects => LazyInitializer.EnsureInitialized(ref _residentEffects, () => LoadEffectFile(EffectFileList.GetFilePath(EffectFiles.ResidentFileNames[^1])));
+    private EffectFile? _residentEffects;
 
     /// <summary>The languages that this copy of the game allows ("System/RegionLangMask.txt"), and which of them it uses on a console.</summary>
     public RegionLanguageMask RegionLanguages => LazyInitializer.EnsureInitialized(ref _regionLanguages, () => Device.TryRead("System/RegionLangMask.txt", out var file) ? new(file.Span) : new());
