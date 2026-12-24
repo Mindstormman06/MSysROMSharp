@@ -575,6 +575,10 @@ public sealed class ResourceSystem
     public LinkPropertyTables LinkProperties => LazyInitializer.EnsureInitialized(ref _linkProperties, ref _linkPropertiesLock, () => new LinkPropertyTables(Rsdb("RSDB/XLinkPropertyTable.Product.rstbl.byml"), Rsdb("RSDB/XLinkPropertyTableList.Product.rstbl.byml")));
     private LinkPropertyTables? _linkProperties;
     private object? _linkPropertiesLock;
+    /// <summary>The vibrations of the controllers, and the names that the game uses for them.</summary>
+    public Rumble.RumbleLibrary Rumble => LazyInitializer.EnsureInitialized(ref _rumble, ref _rumbleLock, () => new Rumble.RumbleLibrary(new SarcArchive(Load(MSysROMSharp.Rumble.VibrationFile.ArchivePath).Data), LoadByml(LookupAddress("RSDB/RumbleCall.Product.rstbl.byml"))));
+    private Rumble.RumbleLibrary? _rumble; private object? _rumbleLock;
+
     private ByamlIter Rsdb(string path) => LoadByml(LookupAddress(path)).Root;
 
     /// <summary>The links of all effects (EffectModule::prepare_ 0x7100df2cbc).</summary>
