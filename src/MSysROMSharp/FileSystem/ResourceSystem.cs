@@ -10,6 +10,7 @@ using MSysROMSharp.Compression;
 using MSysROMSharp.Events;
 using MSysROMSharp.Fonts;
 using MSysROMSharp.IO;
+using MSysROMSharp.Layouts;
 using MSysROMSharp.Links;
 using MSysROMSharp.Messages;
 using MSysROMSharp.Models;
@@ -651,6 +652,12 @@ public sealed class ResourceSystem
 
     /// <summary>The fonts of a language.</summary>
     public FontArchive LoadFonts(RegionLanguage language) => new(OpenArchive(language.GetFontPath()));
+
+    /// <summary>
+    /// The menus of an archive by its short name: "Common", "Title" or "Boot" (eui::ArcResourceMgr::loadArchive 0x71011e03a8). The game asks for "UI/LayoutArchive/Common.Product.Nin_NX_NVN.blarc",
+    /// which the address table gives the version. What to do with them: <see cref="Layouts.LayoutBuilder"/>.
+    /// </summary>
+    public LayoutArchive LoadLayoutArchive(string name) => new(OpenArchive(LookupAddress($"UI/LayoutArchive/{name}.Product.Nin_NX_NVN.blarc")));
 
     /// <summary>The languages that this copy of the game allows ("System/RegionLangMask.txt"), and which of them it uses on a console.</summary>
     public RegionLanguageMask RegionLanguages => LazyInitializer.EnsureInitialized(ref _regionLanguages, () => Device.TryRead("System/RegionLangMask.txt", out var file) ? new(file.Span) : new());

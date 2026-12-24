@@ -27,7 +27,8 @@ A C# (.NET 10) library that reads Module System romfs files accurately to the ac
 | `Messages/` | `MessageLibrary` (all texts of a language, `Mals/`), `MessageSet` (`.msbt`), `MessageText` and `MessageTag` (letters, and what stands between them), `MessageGrammar`, `RegionLanguageMask`; see `tools/TextFiles` |
 | `Fonts/` | `FontArchive` (`.bfarc`: font files, unscrambled), `ComplexFont` (`.bfcpx`: which font file is used for which characters); see `tools/TextFiles` |
 | `Links/` | `LinkFile` (`.belnk`, `.bslnk`: which effects and sounds an actor has, and when they start), `LinkUser`, `LinkPropertyTables`, `LinkInstance` (which of them the game takes, and with what numbers); see `tools/LinkFiles` |
-| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump`, `--actor-info`, `--banc`, `--banc-cases`, `--banc-scenes`, `--banc-functions`, `--banc-text`, `--physics`, `--physics-cases`, `--physics-text`, `--physics-dump`, `--textures`, `--texture-cases`, `--terrain`, `--terrain-cases`, `--caves`, `--cave-cases`, `--events`, `--event-cases`, `--text`, `--text-cases`, `--links`, `--link-cases` modes too) |
+| `Layouts/` | `LayoutArchive` (`.blarc`), `LayoutBuilder` (builds a menu as the game does when it opens), `Layout` and `LayoutPane` (its panes, texts, pictures and materials), `LayoutAnimator` (its animations at any frame); see `tools/LayoutFiles` |
+| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump`, `--actor-info`, `--banc`, `--banc-cases`, `--banc-scenes`, `--banc-functions`, `--banc-text`, `--physics`, `--physics-cases`, `--physics-text`, `--physics-dump`, `--textures`, `--texture-cases`, `--terrain`, `--terrain-cases`, `--caves`, `--cave-cases`, `--events`, `--event-cases`, `--text`, `--text-cases`, `--links`, `--link-cases`, `--layouts`, `--layout-cases` modes too) |
 
 The library has no package dependencies.
 
@@ -116,6 +117,13 @@ var sword  = sounds.FindUser("Weapon_Sword_070")!;
 var now    = new LinkInstance(new LinkResource(sounds, sword, []), new uint[sounds.GlobalProperties!.Properties.Count]);   // [] : the properties of the actor; their values go into now.Values
 foreach (var (entry, share) in now.Choose(sword.FindEntry("SetUp_Sharp")!, new LinkSystem(1))) Console.WriteLine($"{entry.Name} {now.GetAssetName(entry)} {share}");   // one of several, by chance
 foreach (var t in sword.ActionTriggers.Take(3)) Console.WriteLine($"{t.Target} from frame {t.StartFrame}");
+
+var menus = sys.LoadLayoutArchive("Common");              // "Title" and "Boot" are the others
+var over  = new LayoutBuilder(RegionLanguage.USen, menus).Build("GameOver_00");
+foreach (var pane in over.Panes.OfType<LayoutTextPane>())                                                      // T_GameOver_00: "Game Over"
+    if (pane.MessageLabel is { } label) Console.WriteLine($"{pane.Name}: {texts.FindLayoutSet(over.Name)?.Find(label).ToPlainText()}");
+over.In?.Animate(over.In.File.FrameCount);                // the end of the animation that opens the menu
+foreach (var pane in over.Panes.OfType<LayoutPicture>()) Console.WriteLine($"{pane.Name} {pane.IsVisible} {pane.Alpha} {pane.Size} {pane.Material.Textures.FirstOrDefault()?.Texture}");   // menus.Textures!.Find(…) has the texture
 ```
 
 ## Where a file is looked up
@@ -133,8 +141,8 @@ These files are found and loaded, with the size the game reserves for them, but 
 | What | Files |
 |---|---|
 | Text | the outlines in the font files, which are ordinary `.ttf` and `.otf` once they are unscrambled |
-| Menus | the layouts in `.blarc` (their textures are read), `.bhtmp` (heights of the map) |
-| Shaders | `.bfsha`, and the shader archives in `Lib/` and `Shader/` |
+| Maps in menus | `.bhtmp` (heights of the map) |
+| Shaders | `.bfsha`, the shader archives in `Lib/` and `Shader/`, and those of the menus (`bgsh/` in `.blarc`) |
 | Effects | the files in `Effect/` |
 | Sound | the samples of `.bwav` are not decoded; `.baatarc`, `.bagst` |
 | Light and what is visible | `.bcul`, and what is in the archives `.bkres` (baked light) and `.genvb` (`SarcArchive` opens them) |

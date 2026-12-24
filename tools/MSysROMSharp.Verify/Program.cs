@@ -57,6 +57,8 @@ if (args.Length > 0 && args[0] == "--events") return EventCheck.Run(args);
 if (args.Length > 0 && args[0] == "--event-cases") return EventCheck.Cases(args);
 if (args.Length > 0 && args[0] == "--links") return LinkCheck.Run(args);
 if (args.Length > 0 && args[0] == "--link-cases") return LinkCheck.Cases(args);
+if (args.Length > 0 && args[0] == "--layouts") return LayoutCheck.Run(args);
+if (args.Length > 0 && args[0] == "--layout-cases") return LayoutCheck.Cases(args);
 if (args.Length > 0 && args[0] == "--text") return TextCheck.Run(args);
 if (args.Length > 0 && args[0] == "--text-cases") return TextCheck.Cases(args);
 if (args.Length > 0 && args[0] == "--terrain") return TerrainCheck.Run(args);

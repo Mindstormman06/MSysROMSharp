@@ -55,7 +55,7 @@ class Links(Exe):
         n = s.names.get(a) or ''; x = [u.reg_read(X[i]) for i in range(3)]
         if n == 'strnlen': r = min(len(s.whole(x[0])), x[1])
         elif n == 'strncmp': p, q = [(s.whole(x[i]) + b'\0')[:x[2]] for i in (0, 1)]; r = (p > q) - (p < q)
-        else: return super()._stub(u, a, z, ud)
+        else: return Exe._stub(s, u, a, z, ud)
         u.reg_write(X[0], r & 0xffffffffffffffff)
     def whole(s, a):
         out = b''
