@@ -598,6 +598,9 @@ public sealed class ResourceSystem
     /// <summary>The timelines of an event of the type <see cref="EventFileType.Timeline"/>: its own, then those that go along with it. For a missing file see <see cref="LoadEventFlowcharts"/>.</summary>
     public IReadOnlyList<Timeline> LoadEventTimelines(EventSetting setting) => [.. setting.TimelineNames.Select(n => LoadEventFlow(Events.GetFilePath(n)).Timeline ?? throw new ResourceLoadException($"'{n}' has no timeline"))];
 
+    /// <summary>Where the baked light of a scene or a model is: <see cref="Models.BakeFile.GetScenePath(string)"/>, <see cref="Models.BakeFile.GetModelPath"/>.</summary>
+    public Models.BakeFile LoadBake(string path, LoadOptions? options = null) => new(new SarcArchive(Load(path, options).Data));
+
     /// <summary>The heights of a square kilometre for the map screen: <see cref="MapHeightFile.GetPath"/>.</summary>
     public MapHeightFile LoadMapHeights(string path, LoadOptions? options = null) => new(Load(path, options).Data);
     /// <summary>What is loaded ahead of time, Preload/NAME.bstar.</summary>

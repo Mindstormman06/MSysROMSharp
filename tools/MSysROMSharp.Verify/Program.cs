@@ -62,6 +62,8 @@ if (args.Length > 0 && args[0] == "--layout-cases") return LayoutCheck.Cases(arg
 if (args.Length > 0 && args[0] == "--shaders") return ShaderCheck.Run(args);
 if (args.Length > 0 && args[0] == "--materials") return ShaderCheck.Materials(args);
 if (args.Length > 0 && args[0] == "--shader-cases") return ShaderCheck.Cases(args);
+if (args.Length > 0 && args[0] == "--bake") return BakeCheck.Run(args);
+if (args.Length > 0 && args[0] == "--bake-cases") return BakeCheck.Cases(args);
 if (args.Length > 0 && args[0] == "--small") return SmallCheck.Run(args);
 if (args.Length > 0 && args[0] == "--effects") return EffectCheck.Run(args);
 if (args.Length > 0 && args[0] == "--effect-cases") return EffectCheck.Cases(args);

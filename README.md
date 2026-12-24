@@ -15,7 +15,7 @@ A C# (.NET 10) library that reads Module System romfs files accurately to the ac
 | `AI/` | `AIFile` (`.ainb`: nodes, values, connections, transitions, blackboard, modules), `AIExpressions` (the expressions in them); see `tools/AIFiles` |
 | `Animation/` | `ASFile` (`.asb`, animation sequences: commands, nodes, states, transitions, bone groups), `AnimationEventFile` (`.baev`, the events of animations and of sequence nodes); see `tools/AnimationFiles` |
 | `Audio/` | `AudioArchive` (`.bars`), its metadata and the sound files in it, without decoding the samples; see `tools/AudioFiles` |
-| `Models/` | `ModelFile` (`.bfres`): models (bones, shapes, vertices, materials), their animations with the values at any frame, and cameras; see `tools/ModelFiles` |
+| `Models/` | `ModelFile` (`.bfres`): models (bones, shapes, vertices, materials), their animations with the values at any frame, and cameras; see `tools/ModelFiles`. `BakeFile` (`.bkres`): where the baked light of scenes and models is in its textures; see `tools/BakeFiles` |
 | `Banc/` | `BancFile` (`.bcett.byml`, a map: its actors with their places, links, rails, AI groups and what they stand on, as the game has them after loading), `BancScene` (which map files a scene loads, at the start and around a position), `BancPath`; see `tools/BancFiles` |
 | `Physics/` | `ShapeFile` (`.bphsh`, collision meshes with their triangles), `StaticCompoundFile` (`.bphsc`, the baked ground of a map, with the shapes and the bodies that the game makes of it and its water), `NavMeshFile` (`.bphnm`), `ClothFile` (`.bphcl`), `HelperBoneFile` (`.bphhb`), and `HavokFile` (the Havok data in them: every object and member, by the types that the exe has); see `tools/PhysicsFiles` |
 | `Textures/` | `TextureFile` (`.txtg`), `TextureArchive` (`.bntx`), `Texture` (size, format and memory as the game gives them to the graphics chip, and each image row by row); see `tools/TextureFiles` |
@@ -33,7 +33,7 @@ A C# (.NET 10) library that reads Module System romfs files accurately to the ac
 | `Culling/` | `CullAreas` and `CullFile` (`.bcul`: which actors can be seen from each place); see `tools/SmallFiles` |
 | `Forest/` | `TreePlacementFile`, `TreeInfoFile` and `TreeModelFile` (`.blwp`: the trees that are far away); see `tools/SmallFiles` |
 | `Ecosystem/` | `FieldMapAreaFile` (`.beco`: the area of each place) and `AreaHeightFile` (where the sky begins); see `tools/SmallFiles` |
-| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump`, `--actor-info`, `--banc`, `--banc-cases`, `--banc-scenes`, `--banc-functions`, `--banc-text`, `--physics`, `--physics-cases`, `--physics-text`, `--physics-dump`, `--textures`, `--texture-cases`, `--terrain`, `--terrain-cases`, `--caves`, `--cave-cases`, `--events`, `--event-cases`, `--text`, `--text-cases`, `--links`, `--link-cases`, `--layouts`, `--layout-cases`, `--small`, `--effects`, `--effect-cases`, `--blur`, `--shaders`, `--shader-cases`, `--materials` modes too) |
+| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump`, `--actor-info`, `--banc`, `--banc-cases`, `--banc-scenes`, `--banc-functions`, `--banc-text`, `--physics`, `--physics-cases`, `--physics-text`, `--physics-dump`, `--textures`, `--texture-cases`, `--terrain`, `--terrain-cases`, `--caves`, `--cave-cases`, `--events`, `--event-cases`, `--text`, `--text-cases`, `--links`, `--link-cases`, `--layouts`, `--layout-cases`, `--small`, `--bake`, `--bake-cases`, `--effects`, `--effect-cases`, `--blur`, `--shaders`, `--shader-cases`, `--materials` modes too) |
 
 The library has no package dependencies.
 
@@ -162,7 +162,7 @@ These files are found and loaded, with the size the game reserves for them, but 
 |---|---|
 | Text | the outlines in the font files, which are ordinary `.ttf` and `.otf` once they are unscrambled |
 | Sound | the samples of `.bwav` are not decoded; `.baatarc`, `.bagst` |
-| Light | what is in the archives `.bkres` (baked light) and `.genvb` (`SarcArchive` opens them) |
+| Light | what is in the archives `.genvb` (`SarcArchive` opens them) |
 | Other | rumble (`Rumble/`) |
 
 Films and pictures in common formats (`.webm`, `.png`, `.jpg`) are for other libraries. The limits of each part are in the README of its folder in `tools/`.
