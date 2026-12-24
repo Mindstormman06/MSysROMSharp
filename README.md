@@ -26,7 +26,8 @@ A C# (.NET 10) library that reads Module System romfs files accurately to the ac
 | `Events/` | `EventFlowFile` (`.bfevfl`: a `Flowchart` or a `Timeline`), `EventTable` (all events and their files), `FlowchartSet` (what an event needs before it runs), `EventArguments` (what an action gets), `CutInfoFile` (`.cutinfo`); see `tools/EventFiles` |
 | `Messages/` | `MessageLibrary` (all texts of a language, `Mals/`), `MessageSet` (`.msbt`), `MessageText` and `MessageTag` (letters, and what stands between them), `MessageGrammar`, `RegionLanguageMask`; see `tools/TextFiles` |
 | `Fonts/` | `FontArchive` (`.bfarc`: font files, unscrambled), `ComplexFont` (`.bfcpx`: which font file is used for which characters); see `tools/TextFiles` |
-| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump`, `--actor-info`, `--banc`, `--banc-cases`, `--banc-scenes`, `--banc-functions`, `--banc-text`, `--physics`, `--physics-cases`, `--physics-text`, `--physics-dump`, `--textures`, `--texture-cases`, `--terrain`, `--terrain-cases`, `--caves`, `--cave-cases`, `--events`, `--event-cases`, `--text`, `--text-cases` modes too) |
+| `Links/` | `LinkFile` (`.belnk`, `.bslnk`: which effects and sounds an actor has, and when they start), `LinkUser`, `LinkPropertyTables`, `LinkInstance` (which of them the game takes, and with what numbers); see `tools/LinkFiles` |
+| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump`, `--actor-info`, `--banc`, `--banc-cases`, `--banc-scenes`, `--banc-functions`, `--banc-text`, `--physics`, `--physics-cases`, `--physics-text`, `--physics-dump`, `--textures`, `--texture-cases`, `--terrain`, `--terrain-cases`, `--caves`, `--cave-cases`, `--events`, `--event-cases`, `--text`, `--text-cases`, `--links`, `--link-cases` modes too) |
 
 The library has no package dependencies.
 
@@ -109,6 +110,12 @@ if (texts.Find("ActorMsg/PouchContent", "Weapon_Sword_070_Name", out var text) =
 foreach (var x in text.Elements) Console.WriteLine(x.Tag is { } tag ? $"[{tag.Group} {tag.Type} {tag.GameData?.Name}]" : x.Letters);              // tags and letters, as they follow each other
 var fonts = sys.LoadFonts(RegionLanguage.USen);
 foreach (var part in fonts.Find("Normal_00.fcpx")!.Fonts) Console.WriteLine($"{part.Name} {fonts.LoadFontFile(part.Name)?.Data.Length}");            // null for a font of the console
+
+var sounds = sys.LoadSoundLinks();                        // LoadEffectLinks for the effects
+var sword  = sounds.FindUser("Weapon_Sword_070")!;
+var now    = new LinkInstance(new LinkResource(sounds, sword, []), new uint[sounds.GlobalProperties!.Properties.Count]);   // [] : the properties of the actor; their values go into now.Values
+foreach (var (entry, share) in now.Choose(sword.FindEntry("SetUp_Sharp")!, new LinkSystem(1))) Console.WriteLine($"{entry.Name} {now.GetAssetName(entry)} {share}");   // one of several, by chance
+foreach (var t in sword.ActionTriggers.Take(3)) Console.WriteLine($"{t.Target} from frame {t.StartFrame}");
 ```
 
 ## Where a file is looked up
@@ -128,8 +135,8 @@ These files are found and loaded, with the size the game reserves for them, but 
 | Text | the outlines in the font files, which are ordinary `.ttf` and `.otf` once they are unscrambled |
 | Menus | the layouts in `.blarc` (their textures are read), `.bhtmp` (heights of the map) |
 | Shaders | `.bfsha`, and the shader archives in `Lib/` and `Shader/` |
-| Effects | the files in `Effect/`, `.belnk` (effect links) |
-| Sound | the samples of `.bwav` are not decoded; `.bslnk` (sound links), `.baatarc`, `.bagst` |
+| Effects | the files in `Effect/` |
+| Sound | the samples of `.bwav` are not decoded; `.baatarc`, `.bagst` |
 | Light and what is visible | `.bcul`, and what is in the archives `.bkres` (baked light) and `.genvb` (`SarcArchive` opens them) |
 | Other | rumble (`Rumble/`), `.bstar` (lists for loading ahead), `.blwp` (`Forest/`), `.beco` (`Ecosystem/`), `.dpi`, `.cai` (`Game/`), `.wbr` (`Effect/`) |
 

@@ -10,6 +10,7 @@ using MSysROMSharp.Compression;
 using MSysROMSharp.Events;
 using MSysROMSharp.Fonts;
 using MSysROMSharp.IO;
+using MSysROMSharp.Links;
 using MSysROMSharp.Messages;
 using MSysROMSharp.Models;
 using MSysROMSharp.Physics;
@@ -563,6 +564,17 @@ public sealed class ResourceSystem
         [.. ((LoadGeneralFormat("VolumeStats/WorldParam/MainField.game__vstats__WorldParam.bgyml", null, cache ?? new(ChallengeDocuments)).Root.GetComposite("PartialList") as ParamList)?.Elements ?? []).Select(p =>
             new VolumeStatsPartial(p.Read("GameData").Value as string ?? "", p.Read("IsDefaultOnly").Value is true, Int(p.Read("AreaMin")), Int(p.Read("AreaMax"))))];
     private static Int3 Int(ByamlNode n) => new(Convert.ToInt32(n["X"]?.Value), Convert.ToInt32(n["Y"]?.Value), Convert.ToInt32(n["Z"]?.Value));
+
+    /// <summary>The properties that effects and sounds go by.</summary>
+    public LinkPropertyTables LinkProperties => LazyInitializer.EnsureInitialized(ref _linkProperties, ref _linkPropertiesLock, () => new LinkPropertyTables(Rsdb("RSDB/XLinkPropertyTable.Product.rstbl.byml"), Rsdb("RSDB/XLinkPropertyTableList.Product.rstbl.byml")));
+    private LinkPropertyTables? _linkProperties;
+    private object? _linkPropertiesLock;
+    private ByamlIter Rsdb(string path) => LoadByml(LookupAddress(path)).Root;
+
+    /// <summary>The links of all effects (EffectModule::prepare_ 0x7100df2cbc).</summary>
+    public LinkFile LoadEffectLinks(LoadOptions? options = null) => new(Load(LookupAddress("ELink2/elink2.Product.belnk"), options).Data, LinkKind.Effect, LinkProperties.Global);
+    /// <summary>The links of all sounds (SoundModule::preloadPrepare_ 0x71024b4ba8).</summary>
+    public LinkFile LoadSoundLinks(LoadOptions? options = null) => new(Load(LookupAddress("SLink2/slink2.Product.bslnk"), options).Data, LinkKind.Sound, LinkProperties.Global);
 
     /// <summary>The settings of all events, and the names of their files.</summary>
     public EventTable Events => LazyInitializer.EnsureInitialized(ref _events, ref _eventsLock, () => new EventTable(this));
