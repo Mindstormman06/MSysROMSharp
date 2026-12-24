@@ -14,5 +14,5 @@ Needs `pip install unicorn zstandard`.
 All 1,629 archives and 2,000 made-up ones match.
 
 Limits:
-- The samples are not decoded. The library gives the sound file as it is in the archive.
+- The samples have their own check, in `../SoundFiles`.
 - The loudness and send values of the metadata are left out: no function that reads them was found.

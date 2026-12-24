@@ -588,6 +588,13 @@ public sealed class ResourceSystem
     private Audio.AttenuationFile? _attenuations; private object? _attenuationsLock;
     private const string SoundConfig = "Product.110";       // the name of the game's alto__AltoConfig
 
+    /// <summary>
+    /// The settings of a filter over the picture of a menu (.baglmf; eui::InitializeMultiFilter 0x71007016c0), or null if there is none. The name is in the pane's extra data "MultiFilterFile".
+    /// </summary>
+    public AglParameterArchive? LoadMenuFilter(string name) =>
+        LazyInitializer.EnsureInitialized(ref _menuFilters, ref _menuFiltersLock, () => new SarcArchive(OpenArchive("Pack/UIMultiFilter.pack").GetFile("UI/MultiFilter.sarc"))).TryGetFile(name + ".baglmf", out var d) ? new(d) : null;
+    private SarcArchive? _menuFilters; private object? _menuFiltersLock;
+
     private ByamlIter Rsdb(string path) => LoadByml(LookupAddress(path)).Root;
 
     /// <summary>The links of all effects (EffectModule::prepare_ 0x7100df2cbc).</summary>

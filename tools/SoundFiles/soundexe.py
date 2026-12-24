@@ -10,6 +10,7 @@ sys.path[:0] = [os.path.join(HERE, '..', 'LinkFiles'), os.path.join(HERE, '..', 
 from links import *
 
 GROUP_MGR, SETUP_GROUPS, G_MGR, DUCKING_MGR, DUCKING_INIT, FIND_GROUP = 0x7100f2d604, 0x7100f2dac8, 0x7104634d68, 0x7102262bac, 0x7100fa33e0, 0x71008ef830
+NAME_LIST, IN_LIST = 0x7100f2a8f4, 0x71007d00c0
 FACTORY, PAUSE_MGR, PAUSE_SETUP = 0x7100f2d384, 0x71022631c0, 0x710126b880
 READER, DUCKING_BYML, PAUSE_BYML, ITER = 0x7100f2e1c4, 0x7102265fc4, 0x7102265fe8, 0x7100dd5a20
 FIND_ATTENUATION, CURVES, CURVE, BEYOND = 0x7101a059b8, 0x71045cd2b0, 0x7101a1cb2c, 0x7102a5ce38
@@ -111,4 +112,6 @@ if __name__ == '__main__':
     out = struct.pack('<I', len(K))
     for c, t in zip(K, T):
         p = [i for i in range(0, len(d) & ~3, 4) if c[i:i + 4] != d[i:i + 4]]; t = t.encode(); out += struct.pack('<I', len(p)) + b''.join(struct.pack('<I', i) + c[i:i + 4] for i in p) + struct.pack('<I', len(t)) + t
-    open(ref, 'wb').write(gzip.compress(out + struct.pack('<I', len(H)) + A, 9, mtime=0)); print(len(K), 'copies,', T.count('refused'), 'refused,', T.count('stop'), 'stop;', len(H), 'sounds')
+    start(main); C.reset(); l = C.put(S.files(S.get('Pack/Bootup.Nin_NX_NVN.pack'))['Sound/Debug/SendPlayReportAssetList.blal']); C.w(C.zero(0x10), 0); o = C.zero(0x10); C.call(NAME_LIST, o, l); N = sorted(os.listdir(romfs + '/Sound/Resource/Stream'))[::20]; L = b''
+    for x in N: x = x[:-5]; a = C.zero(0x10); C.w(a, C.text(x)); L += struct.pack('<BB', len(x), C.call(IN_LIST, o, a) & 1) + x.encode()
+    open(ref, 'wb').write(gzip.compress(out + struct.pack('<I', len(H)) + A + struct.pack('<I', len(N)) + L, 9, mtime=0)); print(len(K), 'copies,', T.count('refused'), 'refused,', T.count('stop'), 'stop;', len(H), 'sounds')

@@ -11,6 +11,6 @@
 How the parameters move from place to place and hour to hour is not in here: that is what the game does with them.
 
 `sceneexe.py` lets the exe's own loader (gsys::ModelSceneEnv::loadBinaryImpl, 0x7100e2faf8) read the file and 400 changed copies (names, kinds and cube maps mixed up) and writes down all lists and sets. `MSysROMSharp.Verify --scenes <romfs>` compares. The textures of the sky were read from the code, not run: the exe only copies them to the graphics chip.
-`aglnames.py` makes `src/MSysROMSharp/Param/AglNames-1.2.1.txt`.
+`aglnames.py` makes `src/MSysROMSharp/Param/AglNames-1.2.1.txt`. It also covers the 39 filters of the menus (`UI/MultiFilter.sarc`, `ResourceSystem.LoadMenuFilter`), which are parameter files of the same kind.
 
 `main121` and `sdk121` are as in `../TextureFiles`. Needs `pip install unicorn zstandard numpy`. It takes a minute.

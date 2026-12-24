@@ -51,6 +51,9 @@ static class SoundCheck
                 for (int c = 0; c < 8; c++, values++) if (r.ReadUInt32() is var x && BitConverter.SingleToUInt32Bits(a.Value.ValueAt((AttenuationCurve)c, d)) is var y && x != y && wrong++ < 9) Console.WriteLine($"{hash:x8} at {d}, curve {c}: {x:x8} in the exe, {y:x8} here");
             }
         }
-        Console.WriteLine($"{values} values of the attenuation, {missing} sounds in neither, {wrong} differ; {f.NameHashes.Count()} sounds have one"); return bad + wrong == 0 && m.Position == m.Length ? 0 : 1;
+        Console.WriteLine($"{values} values of the attenuation, {missing} sounds in neither, {wrong} differ; {f.NameHashes.Count()} sounds have one"); 
+        var list = new SoundNameList(res.OpenArchive("Pack/Bootup.Nin_NX_NVN.pack").GetFile("Sound/Debug/SendPlayReportAssetList.blal")); int names = r.ReadInt32(), found = 0;
+        for (n = 0; n < names; n++) { int l = r.ReadByte(); bool there = r.ReadByte() != 0; string s = new(r.ReadChars(l)); if (there) found++; if (list.Contains(s) != there) { wrong++; Console.WriteLine($"{s} is {(there ? "" : "not ")}in the list"); } }
+        Console.WriteLine($"{names} names looked up in the list of sounds, {found} are in it"); return bad + wrong == 0 && m.Position == m.Length ? 0 : 1;
     }
 }

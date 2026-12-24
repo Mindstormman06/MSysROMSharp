@@ -1,4 +1,4 @@
-# Finds the names behind the hashes of the parameter archives (AAMP) of the scenes, for src/MSysROMSharp/Param/AglNames-1.2.1.txt.
+# Finds the names behind the hashes of the parameter archives (AAMP) of the scenes and of the filters of the menus, for src/MSysROMSharp/Param/AglNames-1.2.1.txt.
 #   python aglnames.py <image prefix> <romfs> <output>
 # The exe has few of the names as text. Mostly the compiler has turned "the hash of this name" into one crc32b instruction for each letter; the letters are in the code.
 import os, sys, re, bisect, struct, zlib
@@ -76,10 +76,11 @@ sceneexe.open_romfs(romfs)
 for n in ('Env/GameScene.Nin_NX_NVN.genvb', 'Shader/ApplicationPackage.Nin_NX_NVN.release.sarc'):
     for b in smallexe.files(smallexe.get(n)).values():
         if bytes(b[:4]) == b'AAMP': walk(bytes(b))
+for b in smallexe.files(smallexe.files(smallexe.get('Pack/UIMultiFilter.pack'))['UI/MultiFilter.sarc']).values(): walk(bytes(b))
 names = {h: found.get(h) or text.get(h) for h in hashes if h in found or h in text}; left = hashes - set(names)
 for x in sorted({re.sub(r'\d+$', '', v) for v in names.values()} | set(names.values())):
     for n in range(3000):
-        for t in (x + str(n), x + '%02d' % n, x + '%03d' % n, x + '%04d' % n):
+        for t in (x + str(n), x + '_%d' % n, x + '%02d' % n, x + '%03d' % n, x + '%04d' % n):
             h = zlib.crc32(t.encode())
             if h in left: names[h] = t
-open(output, 'w', newline='\n', encoding='utf-8').write('\n'.join(sorted(names.values())) + '\n'); print(len(names), 'names,', len(hashes) - len(names), 'hashes without')
+open(output, 'w', newline='\n', encoding='utf-8').write('\n'.join(sorted(names.values())) + '\n'); print(len(names), 'names,', len(hashes) - len(names), 'hashes without:', *('%08x' % h for h in sorted(hashes - set(names))[:9]))

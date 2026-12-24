@@ -99,7 +99,7 @@ public sealed record AudioAsset(AudioMetadata? Metadata, Waveform? Waveform)
         First(track) is int f && Waveform is { IsValid: true } w && f + channel is var c && c >= 0 && c < w.ChannelCount ? w.Channel(Math.Max(c, 0)).SampleRate : 0;
 
     /// <summary>
-    /// The samples that the waveform itself has (0x7100e600e0). For tracks after the first the exe checks the right channel but then reads
+    /// The samples of the whole sound (aal::AssetInfo::getNonPrefetchSampleCount 0x7100e600e0). For tracks after the first the exe checks the right channel but then reads
     /// that of the first track with the same number.
     /// </summary>
     public uint GetSampleCount(int track = 0, int channel = 0) =>
