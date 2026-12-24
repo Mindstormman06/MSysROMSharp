@@ -66,7 +66,7 @@ public sealed class Timeline
     /// <summary>The number of the cut at a time: the last that has started, or 0 (engine::event::EventControllerTimeline::getCutIndexByCurrentTime 0x7100ea6254).</summary>
     public int GetCutIndex(float time)
     {
-        for (int i = _d.U16(_at + 0x1e) - 1; i >= 0; i--) if (!((GameFloat)time < _d.F32(_d.I64(_at + 0x50) + i * 0x18L))) return i;
+        for (int i = _d.U16(_at + 0x1e) - 1; i >= 0; i--) if ((GameFloat)time >= _d.F32(_d.I64(_at + 0x50) + i * 0x18L)) return i;
         return 0;
     }
 }

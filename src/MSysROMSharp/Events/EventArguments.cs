@@ -23,15 +23,16 @@ public sealed class EventStep
     { Flowchart = flowchart; Event = @event; Caller = caller; Variables = variables; Given = caller != null ? caller.Given : given; }
 
     /// <summary>
-    /// The first step of what a call starts, or null if there is no such flowchart or entry point, or nothing in it (evfl::FlowchartContext::ProcessContextNode 0x710267d570).
+    /// The first step of what a call starts, or null if there is nothing in it (evfl::FlowchartContext::ProcessContextNode 0x710267d570).
     /// A call without parameters after which nothing comes is left behind: its caller becomes the caller of the new step.
     /// </summary>
     /// <param name="flowcharts">The flowcharts of the event.</param>
-    public EventStep? Enter(FlowchartSet flowcharts)
+    /// <param name="exists">Whether there is such a flowchart and entry point. If not, the flow never goes on in the game; if there is only nothing in it, it does.</param>
+    public EventStep? Enter(FlowchartSet flowcharts, out bool exists)
     {
-        var e = Flowchart.Events[Event]; if (e.Type != FlowEventType.SubFlow) return null;
+        exists = false; var e = Flowchart.Events[Event]; if (e.Type != FlowEventType.SubFlow) return null;
         var name = e.SubFlowchartBytes; var flow = name.Length == 0 ? Flowchart : flowcharts.Find(name.Span); if (flow == null) return null;
-        int at = flow.EntryPointNames.Find(e.SubEntryPointBytes.Span); if (at < 0) return null;
+        int at = flow.EntryPointNames.Find(e.SubEntryPointBytes.Span); if (at < 0) return null; exists = true;
         var entry = flow.EntryPointAt(at); if (entry.Event == FlowEvent.None) return null;
         return new(flow, entry.Event, e.Next == FlowEvent.None && e.Parameters == null ? Caller : this, entry.Variables, Given);
     }
@@ -75,7 +76,7 @@ public sealed class EventArguments
         if (_step == null) return new(name, _own, null, false);
         for (var s = _step; s != null; s = s.Caller)
         {
-            var e = EventAt(s); var type = e.Type; if (type != FlowEventType.SubFlow && !(s == _step && type is FlowEventType.Action or FlowEventType.Switch && s == _step)) continue;
+            var e = EventAt(s); var type = e.Type; if (type != FlowEventType.SubFlow && !(s == _step && type is (FlowEventType.Action or FlowEventType.Switch))) continue;
             var p = e.RawParameters; if (p == null) return default;
             int i = p.Names.Find(name.Span); if (i < 0 || p.GetType(i) != EventValueType.Argument) return new(name, p, null, false);
             name = p.Data.Text(p.Data.I64(p.ValueAddress(i) + 0x10));
@@ -98,6 +99,13 @@ public sealed class EventArguments
         if (s.Parameters is { } p) return p.Names.Find(s.Name.Span) is >= 0 and var i && p.GetType(i) == type ? p[i] : null;
         if (s.Variables is { } v) return type == EventValueType.String ? null : Variable(v, s.Name, type);
         return s.Given && FindGiven(s.Name) is { } g && TypeOf(g) == type ? g : null;
+    }
+
+    // the exe hands on where a text starts, without its length
+    private string Text(ReadOnlyMemory<byte> name)
+    {
+        var s = Track(name); if (s.Parameters is not { } p) return Get(name, EventValueType.String) as string ?? "";
+        return p.Names.Find(s.Name.Span) is >= 0 and var i && p.GetType(i) == EventValueType.String ? p.Data.Terminated(p.Data.I64(p.ValueAddress(i) + 0x10) + 2) : "";
     }
 
     private static EventValueType TypeOf(object g) => g switch
@@ -138,7 +146,9 @@ public sealed class EventArguments
         for (int i = 0; i < count; i++)
         {
             string whole = _own!.Data.Terminated(_own.Names.NameAddress(i) + 2), name = Actor.RuntimePath.Cut(whole, 127); var bytes = Encoding.UTF8.GetBytes(whole);
-            type = GetType(i) ?? type; // the exe goes on with the type of the one before
+            // The exe goes on with the type of the one before. If there is none before it, the exe uses a local that it has not set, so what it makes of the
+            // parameter is chance: it is left out here. That takes an event that was started without the values it wants from the game.
+            type = GetType(i) ?? type;
             switch (type)
             {
                 case EventValueType.Int: all.Add(new(name, EventArgumentType.Int, Get(bytes, EventValueType.Int) ?? 0)); break;
@@ -147,7 +157,7 @@ public sealed class EventArguments
                     else all.Add(new(name, EventArgumentType.Bool, false));
                     break;
                 case EventValueType.Float: all.Add(new(name, EventArgumentType.Float, Get(bytes, EventValueType.Float) ?? 0f)); break;
-                case EventValueType.String: all.Add(new(name, EventArgumentType.String, Get(bytes, EventValueType.String) ?? "")); break;
+                case EventValueType.String: all.Add(new(name, EventArgumentType.String, Text(bytes))); break;
                 case EventValueType.FloatArray:
                     var f = Get(bytes, EventValueType.FloatArray) as float[];
                     all.Add(new(name, EventArgumentType.Vector3, f == null ? Vector3.Zero : new Vector3(f[0], f[f.Length > 1 ? 1 : 0], f[f.Length > 2 ? 2 : 0]))); break;
@@ -167,9 +177,9 @@ public sealed class EventArguments
         if (step.Caller == null) return null;
         for (var s = step.Caller; s != null; s = s.Caller)
         {
-            var c = EventAt(s); if (c.Type != FlowEventType.SubFlow && !(s == step.Caller && c.Type is FlowEventType.Action or FlowEventType.Switch && s == step.Caller)) continue;
+            var c = EventAt(s); if (c.Type != FlowEventType.SubFlow && !(s == step.Caller && c.Type is (FlowEventType.Action or FlowEventType.Switch))) continue;
             var p = c.RawParameters; if (p == null) return null;
-            int i = p.Names.Find(name.Span); if (i < 0) return null; long v = p.ValueAddress(i); var d = p.Data;
+            int i = p.Names.Find(name.Span); if (i < 0 || name.Length == 0) return null; long v = p.ValueAddress(i); var d = p.Data;
             switch (p.GetType(i))
             {
                 case EventValueType.ActorIdentifier:

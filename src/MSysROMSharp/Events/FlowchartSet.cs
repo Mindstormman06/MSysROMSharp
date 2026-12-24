@@ -41,7 +41,10 @@ public sealed class FlowchartSet(IReadOnlyList<Flowchart> flowcharts)
     /// <summary>evfl::FlowchartContext::Builder::SetEntryPoint (0x710267e594) and Build (0x710267e7b8).</summary>
     /// <param name="flowchart">The name of the flowchart.</param>
     /// <param name="entryPoint">The name of the entry point.</param>
-    /// <param name="bindings">One for every flowchart; empty if it did not succeed.</param>
+    /// <param name="bindings">
+    /// One for every flowchart; empty if it did not succeed. Only calls that the entry points list (<see cref="FlowEntryPoint.SubFlowEvents"/>) are followed: at an
+    /// action or a query that the flow only comes to by another call, which no file of the game has, the exe would stop.
+    /// </param>
     public FlowchartBuildResult Build(string flowchart, string entryPoint, out IReadOnlyList<FlowchartBinding> bindings)
     {
         bindings = []; int flow = Number(Encoding.UTF8.GetBytes(flowchart)); if (flow < 0) return new(FlowchartBuildResultType.ResFlowchartNotFound, flowchart, "");

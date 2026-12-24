@@ -53,6 +53,8 @@ if (args.Length > 0 && args[0] == "--textures") return TextureCheck.Run(args);
 if (args.Length > 0 && args[0] == "--texture-cases") return TextureCheck.Cases(args);
 if (args.Length > 0 && args[0] == "--caves") return CaveCheck.Run(args);
 if (args.Length > 0 && args[0] == "--cave-cases") return CaveCheck.Cases(args);
+if (args.Length > 0 && args[0] == "--events") return EventCheck.Run(args);
+if (args.Length > 0 && args[0] == "--event-cases") return EventCheck.Cases(args);
 if (args.Length > 0 && args[0] == "--terrain") return TerrainCheck.Run(args);
 if (args.Length > 0 && args[0] == "--terrain-cases") return TerrainCheck.Cases(args);
 if (args.Length > 0 && args[0] == "--model-cases") return ModelCheck.Cases(args);

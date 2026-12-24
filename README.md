@@ -23,7 +23,8 @@ A C# (.NET 10) library that reads Module System romfs files accurately to the ac
 | `Caves/` | `CaveFile` (`.crbin`: the tree of a cave's cells, and of the Depths), `CavePage` (`.chunk`, `.quad`: their meshes), `CaveBounding` (the boxes that a cave is in); see `tools/CaveFiles` |
 | `Stats/` | `GrassStatsScene` and `GrassStatsUnit` (where grass can grow), `VolumeStatsWorld` and `VolumeStatsUnit` (what is in a cave, indoors or in a forest, voxel by voxel); see `tools/CaveFiles` |
 | `FileSystem/` | `ResourceSystem` (the load pipeline, checked against the exe by `tools/LoadCases`; also the address tables and the pack of global AI files), `RomfsDevice` (layered romfs), `ArchiveDevice`, `LoadedResource` |
-| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump`, `--actor-info`, `--banc`, `--banc-cases`, `--banc-scenes`, `--banc-functions`, `--banc-text`, `--physics`, `--physics-cases`, `--physics-text`, `--physics-dump`, `--textures`, `--texture-cases`, `--terrain`, `--terrain-cases`, `--caves`, `--cave-cases` modes too) |
+| `Events/` | `EventFlowFile` (`.bfevfl`: a `Flowchart` or a `Timeline`), `EventTable` (all events and their files), `FlowchartSet` (what an event needs before it runs), `EventArguments` (what an action gets), `CutInfoFile` (`.cutinfo`); see `tools/EventFiles` |
+| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump`, `--actor-info`, `--banc`, `--banc-cases`, `--banc-scenes`, `--banc-functions`, `--banc-text`, `--physics`, `--physics-cases`, `--physics-text`, `--physics-dump`, `--textures`, `--texture-cases`, `--terrain`, `--terrain-cases`, `--caves`, `--cave-cases`, `--events`, `--event-cases` modes too) |
 
 The library has no package dependencies.
 
@@ -90,6 +91,16 @@ var volumes = VolumeStatsWorld.MainField;                             // sys.Loa
 var place   = new Vector3(100, 50, 200);
 var (ux, uz) = volumes.GetUnitAt(place);
 Console.WriteLine(sys.LoadVolumeStatsUnit(volumes, ux, uz)?.Query(place).IsInCave);
+
+var talk  = sys.Events.Find("008_Talk1")!;                            // every event of the game: which files it needs, and where in them it starts
+var flows = sys.LoadEventFlowcharts(talk);
+Console.WriteLine(flows.Build(talk.FlowchartName, talk.EntryPointName, out var needed).Type);   // needed: the actors, and what is asked of them
+var flow  = flows.Find(talk.FlowchartName)!;
+var step  = new EventStep(flow, flow.FindEntryPoint(talk.EntryPointName)!.Event);
+while (flow.Events[step.Event] is var e && (e.Type != FlowEventType.Action || e.Parameters == null)) step = new EventStep(flow, e.Next);   // calls are entered with step.Enter(flows, out _)
+foreach (var a in new EventArguments(step).Read(out bool? waits)) Console.WriteLine($"{a.Name} = {a.Value}");   // as the action gets them
+var scene = sys.LoadEventTimelines(sys.Events.Find("Dm_GA_0016")!)[0];
+foreach (var t in scene.Triggers.Take(3)) Console.WriteLine($"{t.Type} {scene.Actors[scene.Clips[t.Clip].Actor].Name}");
 ```
 
 ## Where a file is looked up
@@ -106,7 +117,6 @@ These files are found and loaded, with the size the game reserves for them, but 
 
 | What | Files |
 |---|---|
-| Events | `.bfevfl` (their flow), `.cutinfo` |
 | Text | the messages in `Mals/`, fonts (`.bfarc`) |
 | Menus | the layouts in `.blarc` (their textures are read), `.bhtmp` (heights of the map) |
 | Shaders | `.bfsha`, and the shader archives in `Lib/` and `Shader/` |

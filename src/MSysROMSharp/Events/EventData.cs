@@ -9,8 +9,8 @@ namespace MSysROMSharp.Events;
 /// </summary>
 internal sealed class EventData
 {
-    /// <summary>Where the file is taken to be.</summary>
-    public const long Start = 0x7600000000;
+    /// <summary>Where the file is taken to be. In the lower half, too, it is not 0: a pointer that the table names twice then leads outside of the file, as in the game.</summary>
+    public const long Start = 0x7612345000;
     private readonly byte[] _b;
 
     /// <summary>evfl::ResEventFlowFile::ResCast (0x7100cd12b4). It looks neither at the magic nor at the version.</summary>
