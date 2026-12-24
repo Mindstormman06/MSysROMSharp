@@ -38,8 +38,11 @@ public sealed class EventActor
     public EventParameters? Parameters => EventParameters.At(_d, Address + 0x28);
     /// <summary>The number of the entry point that <see cref="ArgumentName"/> belongs to, 0xffff without one.</summary>
     public int EntryPoint => _d.U16(Address + 0x34);
-    /// <summary>+0x36. 1 in all files of the game; nothing in the exe reads it.</summary>
-    public int Value36 => _d.U16(Address + 0x36);
+    /// <summary>
+    /// How many tracks the actor has in a timeline, for the <see cref="TimelineClip.Track"/> of its clips; 1 in flowcharts. Nothing in the exe reads it: that it is this
+    /// shows in the files, where it is one more than the highest track of the actor's clips. (For 4 of 2424 actors it is higher still: they have a track without a clip.)
+    /// </summary>
+    public int TrackCount => _d.U16(Address + 0x36);
 }
 
 /// <summary>A list whose items are only read from the file when they are asked for.</summary>

@@ -5,9 +5,13 @@ namespace MSysROMSharp.Events;
 /// <param name="Duration">How long it lasts.</param>
 /// <param name="Actor">The number of the actor.</param>
 /// <param name="Action">The number in <see cref="EventActor.Actions"/>.</param>
-/// <param name="ValueC">+0xc. 0 in most files, up to 7; nothing in the exe reads it.</param>
+/// <param name="Track">
+/// The track of the actor that the clip is on; clips that an actor has at the same time are on different ones. Only one on track 0 is a lasting action for the
+/// game: it runs from start to end, and is left at the end (with the tag "EventTrigger" on the action, it is left right after it is triggered, too). One on another
+/// track is triggered as it starts, and nothing happens at its end (engine::event::Action::process_ 0x7100f54248).
+/// </param>
 /// <param name="Parameters">What goes with it.</param>
-public sealed record TimelineClip(float Start, float Duration, int Actor, int Action, int ValueC, EventParameters? Parameters);
+public sealed record TimelineClip(float Start, float Duration, int Actor, int Action, int Track, EventParameters? Parameters);
 
 /// <summary>Something an actor does at one time (evfl::ResOneshot). No file of the game has one.</summary>
 /// <param name="Time">When.</param>

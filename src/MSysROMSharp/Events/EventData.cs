@@ -51,7 +51,8 @@ internal sealed class EventData
 
     public static string Decode(ReadOnlySpan<byte> s) => Encoding.UTF8.GetString(s);
     /// <summary>Up to the first 0, as sead takes a text.</summary>
-    public string Terminated(long a) { int o = At(a, 1), n = _b.AsSpan(o).IndexOf((byte)0); return n < 0 ? throw new ResourceLoadException("Broken event flow file: a text without an end") : Decode(_b.AsSpan(o, n)); }
+    public string Terminated(long a) => Decode(TerminatedBytes(a).Span);
+    public ReadOnlyMemory<byte> TerminatedBytes(long a) { int o = At(a, 1), n = _b.AsSpan(o).IndexOf((byte)0); return n < 0 ? throw new ResourceLoadException("Broken event flow file: a text without an end") : _b.AsMemory(o, n); }
 
     /// <summary>As evfl compares: the lengths, then the texts up to a 0 in both.</summary>
     public static bool Same(ReadOnlySpan<byte> a, ReadOnlySpan<byte> b)

@@ -16,12 +16,14 @@ TIMELINE, TIMELINE_BUILD, REGISTER, CALC, CUT_INDEX = 0x7101135d0c, 0x7100d04d00
 SET_CUTINFO, CUT_END, ANALYZED_ROW, GET_ACTOR, WRITER, PHYSICS, CLOTH, PLACE, G_CONTAINER, G_GAME = 0x71013e7a04, 0x710124a3c8, 0x71007e0dc0, 0x7100fafda8, 0x7100ff40e4, 0x7100de4690, 0x7101086378, 0x71013e4cac, 0x710462fe48, 0x710462e818
 SETTING_ROWS, ANALYZED_ROWS, BASE_NAME = 0x71008f3810, 0x710075a380, 0x71007787b0
 FLOW_FILES, TIMELINE_FILES, CUTINFO_FILE, LOAD_SYNC, LOAD, LOAD_ASYNC, ENTRY_MGR, ITER, ITER_KEY = 0x7100d00b74, 0x7100d04474, 0x710127c9b4, 0x710076f8f0, 0x71007b6f38, 0x71007b7070, 0x7104640ab8, 0x7100dd5a20, 0x710075aa4c
+SEEN, BINDING, HAND_ON, REGISTER_ACTION, REGISTER_QUERY = 0x71026803a0, (0x7102680410, 0x71026804d8), 0x7102680560, 0x7100d05140, 0x710267f600
 G_ALLOC, FILES, ROOM = 0x71046409e0, 0x7600000000, 0x100000000
 NONE = 0xffff
 sha = lambda d: hashlib.sha256(d).hexdigest()[:16]
 bits = lambda f: '%08x' % struct.unpack('<I', struct.pack('<f', f))[0]
 text = lambda b: b.decode('utf8', 'replace')
 
+class Outside(Exception): "the exe reads and writes next to its own lists: what comes out is chance"
 class Events(Exe):
     def __init__(s):
         super().__init__(); s.register(); u = s.u; z = s.alloc                       # register: the exe's startup code, which makes some of its objects
@@ -33,6 +35,20 @@ class Events(Exe):
         u.hook_add(UC_HOOK_CODE, to, begin=NEXT, end=NEXT)
         def wait(uc, a, n, d): s.waits = uc.mem_read(uc.reg_read(UC_ARM64_REG_SP) + 0x20, 1)[0]
         u.hook_add(UC_HOOK_CODE, wait, begin=WAIT_END, end=WAIT_END)
+        # Build goes outside of its own lists: the number of an event for which its bits have no room, or of an actor without a binding
+        def far(what):
+            def on(uc, a, n, d):
+                if what(): s.outside = True; uc.emu_stop()
+            return on
+        r = lambda k: u.reg_read(X[k]); w8 = lambda: r(8) & 0xffffffff
+        u.hook_add(UC_HOOK_CODE, far(lambda: (r(2) & 0xffffffff) >= (s.i(r(19) + 8) + 63 & ~63)), begin=SEEN, end=SEEN)
+        for at in BINDING: u.hook_add(UC_HOOK_CODE, far(lambda: w8() >= s.i(r(20) + 0x20)), begin=at, end=at)
+        def handed(uc, a, n, d): s.last = s.q(r(0) + 0x10) + 0x48 * s.i(r(0) + 0x18) if (r(1) & 0xffffffff) >= s.i(r(0) + 0x18) else 0       # x0: 8 behind its start
+        u.hook_add(UC_HOOK_CODE, handed, begin=HAND_ON, end=HAND_ON)
+        for at in REGISTER_ACTION, REGISTER_QUERY: u.hook_add(UC_HOOK_CODE, far(lambda: s.last and r(0) in (s.last, s.last + 0x18)), begin=at, end=at)
+        def first(uc, a, n, d):
+            if s.starts: uc.emu_stop()
+        u.hook_add(UC_HOOK_CODE, first, begin=NODE, end=NODE)
         s.places = {}; s.lent = []; s.top = FILES; s.asked = []
         ask = lambda p: s.asked.append(s.cstr(s.q(p))) or 1; s.hook(LOAD_SYNC, lambda b, p, *_: ask(p)); s.hook(LOAD, lambda b, p, *_: ask(p)); s.hook(LOAD_ASYNC, lambda system, b, p, *_: ask(p))
         s.info_row = s.setting_row = 0; vt = z(0x100); s.components = s.put(struct.pack('<Q', vt)); a, b = STUB + 0xfe20, STUB + 0xfe30; s.w(vt + 0x40, a); s.w(vt + 0x30, b); s.hook(a, lambda *_: s.info_row); s.hook(b, lambda *_: s.setting_row)
@@ -53,10 +69,11 @@ class Events(Exe):
         to = to or s.mark; a = s.q(s.heap + 0x40); s.u.mem_write(to, bytes(max(a - to, 0))); s.w(s.heap + 0x40, to)
     def call(s, f, *a):
         for i, v in enumerate(a): s.u.reg_write(X[i], v & 0xffffffffffffffff)
-        s.u.reg_write(UC_ARM64_REG_SP, STACK + 0x1ff000); s.u.reg_write(UC_ARM64_REG_LR, RET); s.why = None
+        s.u.reg_write(UC_ARM64_REG_SP, STACK + 0x1ff000); s.u.reg_write(UC_ARM64_REG_LR, RET); s.why = None; s.outside = False; s.last = 0
         try: s.u.emu_start(f, RET, timeout=int(s.limit * 1e6))
         except UcError as e: raise Exception('%s: %s, pc %x' % (e, s.why, s.u.reg_read(UC_ARM64_REG_PC)))
-        if s.limit and s.next is None and s.u.reg_read(UC_ARM64_REG_PC) != RET: raise Exception('Invalid: it does not end')
+        if s.outside: raise Outside()
+        if s.limit and s.next is None and not s.starts and s.u.reg_read(UC_ARM64_REG_PC) != RET: raise Exception('Invalid: it does not end')
         return s.u.reg_read(X[0])
 
     # ---- files
@@ -156,9 +173,14 @@ class Events(Exe):
                 def turn(state):
                     s.state(p, slot, state); s.step(slot); return NONE if s.next is None else s.next
                 if t in (0, 1):
+                    if not s.h(s.q(s.q(s.q(o) + 0x28) + 0x38 * s.h(a + 0xc) + 0x10)) and s.h(a + 0xc) >= s.i(o + 0x20): out.append(line + ' outside'); continue
                     values = [] if t == 0 else list(dict.fromkeys(s.i(s.q(a + 0x18) + 8 * i) for i in range(s.h(a + 0xa)))); s.answer = 0
                     if t: s.answer = next(v for v in range(1 << 20) if v not in values)
-                    end = turn(2); line += ' %d:%d.%s' % (s.did[0] >> 16, s.did[0] & 0xffff, name(s.did[1])) if s.did else ' nobody'; s.state(p, slot); line += ' ' + s.args(None, c, slot)
+                    try: end = turn(2)
+                    except Exception as e:
+                        if 'access 0 from 0, pc 0' not in str(e): raise
+                        out.append(line + ' stops'); continue                                   # the entry point has not announced it: the exe jumps to 0
+                    line += ' %d:%d.%s' % (s.did[0] >> 16, s.did[0] & 0xffff, name(s.did[1])) if s.did else ' nobody'; s.state(p, slot); line += ' ' + s.args(None, c, slot)
                     if t == 0: to = [turn(4)]
                     else:
                         to = []
@@ -169,6 +191,7 @@ class Events(Exe):
                     s.state(p, slot); s.step(slot); q = s.snap(); L = sorted(s.fresh(p, q, slot), key=lambda k: s.i(s.at(k) + 0x10)); join = s.h(s.at(slot) + 0x14); line += ' >%s+%d' % (','.join(str(s.h(s.at(k) + 0x14)) for k in L), join)
                     queue += [(q, k) for k in L]; go(join, q)
                 elif t == 3: x = turn(4); line += ' >%d' % x; go(x)
+                elif t > 4: assert turn(2) == NONE; line += ' lost'                             # it goes on to an event with the number 65535
                 else:
                     n = s.state(p, slot); s.step(slot); now = s.b(n + 0x1a)
                     if now == 4: line += ' empty'
@@ -192,8 +215,8 @@ class Events(Exe):
         return (s.snap(), L[0]) if L else None
     given = 0; starts = False
     def give(s, pairs):
-        "what the game gives an event as it starts it: (name, type, value). Types: 0 int, 1 bool, 2 float (both of its bits), 3 text, 5 floats as bytes"
-        put = lambda t, v: s.put(v.encode() + b'\0') if t == 3 else s.put(struct.pack('<Qi', s.put(v), len(v) // 4)) if t == 5 else int(v) & 0xffffffff
+        "what the game gives an event as it starts it: (name, type, value). Types: 0 int, 1 bool, 2 float (both of its bits), 3 text, 4 wide text, 5 floats as bytes"
+        put = lambda t, v: s.put(v.encode() + b'\0') if t == 3 else s.put(v.encode('utf-16le') + bytes(2)) if t == 4 else s.put(struct.pack('<Qi', s.put(v), len(v) // 4)) if t == 5 else int(v) & 0xffffffff
         E = b''.join([struct.pack('<QQq', s.put(k.encode() + b'\0'), put(t, v), t) for k, t, v in pairs]); s.given = s.put(struct.pack('<4Q', 0, 0, s.put(E + bytes(8)), len(pairs)))
 
     # ---- timelines
@@ -214,15 +237,15 @@ class Events(Exe):
         s.w(s.controller + 0x228, d); s.w(d, vt); s.w(d + 0xe8, s.cut_res); s.w(s.controller + 0x230, z(0x40))
         for g in (G_CONTAINER, G_GAME): p = s.q(g); s.w(p, z(0x400)) if s.q(p) == 0 else None
         row, actor, physics = z(0x100), z(0x400), z(0x40); s.w(physics + 0x20, 1); s.hook(ANALYZED_ROW, lambda *_: row)
-        def who(c, n, i, *_): s.who = s.cstr(s.q(n)), s.cstr(s.q(i)); return actor
+        def who(c, n, i, *_): s.who = s.cstr(s.q(n)), s.cstr(s.q(i)); return actor * (s.who != ('A', 'A'))      # there is no actor A/A
         def link(*_): o = s.u.reg_read(X[8]); s.w(o, 0, 1); s.u.mem_write(o + 0x10, b'\0'); return 0
         def place(c, e, *_): n = s.i(e); s.placed.append('%s/%s %d %s' % (*s.who, n, s.bytes(s.q(e + 8), 12 * n).hex()))
         s.hook(GET_ACTOR, who); s.hook(WRITER, link); s.hook(PHYSICS, lambda *_: physics); s.hook(CLOTH, lambda *_: 1); s.hook(PLACE, place)
-    def cuts(s, d, time):
-        "the actors whose cloth is put in place at a time"
+    def cuts(s, d, time, fresh=True):
+        "the actors whose cloth is put in place at a time. fresh: there was no cut before"
         a = s.places.get('cut') if s.cut_file == d else None
         if a is None: s.clear(); a = s.places['cut'] = s.load_cut(d); s.cut_file = d
-        s.placed = []; s.u.mem_write(s.cut_res, bytes(0x200)); s.call(SET_CUTINFO, s.cut_res, a); s.u.mem_write(s.controller + 8, struct.pack('<f', time)); s.call(CUT_END, s.event); return s.placed
+        s.placed = []; fresh and s.u.mem_write(s.cut_res, bytes(0x200)); s.call(SET_CUTINFO, s.cut_res, a); s.u.mem_write(s.controller + 8, struct.pack('<f', time)); s.call(CUT_END, s.event); return s.placed
     cut_file = next = None; shift = 0                                          # shift: made-up files go somewhere else, all of whose bits are other ones
     def load_cut(s, d):
         r = s.call; s.call = lambda *a: 0
@@ -243,6 +266,9 @@ class Events(Exe):
         t = lambda o: s.cstr(s.q(p + o)); s.setting_row = p; s.info_row = s.infos.get(t(0), 0); kind = s.i(p + 0x90); f, flow = s.base(p + 0x60); l, line = s.base(p + 0x80); m, movie = s.base(p + 0x88); out = [str(kind), flow, t(0x18), line, movie, t(0x68)]
         for name, load, at in (f, FLOW_FILES, 0xe8), (l, TIMELINE_FILES, 0x58):
             o = s.alloc(0x200); s.w(o + 8, s.q(name), 0x40); s.asked = []
-            if load == FLOW_FILES and not s.info_row: out.append('stops'); continue               # one event has no row in GameAnalyzedEventInfo, from which the exe reads all the same
-            s.call(load, o, s.heap, s.components, 0, 1); out.append(','.join(s.asked))
+            try: s.call(load, o, s.heap, s.components, 0, 1)
+            except Exception as e:
+                if s.info_row or 'access 24 from' not in str(e): raise
+                out.append('stops'); continue                                                       # one event has no row in GameAnalyzedEventInfo, from which the exe reads all the same
+            out.append(','.join(s.asked))
         s.asked = []; s.call(CUTINFO_FILE, s.alloc(0x200), s.heap, 0, s.components); out.append(','.join(s.asked)); name = t(0); s.reset(s.kept); return name, '|'.join(out)

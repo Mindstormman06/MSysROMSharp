@@ -41,7 +41,7 @@ static class EventCheck
                 string path = file[..^3], name = path[16..^7]; var f = Load(path); Check("flow files", path, () => Text(f));
                 if (f.Flowchart is { } c) Check("files with every entry point", "alone " + name, () => string.Join('\n', Enumerable.Range(0, c.EntryPointNames.Count).Select(i => c.EntryPointNames[i]).Select(e => $"start {e}\n{Text(new FlowchartSet([c]), c.Name, e, 60, null, ref steps)}")));
             });
-        foreach (var file in In("Event/CutInfo")) jobs.Add(() => { var c = sys.LoadCutInfo(file[..^3]); Check("cut infos", file[..^3], () => Text(c, c.Cuts.Select(x => x.Frame))); });
+        foreach (var file in In("Event/CutInfo")) jobs.Add(() => { var c = sys.LoadCutInfo(file[..^3]); Check("cut infos", file[..^3], () => c.Cuts.Count == 0 ? "nothing" : Text(c, c.Cuts.Select(x => x.Frame))); });
         foreach (var e in sys.Events.Events)
             jobs.Add(() =>
             {
@@ -70,15 +70,15 @@ static class EventCheck
                 {
                     "file" or "line" => Text(new EventFlowFile(c.File), false),
                     "event" => Event(c.How.Split('\n'), c.File, ref steps),
-                    "cut" => new CutInfoFile(c.File) is var f ? string.Join('\n', c.How.Split(' ').Select(t => $"{t}: " + string.Join(' ', f.GetCuts(F(t)).SelectMany(x => x.Actors).Select(a => $"{a.Name}/{a.InstanceName} {a.Points.Length} {Hex(a.Points)}")))) : "",
+                    "cut" => new CutInfoFile(c.File) is var f ? Text(f, c.How.Split(' ').Select(F), new()) : "",
                     "time" => new EventFlowFile(c.File).Timeline is { } l ? "at " + string.Join(' ', c.How.Split(' ').Select(t => l.GetCutIndex(F(t)))) : "",
                     _ => "unknown"
                 };
             }
             catch (ResourceLoadException e) { text = "refused"; why = e.Message; }
             catch (Exception e) { text = e.ToString(); }
-            kinds.AddOrUpdate(kind + (c.Text == "refused" ? " refused" : " read"), 1, (_, n) => n + 1);
-            if (text == c.Text || Interlocked.Increment(ref bad) > 8) return;
+            kinds.AddOrUpdate(kind + c.Text switch { "refused" => " refused", "outside" => " by chance", _ => " read" }, 1, (_, n) => n + 1);
+            if (text == (c.Text == "outside" ? "refused" : c.Text) || Interlocked.Increment(ref bad) > 8) return;
             var (x, y) = (text.Split('\n'), c.Text.Split('\n')); int at = 0; while (at < Math.Min(x.Length, y.Length) - 1 && x[at] == y[at]) at++;
             lock (kinds) Console.WriteLine($"{c.Name} {why}\n  here {string.Join("\n       ", x[at..].Take(3))}\n  exe  {string.Join("\n       ", y[at..].Take(2))}");
         });
@@ -90,7 +90,7 @@ static class EventCheck
         var flows = new List<Flowchart>(); for (int at = 0; at < files.Length;) { int n = BitConverter.ToInt32(files, at); flows.Add(new EventFlowFile(files.AsMemory(at + 4, n)).Flowchart!); at += 4 + n; }
         var given = how[2] == "0" ? null : how[3..].Select(l => l.Split('\t')).Select(g => KeyValuePair.Create(g[0], (object)(g[1] switch
         {
-            "0" => int.Parse(g[2]), "1" => g[2] == "1", "2" => BitConverter.UInt32BitsToSingle(uint.Parse(g[2])), "3" => g[2], _ => MemoryMarshal.Cast<byte, float>(Convert.FromHexString(g[2])).ToArray()
+            "0" => int.Parse(g[2]), "1" => g[2] == "1", "2" => BitConverter.UInt32BitsToSingle(uint.Parse(g[2])), "3" => g[2], "4" => g[2].ToCharArray(), _ => MemoryMarshal.Cast<byte, float>(Convert.FromHexString(g[2])).ToArray()
         }))).ToArray();
         return Text(new FlowchartSet(flows), how[0], how[1], 60, given, ref steps);
     }
@@ -98,7 +98,8 @@ static class EventCheck
     static string Text(ResourceSystem sys, EventSetting e)
     {
         string Files(IEnumerable<string> names) => string.Join(',', names.Select(sys.Events.GetFilePath));
-        return $"{(int)e.FileType}|{e.FlowchartName}|{e.EntryPointName}|{e.TimelineName}|{e.MovieTimelineName}|{e.MovieName}|{(e.AnalyzedRow == null ? "stops" : Files(e.FlowchartNames))}|{Files(e.TimelineNames)}|{e.CutInfoPath}";
+        string flows; try { flows = Files(e.FlowchartNames); } catch (ResourceLoadException) { flows = "stops"; }
+        return $"{(int)e.FileType}|{e.FlowchartName}|{e.EntryPointName}|{e.TimelineName}|{e.MovieTimelineName}|{e.MovieName}|{flows}|{Files(e.TimelineNames)}|{e.CutInfoPath}";
     }
 
     // ---- the lines of eventexe.py
@@ -120,7 +121,7 @@ static class EventCheck
         int n => n.ToString(), bool b => b ? "1" : "0", float f => Hex(f), int[] a => Hex<int>(a), float[] a => Hex<float>(a), _ => "?"
     }));
 
-    static string Text(EventActor a) => $"actor {a.Name}|{a.InstanceName}|{a.ArgumentName}|{string.Join(',', a.Actions)}|{string.Join(',', a.Queries)}|{a.EntryPoint} {a.Value36} {Text(a.Parameters)}";
+    static string Text(EventActor a) => $"actor {a.Name}|{a.InstanceName}|{a.ArgumentName}|{string.Join(',', a.Actions)}|{string.Join(',', a.Queries)}|{a.EntryPoint} {a.TrackCount} {Text(a.Parameters)}";
 
     static string Text(EventFlowFile f, bool run = true)
     {
@@ -132,7 +133,7 @@ static class EventCheck
             {
                 var e = c.Events[i]; string s = $"event {i} {e.Name} {(int)e.Type} {Text(e.Parameters)}"; if (e.Type is FlowEventType.Action or FlowEventType.Switch) s += " " + Text(new EventArguments(e.Parameters));
                 if (e.Type == FlowEventType.SubFlow) s += $" {e.SubFlowchart} {e.SubEntryPoint}";
-                s += " >" + e.Type switch { FlowEventType.Action => $"{e.Actor}.{e.ActionOrQuery}>{e.Next}", FlowEventType.Switch => $"{e.Actor}.{e.ActionOrQuery}", FlowEventType.Fork => $"{string.Join(',', e.Branches)}+{e.Next}", _ => $"{e.Next}" };
+                s += " >" + e.Type switch { FlowEventType.Action => $"{e.Actor}.{e.ActionOrQuery}>{e.Next}", FlowEventType.Switch => $"{e.Actor}.{e.ActionOrQuery}", FlowEventType.Fork => $"{string.Join(',', e.Branches)}+{e.Next}", FlowEventType.Join or FlowEventType.SubFlow => $"{e.Next}", _ => "?" };
                 if (e.Type == FlowEventType.Switch) s += " " + string.Join(',', e.Cases.Select(x => $"{x.Value}:{x.Next}")); o.Add(s);
             }
             for (int i = 0; i < c.EntryPoints.Count; i++) { var e = c.EntryPoints[i]; o.Add($"entry {c.EntryPointNames[i]} {e.Event} {string.Join(',', e.SubFlowEvents)} {Text(e.Variables)}"); }
@@ -140,7 +141,7 @@ static class EventCheck
         if (f.Timeline is { } t)
         {
             o.Add($"timeline {t.Name} {Hex(t.Duration)} {t.Actors.Count} {t.ActionCount} {t.Clips.Count} {t.Oneshots.Count} {t.SubTimelines.Count} {t.Cuts.Count}"); o.AddRange(t.Actors.Select(Text));
-            o.AddRange(t.Clips.Select(c => $"clip {Hex(c.Start)} {Hex(c.Duration)} {c.Actor} {c.Action} {c.ValueC} {Text(c.Parameters)} {Text(new EventArguments(c.Parameters))}"));
+            o.AddRange(t.Clips.Select(c => $"clip {Hex(c.Start)} {Hex(c.Duration)} {c.Actor} {c.Action} {c.Track} {Text(c.Parameters)} {Text(new EventArguments(c.Parameters))}"));
             o.AddRange(t.Oneshots.Select(c => $"oneshot {Hex(c.Time)} {c.Actor} {c.Action} {Text(c.Parameters)} {Text(new EventArguments(c.Parameters))}"));
             o.AddRange(t.Triggers.Select(x => !run ? $"trigger {x.Clip} {(int)x.Type}" : t.Clips[x.Clip] is var c ? $"{x.Clip}.{(int)x.Type} {c.Actor}.{t.Actors[c.Actor].Actions[c.Action]}" : ""));
             o.AddRange(t.SubTimelines.Select(s => "sub " + s)); o.AddRange(t.Cuts.Select(c => $"cut {Hex(c.Start)} {c.Name} {Text(c.Parameters)}")); o.Add(Text(t.Parameters));
@@ -149,7 +150,12 @@ static class EventCheck
         return string.Join('\n', o);
     }
 
-    static string Text(CutInfoFile f, IEnumerable<float> times) => f.Cuts.Count == 0 ? "nothing" : string.Join('\n', times.Select(t => $"{Hex(t)}: " + string.Join(' ', f.GetCuts(t).SelectMany(c => c.Actors).Select(a => $"{a.Name}/{a.InstanceName} {a.Points.Length} {Hex(a.Points)}"))));
+    /// <param name="before">What there is of earlier cuts, or null to look at each on its own.</param>
+    static string Text(CutInfoFile f, IEnumerable<float> times, CutInfoPositions? before = null) => string.Join('\n', times.Select(t =>
+    {
+        var last = before ?? new(); return $"{Hex(t)}: " + string.Join(' ', f.GetCuts(t).SelectMany(c => c.Actors.Select((a, i) => (a, i))).Where(x => (x.a.Name, x.a.InstanceName) != ("A", "A"))
+            .Select(x => (x.a, P: last.Take(x.i, x.a))).Select(x => $"{x.a.Name}/{x.a.InstanceName} {x.P.Length / 12} {Hex(x.P.Span)}"));
+    }));
 
     /// <summary>What an event needs, then every event of a flowchart that can come up, one by one, with those that led there.</summary>
     static string Text(FlowchartSet set, string name, string entry, int most, IReadOnlyList<KeyValuePair<string, object>>? given, ref int steps)
@@ -168,12 +174,13 @@ static class EventCheck
             var queue = new Queue<EventStep>([start]); var done = new HashSet<int>(); var calls = new List<EventStep>();
             while (queue.Count > 0 && left > 0)
             {
-                var s = queue.Dequeue(); if (!done.Add(s.Event)) continue; left--; var e = s.Flowchart.Events[s.Event]; string line = $"{Number(s.Flowchart)} {s.Event} {(int)e.Type}";
+                var s = queue.Dequeue(); if (!done.Add(s.Event)) continue; left--; var e = s.Flowchart.GetEvent(s.Event); string line = $"{Number(s.Flowchart)} {s.Event} {(int)e.Type}";
                 void Go(int to) { if (to != FlowEvent.None) queue.Enqueue(new(s.Flowchart, to, s.Caller, s.Variables, s.Given)); }
                 switch (e.Type)
                 {
                     case FlowEventType.Action or FlowEventType.Switch:
-                        var who = EventArguments.FindActor(s); var asked = s.Flowchart.Actors[e.Actor]; string what = (e.Type == FlowEventType.Action ? asked.Actions : asked.Queries)[e.ActionOrQuery];
+                        (Flowchart, int)? who; try { who = EventArguments.FindActor(s); } catch (ResourceLoadException) when (e.Actor >= s.Flowchart.Actors.Count) { line += " outside"; break; }
+                        string what = who == null ? "" : s.Flowchart.GetAsked(e); if (who is var (w, k) && bindings[Number(w)].Actors[k] is var b && !(e.Type == FlowEventType.Action ? b.Actions : b.Queries).Contains(what)) { line += " stops"; break; }
                         line += who is var (f, a) ? $" {Number(f)}:{a}.{what}" : " nobody"; line += $" {Text(new EventArguments(s))} >";
                         int[] next = e.Type == FlowEventType.Action ? [e.Next] : who == null ? [] : [.. e.Cases.DistinctBy(c => c.Value).Select(c => c.Next)]; line += string.Join(',', next); foreach (int n in next) Go(n); break;
                     case FlowEventType.Fork:
@@ -182,6 +189,7 @@ static class EventCheck
                     case FlowEventType.SubFlow:
                         if (s.Enter(set, out bool exists) is { } c) { line += $" {(c.Caller == s ? "call" : "tail")} {Number(c.Flowchart)} {c.Event}"; calls.Add(c); } else line += exists ? " empty" : " stuck";
                         if (!exists) break; line += $" >{e.Next}"; Go(e.Next); break;
+                    default: line += " lost"; break;
                 }
                 o.Add(line);
             }

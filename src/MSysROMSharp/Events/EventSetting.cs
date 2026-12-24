@@ -31,8 +31,11 @@ public sealed class EventSetting
     public string FlowchartName => FileName(Text("FlowchartFileName"));
     /// <summary>The entry point of the flowchart.</summary>
     public string EntryPointName => RuntimePath.Cut(Text("EntryPointName", "EntryPoint0"), 127);
-    /// <summary>The flowcharts that are called ("SubFlowList").</summary>
-    public IReadOnlyList<string> SubFlowchartNames => [.. List(AnalyzedRow, "SubFlowList")];
+    /// <summary>
+    /// The flowcharts that are called ("SubFlowList"). Without an <see cref="AnalyzedRow"/> it throws, as the game stops there: the exe reads the row without a look
+    /// whether there is one (0x7100d00dcc). That is so for one event, 946522066_247791726_398577564_D_T. No list would help it, as its flowchart does not have its entry point.
+    /// </summary>
+    public IReadOnlyList<string> SubFlowchartNames => AnalyzedRow == null ? throw new ResourceLoadException($"The event {Name} has no row in GameAnalyzedEventInfo, without which the game cannot load its flowcharts") : [.. List(AnalyzedRow, "SubFlowList")];
     /// <summary>All flowcharts of the event, as engine::event::Flowchart::loadResources (0x7100d00b74) loads them: its own first.</summary>
     public IReadOnlyList<string> FlowchartNames => [FlowchartName, .. SubFlowchartNames];
     public string TimelineName => FileName(Text("TimelineFileName"));

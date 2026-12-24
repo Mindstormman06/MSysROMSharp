@@ -43,7 +43,9 @@ public sealed class FlowchartSet(IReadOnlyList<Flowchart> flowcharts)
     /// <param name="entryPoint">The name of the entry point.</param>
     /// <param name="bindings">
     /// One for every flowchart; empty if it did not succeed. Only calls that the entry points list (<see cref="FlowEntryPoint.SubFlowEvents"/>) are followed: at an
-    /// action or a query that the flow only comes to by another call, which no file of the game has, the exe would stop.
+    /// action or a query that the flow only comes to by another call, which no file of the game has, the exe stops: its actor then doesn't have it in
+    /// <see cref="FlowchartActorBinding.Actions"/> or <see cref="FlowchartActorBinding.Queries"/>. Numbers of actors or events for which the exe has no room throw:
+    /// it would read and write what lies next to its own lists.
     /// </param>
     public FlowchartBuildResult Build(string flowchart, string entryPoint, out IReadOnlyList<FlowchartBinding> bindings)
     {
@@ -55,7 +57,7 @@ public sealed class FlowchartSet(IReadOnlyList<Flowchart> flowcharts)
     }
 
     private static T At<T>(T[] list, int i) => (uint)i < (uint)list.Length ? list[i] : throw Outside();
-    private static ResourceLoadException Outside() => new("Broken event flow file: a number of an event, an actor or an entry point is too large");
+    internal static ResourceLoadException Outside() => new("Broken event flow file: a number of an event, an actor or an entry point is too large");
 
     /// <summary>evfl::FlowchartContext::Builder::BuildResult::CheckSubFlowCalls (0x710267f050).</summary>
     private FlowchartBuildResult CheckSubFlowCalls(bool[][] reached, int flow, int entry)
@@ -76,7 +78,8 @@ public sealed class FlowchartSet(IReadOnlyList<Flowchart> flowcharts)
     {
         private readonly EventData _d = flow.Data;
         private readonly long _actors = flow.Data.I64(flow.Address + 0x28), _events = flow.Data.I64(flow.Address + 0x30);
-        private readonly bool[] _seen = new bool[flow.Events.Count], _used = new bool[flow.Actors.Count];
+        // the exe has a bit for each event, in groups of 64: numbers of events that are not there are fine up to the end of the last group
+        private readonly bool[] _seen = new bool[flow.Events.Count + 63 & ~63], _used = new bool[flow.Actors.Count];
         private readonly List<ReadOnlyMemory<byte>>[] _actions = New(flow.Actors.Count), _queries = New(flow.Actors.Count);
         private readonly List<(Flowchart Flow, int Entry, ReadOnlyMemory<byte> Name)> _calls = [];
 
@@ -127,7 +130,7 @@ public sealed class FlowchartSet(IReadOnlyList<Flowchart> flowcharts)
                     case 2:
                         int branches = _d.U16(e + 10); long b = branches == 0 ? 0 : _d.I64(e + 0x10); for (int i = 0; i < branches; i++) Register(_d.U16(b + i * 2L)); at = _d.U16(e + 12); break;
                     case 3 or 4: at = _d.U16(e + 10); break;
-                    default: throw new ResourceLoadException($"Event of type {type}, at which the game never gets further");
+                    default: return;
                 }
             }
         }

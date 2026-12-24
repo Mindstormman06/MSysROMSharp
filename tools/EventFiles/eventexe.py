@@ -23,7 +23,7 @@ def flow_text(C, f, plain=True):
         a = events + 0x28 * i; t = C.b(a + 8); m = C.q(a + 0x10) if t in (0, 1, 4) else 0; line = 'event %d %s %d %s' % (i, C.name(a), t, C.meta(m))
         if t in (0, 1): line += ' ' + C.args(m)
         if t == 4: line += ' %s %s' % (C.name(a + 0x18), C.name(a + 0x20))
-        line += ' >%s' % {0: '%d.%d>%d', 1: '%d.%d', 2: '%s+%d', 3: '%d', 4: '%d'}[t] % ((C.h(a + 12), C.h(a + 14), C.h(a + 10)) if t == 0 else (C.h(a + 12), C.h(a + 14)) if t == 1 else (','.join(str(C.h(C.q(a + 0x10) + 2 * k)) for k in range(C.h(a + 10))), C.h(a + 12)) if t == 2 else C.h(a + 10))
+        line += ' >%s' % {0: '%d.%d>%d', 1: '%d.%d', 2: '%s+%d', 3: '%d', 4: '%d'}.get(t, '?%s') % ((C.h(a + 12), C.h(a + 14), C.h(a + 10)) if t == 0 else (C.h(a + 12), C.h(a + 14)) if t == 1 else (','.join(str(C.h(C.q(a + 0x10) + 2 * k)) for k in range(C.h(a + 10))), C.h(a + 12)) if t == 2 else C.h(a + 10) if t in (3, 4) else '')
         if t == 1: line += ' ' + ','.join('%d:%d' % struct.unpack('<iH', C.bytes(C.q(a + 0x18) + 8 * k, 6)) for k in range(C.h(a + 10)))
         out.append(line)
         if i % 500 == 499: C.reset()

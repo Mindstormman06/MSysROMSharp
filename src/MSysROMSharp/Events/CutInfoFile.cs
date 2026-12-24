@@ -9,13 +9,31 @@ namespace MSysROMSharp.Events;
 /// <param name="Name">The name of the actor.</param>
 /// <param name="InstanceName">Which one of the actors of that name.</param>
 /// <param name="Positions">
-/// The place of every particle of the cloth. If there are none, which is so in no file of the game, the exe goes on with what the actor of the same number in the
-/// list of an earlier cut had (CutInfoResource::applyToActor 0x710124a7d0).
+/// The place of every particle of the cloth. If there are none, which is so in no file of the game, those of an earlier cut count: see <see cref="CutInfoPositions"/>.
 /// </param>
 public readonly record struct CutInfoActor(string Name, string InstanceName, ReadOnlyMemory<byte> Positions)
 {
     /// <summary>The places as numbers.</summary>
     public ReadOnlySpan<Vector3> Points => MemoryMarshal.Cast<byte, Vector3>(Positions.Span);
+}
+
+/// <summary>
+/// What the game keeps of a cut info while an event runs: the places that it has last given to an actor (CutInfoResource::applyToActor 0x710124a7d0). It starts out empty.
+/// </summary>
+public sealed class CutInfoPositions
+{
+    private readonly ReadOnlyMemory<byte>[] _last = new ReadOnlyMemory<byte>[16];
+
+    /// <summary>
+    /// The places that an actor gets: its own, or without any those that the last one with the same number had. All from number 16 on share those of number 0. Only to
+    /// be called for an actor that is there and has cloth, in the order of <see cref="CutInfoFile.GetCuts"/>: the exe passes over others.
+    /// </summary>
+    /// <param name="number">The number of the actor in <see cref="CutInfoCut.Actors"/>.</param>
+    /// <param name="actor">The actor.</param>
+    public ReadOnlyMemory<byte> Take(int number, CutInfoActor actor)
+    {
+        ref var last = ref _last[(uint)number < 16 ? number : 0]; if (actor.Positions.Length != 0) last = actor.Positions; return last;
+    }
 }
 
 /// <summary>A cut. It is only read from the file as it is asked for, as in the game.</summary>

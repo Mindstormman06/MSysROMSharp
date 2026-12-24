@@ -49,16 +49,38 @@ What the exe itself runs in the check:
 
 What the scripts stand in for: the loading of the files' bytes, the memory managers, the actors, and what the actions and queries do.
 
-## What the check leaves out
+## Broken files
 
-- The type of a parameter that a caller should give, but doesn't: if it is among the first ones, the exe uses a number that it never sets, so what it makes of it is chance. The library leaves
-  such a parameter out. In the check, 6 of the events of the game come to that, because they are started without the values that the game gives them.
-- Numbers of events or actors that a file does not have. The exe reads and writes next to its own lists then; the library throws, or `--event-cases` does not have them.
-- Actions that the flow only comes to by a call that its entry point does not list. No file of the game has that; the exe stops there.
-- An actor in a cut info without any points. No file of the game has one; the exe goes on with those of an earlier cut.
-- Wide strings among the values that the game gives an event.
+The game's own files are sound. These are what the exe does with others, and `--event-cases` has all of them:
 
-## Gaps
+| what is broken | the exe | the library |
+|---|---|---|
+| the number of an event is too large | takes what lies behind the last event for one, as long as it has a bit for the number (it has them in groups of 64); past that it reads and writes next to its own list | the same, and past that `Build` throws |
+| the number of an actor is too large | reads and writes next to its own list | `Build` throws |
+| an event is of a kind that does not exist | goes on to event 65535, so nothing comes after it | the same |
+| an action or a query that the flow only comes to by a call that its entry point does not list | jumps to address 0 and stops | the actor does not have it in `FlowchartActorBinding.Actions` or `Queries` |
+| an actor in a cut info has no points | gives it those that the last actor with its number had, for the numbers 0 to 15; all others share those of number 0 | `CutInfoPositions` does the same |
+| the game gives an event a wide text | leaves it out | the same |
 
-- `EventActor.Value36` and `TimelineClip.ValueC` are in the files, but nothing in the exe that was looked at reads them.
-- One event has no row in `GameAnalyzedEventInfo`. The exe would read from an empty pointer as it loads the flowcharts of it; the library takes it to call none.
+`--event-cases` counts a case as "by chance" if the exe got outside of its own lists. All that is compared then is that the library throws.
+
+## One event that cannot start
+
+`946522066_247791726_398577564_D_T` (talking to `Npc_BaseCamp_Gerudo004` in the step `DefeatBlackZelda` of `HyruleCastleIncident`) has no row in `GameAnalyzedEventInfo`. The exe reads the
+row all the same as it loads the flowcharts, and stops at 0x7100d00dcc; the check runs that. `EventSetting.SubFlowchartNames` and `LoadEventFlowcharts` throw for it. There is no list to put in its
+place: its flowchart does not have the entry point that it names.
+
+## Tracks
+
+`TimelineClip.Track` and `EventActor.TrackCount` have no names in the exe. What they are comes from this:
+- `engine::event::Action::process_` (0x7100f54248) reads the number of a clip, and only lets one with 0 run until its end. This was read, not run.
+- For 2420 of the 2424 actors in the timelines, the number of the actor is the highest one of its clips plus 1. The other 4 have one more.
+- No two clips with the same number overlap for any of the 175 actors that have more than one track.
+- Nothing in the exe that was looked at reads the number of the actor.
+
+## What stays open
+
+The type of a parameter that a caller should give, but doesn't. If it is among the first ones, the exe uses a number that it never sets (0x7100f55458). For an action, nothing that is called
+before gets down to that place on the stack, so it holds what the thread did earlier. For a query, it is mostly the upper half of an address in memory. Neither comes from the files, so there is
+nothing to read. The library leaves such a parameter out, as the exe does with every number but 2 to 9. In the check, 6 of the events of the game come to that, because they are started without
+the values that the game gives them.

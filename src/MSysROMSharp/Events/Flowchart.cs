@@ -2,7 +2,7 @@ using System.Text;
 
 namespace MSysROMSharp.Events;
 
-/// <summary>evfl::ResEvent::EventType (0x710133fb48).</summary>
+/// <summary>evfl::ResEvent::EventType (0x710133fb48). An event of any other type leads nowhere: the exe looks for an event with the number 65535 then.</summary>
 public enum FlowEventType : byte
 {
     /// <summary>An actor does something.</summary>
@@ -86,7 +86,14 @@ public sealed class Flowchart
     public int ActionCount => Data.U16(Address + 0x12);
     /// <summary>How many queries all actors have together.</summary>
     public int QueryCount => Data.U16(Address + 0x14);
+    /// <summary>See <see cref="GetEvent"/>, too.</summary>
     public IReadOnlyList<FlowEvent> Events => new EventList<FlowEvent>(Data.U16(Address + 0x16), i => new(Data, Data.I64(Address + 0x30) + i * 0x28L));
+    /// <summary>
+    /// The event with a number, as the exe finds it. It does not look whether there are that many: in a broken file, what lies behind the last one is taken for an event.
+    /// </summary>
+    public FlowEvent GetEvent(int number) => new(Data, Data.I64(Address + 0x30) + number * 0x28L);
+    /// <summary>What an action or a switch asks of its actor: the name in <see cref="EventActor.Actions"/> or <see cref="EventActor.Queries"/>. The exe does not look at how many there are, either.</summary>
+    public string GetAsked(FlowEvent e) => Data.TextAt(Data.I64(Data.I64(Address + 0x28) + e.Actor * 0x38L + (e.Type == FlowEventType.Switch ? 0x20 : 0x18)) + e.ActionOrQuery * 8L);
     /// <summary>The names of <see cref="EntryPoints"/>, in the same order.</summary>
     public EventDictionary EntryPointNames => new(Data, Data.I64(Address + 0x38));
     public IReadOnlyList<FlowEntryPoint> EntryPoints => new EventList<FlowEntryPoint>(Data.U16(Address + 0x18), EntryPointAt);

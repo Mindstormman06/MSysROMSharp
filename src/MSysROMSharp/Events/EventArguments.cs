@@ -16,7 +16,7 @@ public sealed class EventStep
     public EventStep? Caller { get; }
     /// <summary>The variables of the entry point.</summary>
     public EventVariables? Variables { get; }
-    /// <summary>What the game gave the event as it started it: int, bool, float, string or an array of float by name (evfl::MetaDataPack). The first of a name counts.</summary>
+    /// <summary>What the game gave the event as it started it: int, bool, float, string, an array of float, or an array of char for a wide text, by name (evfl::MetaDataPack). The first of a name counts. No action gets a wide text: the exe leaves it out.</summary>
     public IReadOnlyList<KeyValuePair<string, object>>? Given { get; }
 
     public EventStep(Flowchart flowchart, int @event, EventStep? caller = null, EventVariables? variables = null, IReadOnlyList<KeyValuePair<string, object>>? given = null)
@@ -30,7 +30,7 @@ public sealed class EventStep
     /// <param name="exists">Whether there is such a flowchart and entry point. If not, the flow never goes on in the game; if there is only nothing in it, it does.</param>
     public EventStep? Enter(FlowchartSet flowcharts, out bool exists)
     {
-        exists = false; var e = Flowchart.Events[Event]; if (e.Type != FlowEventType.SubFlow) return null;
+        exists = false; var e = Flowchart.GetEvent(Event); if (e.Type != FlowEventType.SubFlow) return null;
         var name = e.SubFlowchartBytes; var flow = name.Length == 0 ? Flowchart : flowcharts.Find(name.Span); if (flow == null) return null;
         int at = flow.EntryPointNames.Find(e.SubEntryPointBytes.Span); if (at < 0) return null; exists = true;
         var entry = flow.EntryPointAt(at); if (entry.Event == FlowEvent.None) return null;
@@ -63,7 +63,7 @@ public sealed class EventArguments
 
     // the exe takes them from any event, whatever its type
     private static EventParameters? Raw(EventStep s) => EventAt(s).RawParameters;
-    private static FlowEvent EventAt(EventStep s) => new(s.Flowchart.Data, s.Flowchart.Data.I64(s.Flowchart.Address + 0x30) + s.Event * 0x28L);
+    private static FlowEvent EventAt(EventStep s) => s.Flowchart.GetEvent(s.Event);
 
     public int Count => _own?.Count ?? 0;
     public string GetName(int index) => EventData.Decode(_own!.Names.NameBytes(index).Span);
@@ -110,7 +110,7 @@ public sealed class EventArguments
 
     private static EventValueType TypeOf(object g) => g switch
     {
-        int => EventValueType.Int, bool => EventValueType.Bool, float => EventValueType.Float, string => EventValueType.String, float[] => EventValueType.FloatArray,
+        int => EventValueType.Int, bool => EventValueType.Bool, float => EventValueType.Float, string => EventValueType.String, float[] => EventValueType.FloatArray, char[] => EventValueType.WString,
         _ => throw new ArgumentException($"The game gives an event no value of type {g.GetType().Name}")
     };
 
@@ -145,15 +145,16 @@ public sealed class EventArguments
         var all = new List<EventArgument>(); waitsForEnd = null; EventValueType? type = null; int count = Count;
         for (int i = 0; i < count; i++)
         {
-            string whole = _own!.Data.Terminated(_own.Names.NameAddress(i) + 2), name = Actor.RuntimePath.Cut(whole, 127); var bytes = Encoding.UTF8.GetBytes(whole);
-            // The exe goes on with the type of the one before. If there is none before it, the exe uses a local that it has not set, so what it makes of the
-            // parameter is chance: it is left out here. That takes an event that was started without the values it wants from the game.
+            var bytes = _own!.Data.TerminatedBytes(_own.Names.NameAddress(i) + 2); string name = EventData.Decode(bytes.Span[..Math.Min(bytes.Length, 127)]);
+            // The exe goes on with the type of the one before. If there is none before it, the exe uses a local that it has not set (0x7100f55458). For an
+            // action, that is what the thread left there earlier; for a query, mostly the upper half of an address. So it does not come from the files. It is left out
+            // here, as the exe does with every type but 2 to 9. That takes an event that was started without the values it wants from the game.
             type = GetType(i) ?? type;
             switch (type)
             {
                 case EventValueType.Int: all.Add(new(name, EventArgumentType.Int, Get(bytes, EventValueType.Int) ?? 0)); break;
                 case EventValueType.Bool:
-                    if (Get(bytes, EventValueType.Bool) is bool b) { if (whole == "IsWaitEnd") { waitsForEnd = b; break; } all.Add(new(name, EventArgumentType.Bool, b)); }
+                    if (Get(bytes, EventValueType.Bool) is bool b) { if (bytes.Span.SequenceEqual("IsWaitEnd"u8)) { waitsForEnd = b; break; } all.Add(new(name, EventArgumentType.Bool, b)); }
                     else all.Add(new(name, EventArgumentType.Bool, false));
                     break;
                 case EventValueType.Float: all.Add(new(name, EventArgumentType.Float, Get(bytes, EventValueType.Float) ?? 0f)); break;
@@ -172,8 +173,9 @@ public sealed class EventArguments
     /// </summary>
     public static (Flowchart Flowchart, int Actor)? FindActor(EventStep step)
     {
-        var e = step.Flowchart.Events[step.Event]; if (e.Actor >= step.Flowchart.Actors.Count) return null;
-        var name = step.Flowchart.Data.Text(step.Flowchart.Data.I64(step.Flowchart.Actors[e.Actor].Address + 0x10)); if (name.Length == 0) return (step.Flowchart, e.Actor);
+        var e = EventAt(step); if (e.Type is not (FlowEventType.Action or FlowEventType.Switch)) return null;
+        var name = step.Flowchart.Data.Text(step.Flowchart.Data.I64(step.Flowchart.Data.I64(step.Flowchart.Address + 0x28) + e.Actor * 0x38L + 0x10));
+        if (name.Length == 0) return e.Actor < step.Flowchart.Actors.Count ? (step.Flowchart, e.Actor) : throw FlowchartSet.Outside();
         if (step.Caller == null) return null;
         for (var s = step.Caller; s != null; s = s.Caller)
         {
