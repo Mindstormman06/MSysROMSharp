@@ -110,9 +110,11 @@ public sealed class SarcArchive
     /// not found: the engine returns the entry count after exhausting a collision run, and
     /// getFileFastImpl_ rejects it.
     /// </summary>
-    public int ConvertPathToEntryId(string path)
+    public int ConvertPathToEntryId(string path) => ConvertPathToEntryId(Encoding.UTF8.GetBytes(path));
+
+    /// <inheritdoc cref="ConvertPathToEntryId(string)"/>
+    public int ConvertPathToEntryId(ReadOnlySpan<byte> key)
     {
-        byte[] key = Encoding.UTF8.GetBytes(path);
         uint target = Hash(key, HashMultiplier);
         int count = _entries.Length;
         if (count == 0) return -1; // engine would read node[0] out of bounds here

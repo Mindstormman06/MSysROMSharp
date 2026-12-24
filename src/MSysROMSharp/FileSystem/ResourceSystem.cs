@@ -8,7 +8,9 @@ using MSysROMSharp.Byml;
 using MSysROMSharp.Caves;
 using MSysROMSharp.Compression;
 using MSysROMSharp.Events;
+using MSysROMSharp.Fonts;
 using MSysROMSharp.IO;
+using MSysROMSharp.Messages;
 using MSysROMSharp.Models;
 using MSysROMSharp.Physics;
 using MSysROMSharp.Param;
@@ -624,6 +626,23 @@ public sealed class ResourceSystem
         }
         return docs;
     }
+
+    /// <summary>
+    /// The texts of a language, as the game starts with them (engine::ui::UIModule::preloadPrepare_ 0x71024bc5d8): "Mals/USen.Product.sarc", which the address table
+    /// gives the version. Fonts: <see cref="LoadFonts"/>. More archives go into the <see cref="MessageLibrary"/> with <see cref="MessageLibrary.Load"/>.
+    /// </summary>
+    public MessageLibrary LoadMessages(RegionLanguage language)
+    {
+        string path = $"Mals/{language}.Product.sarc", versioned = LookupAddress(path);
+        var all = new MessageLibrary(); all.Load(OpenArchive(versioned != path ? versioned : $"Mals/{language}.Product.{RegionLanguages.Version}.sarc")); return all;
+    }
+
+    /// <summary>The fonts of a language.</summary>
+    public FontArchive LoadFonts(RegionLanguage language) => new(OpenArchive(language.GetFontPath()));
+
+    /// <summary>The languages that this copy of the game allows ("System/RegionLangMask.txt"), and which of them it uses on a console.</summary>
+    public RegionLanguageMask RegionLanguages => LazyInitializer.EnsureInitialized(ref _regionLanguages, () => Device.TryRead("System/RegionLangMask.txt", out var file) ? new(file.Span) : new());
+    private RegionLanguageMask? _regionLanguages;
 
     /// <summary>Loads and parses a BYML (".byml", ".bgyml", "*.bcett.byml", ...).</summary>
     public ByamlDocument LoadByml(string resourcePath, LoadOptions? options = null) => new(Load(resourcePath, options).Data);

@@ -24,7 +24,9 @@ A C# (.NET 10) library that reads Module System romfs files accurately to the ac
 | `Stats/` | `GrassStatsScene` and `GrassStatsUnit` (where grass can grow), `VolumeStatsWorld` and `VolumeStatsUnit` (what is in a cave, indoors or in a forest, voxel by voxel); see `tools/CaveFiles` |
 | `FileSystem/` | `ResourceSystem` (the load pipeline, checked against the exe by `tools/LoadCases`; also the address tables and the pack of global AI files), `RomfsDevice` (layered romfs), `ArchiveDevice`, `LoadedResource` |
 | `Events/` | `EventFlowFile` (`.bfevfl`: a `Flowchart` or a `Timeline`), `EventTable` (all events and their files), `FlowchartSet` (what an event needs before it runs), `EventArguments` (what an action gets), `CutInfoFile` (`.cutinfo`); see `tools/EventFiles` |
-| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump`, `--actor-info`, `--banc`, `--banc-cases`, `--banc-scenes`, `--banc-functions`, `--banc-text`, `--physics`, `--physics-cases`, `--physics-text`, `--physics-dump`, `--textures`, `--texture-cases`, `--terrain`, `--terrain-cases`, `--caves`, `--cave-cases`, `--events`, `--event-cases` modes too) |
+| `Messages/` | `MessageLibrary` (all texts of a language, `Mals/`), `MessageSet` (`.msbt`), `MessageText` and `MessageTag` (letters, and what stands between them), `MessageGrammar`, `RegionLanguageMask`; see `tools/TextFiles` |
+| `Fonts/` | `FontArchive` (`.bfarc`: font files, unscrambled), `ComplexFont` (`.bfcpx`: which font file is used for which characters); see `tools/TextFiles` |
+| `tools/MSysROMSharp.Verify` | Checks the library against a real romfs (`--dump`, `--find`, `--members`, `--nested-parents`, `--meshcodec`, `--meshcodec-cases`, `--meshcodec-poison`, `--package-cases`, `--zs`, `--zs-cases`, `--szs-cases`, `--params`, `--param-cases`, `--load-cases`, `--actors`, `--actor-cases`, `--actor-text`, `--actor-files`, `--actor-file-cases`, `--actor-files-text`, `--ai`, `--ai-text`, `--as`, `--as-text`, `--aev`, `--aev-text`, `--audio`, `--audio-text`, `--model`, `--model-cases`, `--model-text`, `--model-dump`, `--actor-info`, `--banc`, `--banc-cases`, `--banc-scenes`, `--banc-functions`, `--banc-text`, `--physics`, `--physics-cases`, `--physics-text`, `--physics-dump`, `--textures`, `--texture-cases`, `--terrain`, `--terrain-cases`, `--caves`, `--cave-cases`, `--events`, `--event-cases`, `--text`, `--text-cases` modes too) |
 
 The library has no package dependencies.
 
@@ -101,6 +103,12 @@ while (flow.Events[step.Event] is var e && (e.Type != FlowEventType.Action || e.
 foreach (var a in new EventArguments(step).Read(out bool? waits)) Console.WriteLine($"{a.Name} = {a.Value}");   // as the action gets them
 var scene = sys.LoadEventTimelines(sys.Events.Find("Dm_GA_0016")!)[0];
 foreach (var t in scene.Triggers.Take(3)) Console.WriteLine($"{t.Type} {scene.Actors[scene.Clips[t.Clip].Actor].Name}");
+
+var texts = sys.LoadMessages(RegionLanguage.USen);
+if (texts.Find("ActorMsg/PouchContent", "Weapon_Sword_070_Name", out var text) == MessageResult.Found) Console.WriteLine(text.ToPlainText());   // "Master Sword"
+foreach (var x in text.Elements) Console.WriteLine(x.Tag is { } tag ? $"[{tag.Group} {tag.Type} {tag.GameData?.Name}]" : x.Letters);              // tags and letters, as they follow each other
+var fonts = sys.LoadFonts(RegionLanguage.USen);
+foreach (var part in fonts.Find("Normal_00.fcpx")!.Fonts) Console.WriteLine($"{part.Name} {fonts.LoadFontFile(part.Name)?.Data.Length}");            // null for a font of the console
 ```
 
 ## Where a file is looked up
@@ -117,7 +125,7 @@ These files are found and loaded, with the size the game reserves for them, but 
 
 | What | Files |
 |---|---|
-| Text | the messages in `Mals/`, fonts (`.bfarc`) |
+| Text | the outlines in the font files, which are ordinary `.ttf` and `.otf` once they are unscrambled |
 | Menus | the layouts in `.blarc` (their textures are read), `.bhtmp` (heights of the map) |
 | Shaders | `.bfsha`, and the shader archives in `Lib/` and `Shader/` |
 | Effects | the files in `Effect/`, `.belnk` (effect links) |
