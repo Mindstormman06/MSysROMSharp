@@ -41,6 +41,8 @@ public readonly struct AglParameterList
     internal AglParameterList(AglParameterArchive file, int at) { _file = file; _at = at; }
 
     public uint NameHash => _file.U32(_at);
+    /// <summary>Its name, null if the game doesn't know it (<see cref="AglNames"/>).</summary>
+    public string? Name => AglNames.Find(NameHash);
     public IEnumerable<AglParameterList> Lists { get { var f = _file; var (at, n) = f.Entries(_at, _at + 4); return Enumerable.Range(0, n).Select(i => new AglParameterList(f, at + i * 12)); } }
     public IEnumerable<AglParameterObject> Objects { get { var f = _file; var (at, n) = f.Entries(_at, _at + 8); return Enumerable.Range(0, n).Select(i => new AglParameterObject(f, at + i * 8)); } }
 
@@ -57,6 +59,8 @@ public readonly struct AglParameterObject
     internal AglParameterObject(AglParameterArchive file, int at) { _file = file; _at = at; }
 
     public uint NameHash => _file.U32(_at);
+    /// <summary>Its name, null if the game doesn't know it (<see cref="AglNames"/>).</summary>
+    public string? Name => AglNames.Find(NameHash);
     public IEnumerable<AglParameter> Parameters { get { var f = _file; var (at, n) = f.Entries(_at, _at + 4); return Enumerable.Range(0, n).Select(i => new AglParameter(f, at + i * 8)); } }
     /// <summary>The first parameter of a name, null if there is none (ResParameterObj::searchIndex).</summary>
     public AglParameter? Parameter(string name) => Find(Crc32.Compute(name));
@@ -70,6 +74,8 @@ public readonly struct AglParameter
     internal AglParameter(AglParameterArchive file, int at) { _file = file; _at = at; }
 
     public uint NameHash => _file.U32(_at);
+    /// <summary>Its name, null if the game doesn't know it (<see cref="AglNames"/>).</summary>
+    public string? Name => AglNames.Find(NameHash);
     public AglParameterType Type => (AglParameterType)(_file.U32(_at + 4) >> 24);
     private int DataAt => checked(_at + (int)((_file.U32(_at + 4) & 0xffffff) << 2));
 

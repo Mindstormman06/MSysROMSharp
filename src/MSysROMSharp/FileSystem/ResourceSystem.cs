@@ -601,6 +601,21 @@ public sealed class ResourceSystem
     /// <summary>Where the baked light of a scene or a model is: <see cref="Models.BakeFile.GetScenePath(string)"/>, <see cref="Models.BakeFile.GetModelPath"/>.</summary>
     public Models.BakeFile LoadBake(string path, LoadOptions? options = null) => new(new SarcArchive(Load(path, options).Data));
 
+    /// <summary>
+    /// The light of the scenes, usually "Env/GameScene.Nin_NX_NVN.genvb" (engine::graphics::GraphicsModule::loadModelSceneBinary 0x7100e0813c).
+    /// <paramref name="config"/> is the configuration of the scene: "Main" for the world, "UI" for the menus.
+    /// </summary>
+    public Scenes.SceneEnvironmentFile LoadSceneEnvironment(string path, string config = "Main", LoadOptions? options = null) =>
+        new(new SarcArchive(Load(path, options).Data), LoadSceneConfig(config).Parameter("cube_map_max_tex_num") is { } n ? System.Buffers.Binary.BinaryPrimitives.ReadInt32LittleEndian(n.Data.Span) : 0, config == "Main");
+
+    /// <summary>The configuration of a scene, "Main" or "UI", from the package of the application (gsys::ModelSceneConfigList::setup 0x7100e08cdc). An unknown name gives the first one, as in the game.</summary>
+    public Param.AglParameterObject LoadSceneConfig(string name)
+    {
+        var root = new Param.AglParameterArchive(new SarcArchive(Load("Shader/ApplicationPackage.Nin_NX_NVN.release.sarc").Data).GetFile("gsys.bgmsconf")).Root;
+        var names = root.Object("name_array")?.Parameters.Select(p => p.Text).ToList() ?? []; string found = names.Contains(name) ? name : names.FirstOrDefault() ?? "";
+        return root.Object(found) ?? throw new ResourceLoadException($"There is no configuration of a scene '{found}'");
+    }
+
     /// <summary>The heights of a square kilometre for the map screen: <see cref="MapHeightFile.GetPath"/>.</summary>
     public MapHeightFile LoadMapHeights(string path, LoadOptions? options = null) => new(Load(path, options).Data);
     /// <summary>What is loaded ahead of time, Preload/NAME.bstar.</summary>
